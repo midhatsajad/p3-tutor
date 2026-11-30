@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Only in c does the model decide which step comes next and when the task is finished. In a, b and d the code fixes the order, however many model calls or tools are involved; picking one of them suggests that using the model or a tool is enough to make an agent."
+    },
+    {
+      "id": "q2",
+      "answer": "workflow",
+      "accepted": ["a workflow", "fixed workflow", "a fixed workflow", "it is a workflow", "workflow."],
+      "rationale": "The model makes one choice, the label, but the code defines every path and what happens on each (a pattern called routing). Answering agent suggests that any decision by the model makes a system an agent."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "When the steps are known in advance, a fixed workflow is predictable and avoids the extra model calls an agent spends deciding what to do. Tool use alone does not require an agent (a), model-chosen steps are not more reliable than fixed code for a fixed task (c), and in a workflow the model cannot skip steps (d)."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "Diagnosing a failing print is open-ended: the number and order of checks cannot be written down in advance, so it helps to let the model choose the next one. The other requests follow the same known steps every time, so a fixed workflow handles them."
+    },
+    {
+      "id": "q5",
+      "answer": "agent",
+      "accepted": ["an agent", "it is an agent", "agent.", "an agent."],
+      "rationale": "The model chooses each next step and when to answer, so it owns the control flow. Code that runs the tools and enforces a step limit is the normal program around an agent; answering workflow repeats the teammate's mistake."
+    },
+    {
+      "id": "q6",
+      "answer": "a",
+      "rationale": "A check written in code runs every time and blocks the booking when it fails. A prompt (b) or a tool the model may choose to call (c) leaves the rule to the model's judgment, and a review after booking (d) comes too late."
+    }
+  ]
+}

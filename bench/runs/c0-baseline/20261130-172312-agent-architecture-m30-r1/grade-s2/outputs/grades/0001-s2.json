@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: what makes an agent is the loop, where the model picks an action, it is run, and the result comes back. A longer prompt or a bigger model changes what one call can do, but not that structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the model only outputs a request that names check_calendar and its arguments (the machine and the date). Your program then runs the tool and sends the result back, so keep this picture in mind for q4."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Running longer is not a safeguard: after 40 steps of the same edit and the same failing test, step 41 gets almost the same input and is likely to do the same thing, while each call costs money. The answer is b, a step limit: the program stops the loop after a set number of steps and reports what happened, so a person can step in. It is tempting to think persistence will pay off, but an agent needs a way to stop even when it has not succeeded."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "4 is right, but the reason is not: the model never runs a tool itself, not even one per call. In call 1 it only asks for check_calendar, the program runs it, and the result goes into call 2; search_manuals and check_training_record work the same way, and call 4 writes the answer. So count it as 3 requests + 1 final answer = 4 model calls, with the program doing all the running in between."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, with both parts: the result goes back in as the model's next input, and that lets the model decide what to do next (or write the final answer). In your group chat picture, the program is the one that posts the reply and then calls on the model to take its turn."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name helps, but the model is given more than that: a tool description with the name, what the tool does, and its parameters (the inputs it takes). A name alone can mislead: with tools called check_calendar and check_training_record, or two different calendar tools, the model needs the descriptions to choose well. Next time, say it picks the tool whose description fits the request."
+    }
+  ],
+  "summary": "You have the core loop: an agent repeats model call, tool request, result, and the model's own output for a tool is only a request. The main thing to fix is who does what: the program runs every tool, as your q2 choice says but your q4 reason does not. Also work on stopping (the program needs a limit such as a maximum number of steps) and on tool descriptions, which carry more than the name. Next step: trace the laser cutter request on paper again, label each step 'model' or 'program', and mark where a step limit would be checked."
+}

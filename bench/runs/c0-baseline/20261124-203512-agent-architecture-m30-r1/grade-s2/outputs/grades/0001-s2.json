@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the loop is what makes it an agent. The model picks an action, it gets run, and the result comes back for the next step. A longer prompt or a bigger model changes what one call can do, but doesn't create that cycle."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the model outputs a request that names check_calendar and gives its arguments (the input values: the machine and the date). It is only text asking for something. Your program reads that request and runs the tool."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Leaving it to run isn't a safeguard. After 40 steps of the same edit and the same failing test, there is no sign that more steps will help, and each one is another model call you pay for. The answer is b: a step limit in the program that stops the loop and reports what happened, so a person can step in. Think of redialing a number 40 times: at some point you need a rule that says stop and try something else."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "4 is correct, and so is your count of three tool requests plus one final answer. The wrong part is that the model runs a tool itself. On each of the first three calls it only outputs a request; your program runs the tool and passes the result into the next call. So for check_calendar: the model asks, your Python function looks up the booking, and the model reads the result on call 2."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, with both parts: the result goes into the model's next input, and the reason is so the model can decide what to do next (which may be writing the final answer). Your group chat picture works well, as long as you remember that the program is what posts the tool's reply."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name does help, but it is only part of what the model is given. The program also sends a tool description: what the tool does and which parameters (named inputs) it takes. For example, check_calendar alone doesn't say whether it covers machine bookings or class dates; a description such as \"Shows whether a machine is booked on a given date\" does. Next time, answer with name, purpose and parameters."
+    }
+  ],
+  "summary": "Three correct (q1, q2, q5), two partial (q4, q6) and one wrong (q3). You have the shape of the loop: the model asks, the result comes back, and the model decides what's next. Work on who does what: the model only requests a tool and the program runs it (your q4 reason says otherwise, although your q2 choice was right). Also remember that the program needs a stopping rule such as a step limit. Next step: trace \"Is the laser cutter free tomorrow?\" and label each step \"model\" or \"program\", including what stops the loop if it never finishes."
+}

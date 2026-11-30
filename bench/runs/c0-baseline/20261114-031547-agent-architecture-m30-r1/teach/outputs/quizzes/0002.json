@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant is on step 4 of one request, and the model needs the student's original question to write its answer. Why does the model have it on step 4?",
+      "options": [
+        {"id": "a", "text": "The model keeps its earlier inputs from step to step, like a person would"},
+        {"id": "b", "text": "The program sends the whole transcript, question included, on every call"},
+        {"id": "c", "text": "The model fetches the question back from the booking system as needed"},
+        {"id": "d", "text": "The question was stored in the tool descriptions when the session began"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A request takes three model calls. Call 1 has 1,200 input tokens. The program then appends the model's tool request (100 tokens) and a tool result (600 tokens) and makes call 2. It appends another request (100 tokens) and a result (1,400 tokens) and makes call 3. The program re-sends the whole transcript each time. How many input tokens were sent in total across the three calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student finished band saw training and the assistant recorded it in the chat. On Wednesday the same student starts a new session, and the assistant asks whether they have been trained. Which change fixes this?",
+      "options": [
+        {"id": "a", "text": "Use a model with a larger window so Monday's chat can still fit"},
+        {"id": "b", "text": "Add more detail about training rules to the assistant's instructions"},
+        {"id": "c", "text": "Save the status to a record and load it at each session start"},
+        {"id": "d", "text": "Ask the model to remember the student's name for the next session"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student asks how often to oil the lathe. The manual store holds a chunk reading only \"Oil every 40 hours of use.\" and it was never returned by search, even though it answers the question. Which fix targets this cause?",
+      "options": [
+        {"id": "a", "text": "Add the machine name and section heading to the top of each chunk"},
+        {"id": "b", "text": "Paste all the manuals into the assistant's instructions on each call"},
+        {"id": "c", "text": "Ask the model to guess the lathe's oiling schedule from training"},
+        {"id": "d", "text": "Retrieve a single chunk instead of several to keep the context small"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A teammate says: \"Just pick a model with a huge context window and put every manual in it, so we never need retrieval.\" In one or two sentences, give two reasons this is a poor choice for a small budget."
+    }
+  ]
+}

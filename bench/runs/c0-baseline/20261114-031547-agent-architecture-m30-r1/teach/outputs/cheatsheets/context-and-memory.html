@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    body { max-width: 40rem; margin: 0 auto; padding: 2rem 1.25rem; font-family: Charter, Georgia, serif; line-height: 1.5; color: #1f1d1a; background: #fffdf8; }
+    h1 { font-size: 1.6rem; } h2 { font-size: 1.1rem; margin-top: 1.6rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid #e4dfd4; }
+    @media (prefers-color-scheme: dark) { body { background: #171614; color: #e9e5dc; } th, td { border-color: #36332e; } }
+  </style>
+</head>
+<body>
+  <h1>Context and memory in an agent</h1>
+  <p>From <a href="../lessons/0001-context-and-memory-in-an-agent.html">the lesson</a>.</p>
+  <h2>Where information lives</h2>
+  <table>
+    <thead><tr><th>Place</th><th>Holds</th><th>Lasts</th><th>Makerspace example</th></tr></thead>
+    <tbody>
+      <tr><td>Context</td><td>What the model sees on this call</td><td>One call; re-sent each step</td><td>Instructions, tool descriptions, transcript</td></tr>
+      <tr><td>Notes</td><td>Small facts that outlive a session</td><td>Until you change them</td><td>Training status per student</td></tr>
+      <tr><td>Manual store</td><td>Bulk reference, searched by passage</td><td>Until the manuals change</td><td>Machine manuals as chunks</td></tr>
+    </tbody>
+  </table>
+  <h2>Rules to remember</h2>
+  <ul>
+    <li>The model sees only its context; a call keeps nothing from the last one.</li>
+    <li>Cost of a request = sum of the input of every call. Big tool results are paid for again on each later call.</li>
+    <li>More context is not better: it costs more and can reduce accuracy (context rot).</li>
+    <li>Test for each item: who needs it, how big is it, must it outlive the session?</li>
+    <li>Retrieval quality caps answer quality: put the machine name and heading in every chunk; consider meaning and keyword search together.</li>
+  </ul>
+  <h2>Token cost arithmetic</h2>
+  <p>Call n input = call n-1 input + model request + tool result. Total = sum of all call inputs.</p>
+</body>
+</html>

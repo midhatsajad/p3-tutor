@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student tells your assistant that their project is a wooden clock. The program saves nothing from that chat. On Wednesday the student opens a new session with the same model and asks, \"What was my project?\" What is true?",
+      "options": [
+        {"id": "a", "text": "The model recalls it, having stored the chat itself"},
+        {"id": "b", "text": "The model recalls it if its window is large"},
+        {"id": "c", "text": "The model lacks it, as nothing supplies that fact"},
+        {"id": "d", "text": "The model recalls it, having trained on Monday's chat"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "The first model call receives 900 tokens of instructions, tool definitions and question. The model replies with a 60-token tool request, and the tool returns 400 tokens. The program keeps the whole history and adds nothing else. How many input tokens does the second model call receive?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A repair-help session has grown very long. Your team wants it to continue with a much smaller context while still carrying forward the goal, what has been tried and what is still open. Which approach fits best?",
+      "options": [
+        {"id": "a", "text": "Summarize the older history and continue from that summary"},
+        {"id": "b", "text": "Delete the older history and continue with recent messages"},
+        {"id": "c", "text": "Use a larger window and keep sending all history"},
+        {"id": "d", "text": "Tell the model to ignore older history it receives"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Last week the assistant saved a note: \"3D printer 1 is free Friday at 2 pm.\" Today the student asks to book that slot. What should the assistant do?",
+      "options": [
+        {"id": "a", "text": "Trust the saved note, since it records an earlier check"},
+        {"id": "b", "text": "Check the live calendar, since the note may be stale"},
+        {"id": "c", "text": "Ask the model, since it saw the calendar last week"},
+        {"id": "d", "text": "Search the manuals, since they describe how the printers work"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A manual is 300 pages long and a typical question needs about one page. What is the name for the step of finding the relevant passages in stored material and adding only those to the model's context?"
+    }
+  ]
+}

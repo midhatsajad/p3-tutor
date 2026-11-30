@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflow or agent: who decides the next step?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Here are four designs for part of your makerspace assistant. Which one is an agent rather than a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Code always searches the manuals first, then one detailed prompt guides the model's answer"},
+        {"id": "b", "text": "Code reruns the model again and again until its reply passes a format check"},
+        {"id": "c", "text": "The model reads each result, then chooses which tool to use next, if any"},
+        {"id": "d", "text": "Code calls the model five times in a set order, passing each output onward"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A program asks the model to label each student question as \"manual\", \"calendar\" or \"booking\". The program's code then runs the fixed list of steps written for that label. The model has made a choice here. Is this design a workflow or an agent? Answer in one word."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which of these jobs is the best fit for a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Troubleshooting a failed print, where each finding decides what must be checked next"},
+        {"id": "b", "text": "Sending daily booking reminders, where the same lookup and message steps always run"},
+        {"id": "c", "text": "Helping plan a student's project, where the needed machines and steps vary widely"},
+        {"id": "d", "text": "Tracing an unusual machine fault, where nobody can tell beforehand which manuals matter"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Students ask, \"Is the 3D printer free on Friday, and what material does it take?\" In a workflow design, the model is called once to pick out the machine and date, the code then checks the calendar and searches the manual, and the model is called once more to write the reply. In an agent design, each model call either requests exactly one tool or writes the final answer; it requests the calendar check, then the manual search, then answers. If every request goes exactly this way, how many more model calls does the agent design make than the workflow design over 200 requests?",
+      "unit": "model calls"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team's booking assistant is an agent. In testing, it sometimes books a machine without checking the student's training record. Which change guarantees that nobody is booked without passing the training check?",
+      "options": [
+        {"id": "a", "text": "Add a firm system prompt rule saying the training check must never be skipped"},
+        {"id": "b", "text": "Switch to a larger model that follows long lists of instructions far more reliably"},
+        {"id": "c", "text": "Give the agent a step limit so each booking run ends after ten steps"},
+        {"id": "d", "text": "Have the code run the training check itself and book only if it passes"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "One of your assistant's jobs needs the same steps in the same order every time. At the design review, you argue for a fixed workflow instead of an agent. Apart from cost and speed, give one advantage of the workflow, in a few words or one sentence."
+    }
+  ]
+}

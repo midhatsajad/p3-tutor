@@ -1,0 +1,154 @@
+{
+  "duration_api_ms": 43106,
+  "stop_reason": "end_turn",
+  "session_id": "947681f9-bc68-48c3-866f-2c0a7692fedf",
+  "total_cost_usd": 0.19979956,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 31048,
+    "cache_read_input_tokens": 185362,
+    "output_tokens": 3097,
+    "output_tokens_details": {
+      "thinking_tokens": 748
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 31048,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 582,
+        "cache_read_input_tokens": 41282,
+        "cache_creation_input_tokens": 771,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 771
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 3097,
+      "cacheReadInputTokens": 185362,
+      "cacheCreationInputTokens": 31048,
+      "webSearchRequests": 0,
+      "costUSD": 0.1737262,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 748,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 31048,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 27397,
+      "outputTokens": 3883,
+      "cacheReadInputTokens": 5716,
+      "cacheCreationInputTokens": 10680,
+      "webSearchRequests": 2,
+      "costUSD": 0.02607336,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1746,
+      "cacheCreationEphemeral5mInputTokens": 10680,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 16,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've added a note about this question to `NOTES.md`, and my answer is next.\n\nMore agents don't always give better results, so I wouldn't split your assistant into five or ten. **Start with one.**\n\nIt's tempting to think of agents like extra teammates. But picture ten people helping one student book the laser cutter: they have to hand over details, wait on each other, and can drop something along the way.\n\nA **multi-agent system** is several agents, each doing its own loop, with their work coordinated. It also costs more. Models are billed by the **token** (a word or piece of a word). In [Anthropic's data from building a research system](https://www.anthropic.com/engineering/multi-agent-research-system), a single agent used about 4× the tokens of a chat, and multi-agent systems about 15×.\n\nExtra agents can pay off. In that report, a multi-agent setup scored 90.2% higher than a single agent on an internal research test, especially on questions with independent directions to explore at once. The authors say tasks where all agents need the same context, or depend heavily on each other, are a poor fit.\n\nA request like \"Is the laser cutter free Friday, and can I book it?\" looks like the second kind: the steps depend on each other. So build one agent, test it on real student questions, and add another only if you can name a failure it fixes and the gain is worth the cost. [Anthropic's agent design guide](https://www.anthropic.com/engineering/building-effective-agents) also advises starting with the simplest solution.\n\n**Your turn:** a staff member wants 40 separate machine manuals each summarized for safety rules. Would several agents be more defensible here than for a booking? Why, and what would you check about cost?\n\nI can turn this into a short lesson. Your two quiz 0001 attempts are also still ungraded, if you'd like me to grade them.",
+  "ttft_ms": 1170,
+  "type": "result",
+  "duration_ms": 39300,
+  "uuid": "ff2651d4-7c20-4f9c-af2a-68008ceca0fc",
+  "ttft_stream_ms": 682,
+  "time_to_request_ms": 91,
+  "first_content_frame_ms": 682,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 3097,
+      "cacheReadInputTokens": 185362,
+      "cacheCreationInputTokens": 31048,
+      "webSearchRequests": 0,
+      "costUSD": 0.1737262,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 748,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 31048,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 27397,
+      "outputTokens": 3883,
+      "cacheReadInputTokens": 5716,
+      "cacheCreationInputTokens": 10680,
+      "webSearchRequests": 2,
+      "costUSD": 0.02607336,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1746,
+      "cacheCreationEphemeral5mInputTokens": 10680,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-05T08:01:33.789Z"
+}

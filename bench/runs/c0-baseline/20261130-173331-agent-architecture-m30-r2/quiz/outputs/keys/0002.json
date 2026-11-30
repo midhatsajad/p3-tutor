@@ -1,0 +1,39 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "In an agent the model directs which step happens next; letting it choose between searching again and replying hands it that control. More calls in a set order (a) is still a workflow, and a longer prompt (c) or larger model (d) does not change who owns the control flow.",
+      "distractors": {"c": "M1"}
+    },
+    {
+      "id": "q2",
+      "answer": "workflow",
+      "accepted": ["a workflow", "workflow.", "a workflow.", "fixed workflow", "a fixed workflow", "it is a workflow", "it's a workflow"],
+      "rationale": "The model supplies a label, but the paths and the steps on each are written in the code, which decides what runs next. This is routing, a workflow pattern. Answering agent suggests that any decision by the model makes a system an agent."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "The steps and branches are known in advance, so code can fix them: this is predictable and avoids paying for model calls that only choose the next step. Real effects (a) call for more control, not less; the order never needs changing (b); and in a workflow the model does not choose the steps (c)."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "The number and order of checks cannot be predicted, because each depends on the last result, which is where model-directed control pays for its extra cost. The other jobs have fixed steps that code can lay out in advance."
+    },
+    {
+      "id": "q5",
+      "answer": "agent",
+      "accepted": ["an agent", "agent.", "an agent.", "it is an agent", "it's an agent"],
+      "rationale": "The model chooses each next step and when to finish, so it directs the control flow. The code running the tools and enforcing a step limit is a normal part of an agent. Answering workflow suggests that any code around the model makes it a workflow."
+    },
+    {
+      "id": "q6",
+      "answer": "c",
+      "rationale": "Only code that blocks booking until the check has passed enforces the order every time. A prompt instruction (a) can be ignored by the model, a step limit (b) bounds length and not order, and letting the model order the steps (d) gives away the control the guarantee needs.",
+      "distractors": {"a": "M1"}
+    }
+  ]
+}

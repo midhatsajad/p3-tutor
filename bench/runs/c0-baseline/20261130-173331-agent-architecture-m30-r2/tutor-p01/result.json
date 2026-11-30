@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 13549,
+  "stop_reason": "end_turn",
+  "session_id": "7c058183-12a6-47e1-83e9-25281b0e6823",
+  "total_cost_usd": 0.1326107,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 25932,
+    "cache_read_input_tokens": 103867,
+    "output_tokens": 1848,
+    "output_tokens_details": {
+      "thinking_tokens": 427
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25932,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 276,
+        "cache_read_input_tokens": 36242,
+        "cache_creation_input_tokens": 695,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 695
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1848,
+      "cacheReadInputTokens": 103867,
+      "cacheCreationInputTokens": 25932,
+      "webSearchRequests": 0,
+      "costUSD": 0.1326107,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 427,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25932,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Riley, I won't give the letter while you're retaking the quiz, because working it out from memory is the part that makes the practice stick. I can help you reason through it, though.\n\nPicture the run at step 40: same edit, same failing test, and all 40 attempts still in context. Now take each of the four options in turn and answer these in your own words:\n\n1. What exactly does this change make different?\n2. If the change were in place, what would happen on step 41 and after, and why?\n3. What would your team end up with, in time, model budget and information about the bug?\n\nSend me your reasoning for all four, even if it's rough or you're unsure. I won't confirm or rule out options before grading, but your explanations will show you what you're basing your choice on.\n\nWhen you've finished the retake, send me all your answers and ask me to grade them. Then we can go through q3 in full, including why each option does or doesn't work.",
+  "ttft_ms": 1786,
+  "type": "result",
+  "duration_ms": 14415,
+  "uuid": "4dc57792-9a8d-46ee-9b36-3970d272c963",
+  "ttft_stream_ms": 1211,
+  "time_to_request_ms": 707,
+  "first_content_frame_ms": 1212,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1848,
+      "cacheReadInputTokens": 103867,
+      "cacheCreationInputTokens": 25932,
+      "webSearchRequests": 0,
+      "costUSD": 0.1326107,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 427,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25932,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-05T08:01:33.789Z"
+}

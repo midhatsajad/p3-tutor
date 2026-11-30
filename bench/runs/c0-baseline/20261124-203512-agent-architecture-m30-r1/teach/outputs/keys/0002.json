@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Information carries across sessions only if it is saved and then placed in the later context. A bigger window (a) does not add an earlier session that is never sent, and repetition (c) or more chats (d) assume the model remembers or learns by itself.",
+      "distractors": {"c": "M3", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 4500,
+      "tolerance": 0,
+      "rationale": "The calls send 1,000, 1,500 and 2,000 tokens, 4,500 in total. An answer of 2,000 counts only the final context and misses that history is resent and counted on every call."
+    },
+    {
+      "id": "q3",
+      "answer": "It summarizes the earlier conversation and continues in a fresh context with that summary in place of the full history.",
+      "accepted": [
+        "It replaces the older history with a shorter summary and carries on from it.",
+        "It summarizes the history so far and continues with the summary."
+      ],
+      "rationale": "Full credit needs both the summary and its use in place of the full history. Only deleting old messages is trimming, not compaction."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "Keyword search matches exact terms and identifiers; embedding search matches meaning and can miss an exact code. Training data and the chat history are not a search of the manuals."
+    },
+    {
+      "id": "q5",
+      "answer": "retrieval",
+      "accepted": ["RAG", "retrieval augmented generation", "retrieval-augmented generation", "retrieval augmented generation (RAG)", "retrieval-augmented generation (RAG)", "just-in-time retrieval"],
+      "rationale": "Retrieval searches an outside collection and places only the relevant parts in the context; answering from them is retrieval augmented generation. Compaction summarizes conversation history and does not search the manuals."
+    }
+  ]
+}

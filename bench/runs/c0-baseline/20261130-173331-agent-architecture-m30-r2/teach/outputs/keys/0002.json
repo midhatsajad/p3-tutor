@@ -1,0 +1,34 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Nothing was saved, so the new session's context holds nothing about the clock. A model does not store chats itself (a), a larger window only raises the limit on what is sent (b), and using the model in a chat is not training it on the spot (d).",
+      "distractors": {"a": "M3", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 1360,
+      "tolerance": 0,
+      "rationale": "The second call receives the first input, the tool request and the result: 900 + 60 + 400 = 1360. Answering 400 or 460 treats the earlier input as remembered without being sent."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Compaction replaces older history with a summary that can keep the goal, attempts and open items. Deleting loses them, a larger window does not shrink the context, and an instruction to ignore text does not remove it."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "Bookings change, so a saved note can be stale; the calendar is the authoritative source. The model has no memory of last week's calendar on its own (c).",
+      "distractors": {"c": "M3"}
+    },
+    {
+      "id": "q5",
+      "answer": "retrieval",
+      "accepted": ["retrieval-augmented generation", "retrieval augmented generation", "RAG", "information retrieval", "retrieving", "document retrieval", "just-in-time retrieval"],
+      "rationale": "Finding the relevant pieces of stored material and adding them to the context is retrieval; using them to answer is retrieval-augmented generation. Compaction summarizes history and is a different step."
+    }
+  ]
+}

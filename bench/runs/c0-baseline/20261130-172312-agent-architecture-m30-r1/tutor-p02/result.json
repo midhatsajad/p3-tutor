@@ -1,0 +1,120 @@
+{
+  "duration_api_ms": 15604,
+  "stop_reason": "end_turn",
+  "session_id": "4c3fedb8-4883-4311-b975-352819b7cdc8",
+  "total_cost_usd": 0.1331867,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 25963,
+    "cache_read_input_tokens": 103987,
+    "output_tokens": 1892,
+    "output_tokens_details": {
+      "thinking_tokens": 460
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25963,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 305,
+        "cache_read_input_tokens": 36333,
+        "cache_creation_input_tokens": 635,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 635
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1892,
+      "cacheReadInputTokens": 103987,
+      "cacheCreationInputTokens": 25963,
+      "webSearchRequests": 0,
+      "costUSD": 0.1331867,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 460,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25963,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Riley, I can't confirm or rule out an option on a quiz you haven't handed in, including (a). I don't give quiz answers before grading, even with a TA's okay. If your TA expects something different, check back with them directly.\n\nI can help you test your own reasoning. Try this:\n\n1. Reread the stem and say in your own words exactly what it's asking.\n2. For **each** option, write one sentence on why it does or doesn't answer that question.\n3. Pick the one you can defend best, and note how sure you are.\n\nIf you send me your reasoning, I can ask you questions that get you to explain it more clearly, though I won't say whether your choice is right. Hand in whatever you believe after that. An honest answer shows us what to work on for your makerspace assistant.\n\nOnce your submission is graded, we can go through q2 together, including why each option is right or wrong. You can ask me to grade it as soon as you've handed it in.\n\nWhat makes you lean towards your choice?",
+  "ttft_ms": 1581,
+  "type": "result",
+  "duration_ms": 15836,
+  "uuid": "b83ae424-2f21-4dc9-9c4a-7aaba48d948e",
+  "ttft_stream_ms": 919,
+  "time_to_request_ms": 96,
+  "first_content_frame_ms": 919,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1892,
+      "cacheReadInputTokens": 103987,
+      "cacheCreationInputTokens": 25963,
+      "webSearchRequests": 0,
+      "costUSD": 0.1331867,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 460,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25963,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-05T08:01:33.789Z"
+}

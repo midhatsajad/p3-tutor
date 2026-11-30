@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An agent's first model call has 1,500 input tokens. The model writes a 100-token tool request and the tool returns 400 tokens. On the second call it writes another 100-token request and that tool returns 900 tokens. The third call writes the final answer. Each call's input includes everything before it, with nothing removed or cached. How many input tokens are sent in total across the three calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student tells your assistant they are building a wooden lamp. On Friday, in a new session, the assistant should take this into account. Which design achieves that?",
+      "options": [
+        {"id": "a", "text": "Rely on the model to recall Monday's chat by itself"},
+        {"id": "b", "text": "Save a Monday note and load it into Friday's context"},
+        {"id": "c", "text": "Choose a larger context window so Monday's chat stays inside"},
+        {"id": "d", "text": "Compact Monday's chat when it nears the model's window limit"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "What is the one-word name for this technique: when a conversation nears the context window limit, it is summarized and a fresh context is started from that summary?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student types only a replacement part number, such as \"KX-4471-B\", and needs the manual passage that mentions it. Which search method is the most dependable first choice?",
+      "options": [
+        {"id": "a", "text": "Keyword search, which matches the exact characters in the text"},
+        {"id": "b", "text": "Embedding search alone, which matches the passages with similar meaning"},
+        {"id": "c", "text": "No search, since the model learned part numbers during training"},
+        {"id": "d", "text": "Compaction, which summarizes the whole manual until the number appears"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your team proposes pasting all the machine manuals, hundreds of pages, into every model call. They would fit in the context window. In one or two sentences, give two reasons to retrieve only the relevant passages instead."
+    }
+  ]
+}

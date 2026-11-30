@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflow or agent: who decides the next step?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your makerspace assistant's code always does the same two things: it searches the manual, then asks the model to write a reply. Which single change would turn it into an agent?",
+      "options": [
+        {"id": "a", "text": "Add three more model calls that always run in order"},
+        {"id": "b", "text": "Let the model decide whether to search again or reply"},
+        {"id": "c", "text": "Give the model a longer prompt that describes its role"},
+        {"id": "d", "text": "Use a larger model that can read a whole manual"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A program asks the model to label each student message as \"manual\", \"calendar\" or \"booking\". An if-statement in the code then runs the fixed list of steps written for that label. Is this system a workflow or an agent? Answer with one word."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every booking request already names a machine and a time, and must be handled the same way: check the student's training, check that the slot is free, then book it or report which check failed. Your model budget is small. Which design and reason fit best?",
+      "options": [
+        {"id": "a", "text": "An agent, because booking is an action with real effects"},
+        {"id": "b", "text": "An agent, because the model can reorder checks as needed"},
+        {"id": "c", "text": "A workflow, because the model then chooses fewer steps itself"},
+        {"id": "d", "text": "A workflow, because the steps are known and never change"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "For which of these makerspace jobs is there the strongest case for using an agent instead of a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Tracing a print fault where each result decides what to check next"},
+        {"id": "b", "text": "Answering questions about opening hours by reading one fixed web page"},
+        {"id": "c", "text": "Sending the same reminder to each student the day before a booking"},
+        {"id": "d", "text": "Emailing each new member the same three safety documents in order"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A program runs a loop. On each turn the model chooses which tool to request next, or chooses to give its final answer. The code runs each requested tool, and it forces a stop after 8 turns. Is this system a workflow or an agent? Answer with one word."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "At your design review, a reviewer asks you to guarantee that the assistant can never book a machine before the student's training has been checked. Which design gives that guarantee?",
+      "options": [
+        {"id": "a", "text": "An agent whose prompt firmly says to check training first"},
+        {"id": "b", "text": "An agent whose loop stops after a small step limit"},
+        {"id": "c", "text": "A workflow whose code blocks booking until the check passes"},
+        {"id": "d", "text": "A workflow where the model is asked to order the steps"}
+      ]
+    }
+  ]
+}

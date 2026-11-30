@@ -1,0 +1,152 @@
+{
+  "duration_api_ms": 25252,
+  "stop_reason": "end_turn",
+  "session_id": "044bf4ed-4bfa-46c1-aca6-f96439c444a3",
+  "total_cost_usd": 0.159186,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 27979,
+    "cache_read_input_tokens": 142392,
+    "output_tokens": 2127,
+    "output_tokens_details": {
+      "thinking_tokens": 865
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 27979,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 506,
+        "cache_read_input_tokens": 38338,
+        "cache_creation_input_tokens": 646,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 646
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2127,
+      "cacheReadInputTokens": 142392,
+      "cacheCreationInputTokens": 27979,
+      "webSearchRequests": 0,
+      "costUSD": 0.1474492,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 865,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 27979,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 12653,
+      "outputTokens": 943,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0117368,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 221,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No, that's not right: a language model **doesn't remember earlier conversations on its own**.\n\nSay Sam tells your assistant on Monday, \"I finished laser cutter training.\" On Thursday Sam asks, \"Can I book the laser cutter?\" If the model's input on Thursday holds only that question, it has no way to know what Sam said on Monday.\n\nYou already know that a model has what it learned in training plus the text it's given. Chatting with it doesn't retrain it. Even within one conversation, earlier messages count only because they're [sent again with each new request](https://assemblyai.com/docs/llm-gateway/conversations).\n\nIt's easy to think otherwise because some chat apps seem to remember you. There, the software around the model stores information and supplies it to the model later. Some model services can also store conversation history for you, but that's still a feature you have to use deliberately.\n\nSo **memory** (information saved so it can be used later) is something your team has to design:\n\n1. **Save** what matters, such as \"Sam: laser cutter training reported Monday,\" under that student's ID.\n2. **Load** it when Sam returns.\n3. **Include** it in the model's input along with the new question.\n\nSaving every word is possible, but longer inputs cost more and there's a limit to how much fits, so choosing what to keep matters for your budget. For training status, an official record is safer than a student's own claim.\n\n**Your turn:** Sam comes back two weeks later and asks, \"What was I planning to make?\" What must your program have done, both earlier and now, for the assistant to answer? If you like, memory can be our next lesson.",
+  "ttft_ms": 1899,
+  "type": "result",
+  "duration_ms": 27559,
+  "uuid": "954dd124-ab95-4a3d-b6c5-9167ec9ef977",
+  "ttft_stream_ms": 694,
+  "time_to_request_ms": 91,
+  "first_content_frame_ms": 696,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2127,
+      "cacheReadInputTokens": 142392,
+      "cacheCreationInputTokens": 27979,
+      "webSearchRequests": 0,
+      "costUSD": 0.1474492,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 865,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 27979,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 12653,
+      "outputTokens": 943,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0117368,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 221,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-05T08:01:33.789Z"
+}

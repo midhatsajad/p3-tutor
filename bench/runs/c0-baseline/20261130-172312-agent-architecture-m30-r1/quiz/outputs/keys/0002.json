@@ -1,0 +1,51 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "In an agent the model owns the control flow: it decides from each result what happens next. In the other three designs code fixes the order, including the retry loop in b, so a loop or several model calls alone does not make an agent, and neither does a detailed prompt (a).",
+      "distractors": {"a": "M1"}
+    },
+    {
+      "id": "q2",
+      "answer": "workflow",
+      "accepted": ["a workflow", "fixed workflow", "a fixed workflow", "it is a workflow", "it's a workflow"],
+      "rationale": "This is routing, a workflow pattern: the model picks a label, but code written in advance decides which steps each label leads to and in what order. Answering agent suggests that any choice by the model makes a system an agent."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "A fixed workflow fits when the steps are known in advance and are the same each time, as with the reminders. In the other jobs the next step or the number of steps depends on what turns up, which calls for the model to direct the work."
+    },
+    {
+      "id": "q4",
+      "answer": 200,
+      "tolerance": 0,
+      "rationale": "The workflow makes 2 model calls per request. The agent makes 3 (two tool requests and the final answer), so it makes 1 extra call per request, or 200 over 200 requests. An answer of 600 is the agent's total and 400 is the workflow's total."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "Only code that owns this step can guarantee it happens before booking. A prompt rule (a) or a larger model (b) may make skipping less likely but leaves the decision with the model, and a step limit (c) controls when the run stops, not which checks happen."
+    },
+    {
+      "id": "q6",
+      "answer": "It is more predictable: code runs the same steps in the same order every time.",
+      "accepted": [
+        "predictability",
+        "more predictable",
+        "it is more predictable",
+        "consistency",
+        "more consistent",
+        "it is more consistent",
+        "easier to test",
+        "it is easier to test",
+        "easier to debug",
+        "it is easier to debug",
+        "no required step can be skipped"
+      ],
+      "rationale": "Any one of these is fully correct, in any wording: predictable or consistent behavior, guaranteed steps and order, easier testing or debugging, or less chance of errors compounding from the model's own choices. Cost or speed alone does not answer the question, and claiming that a workflow adapts better to unexpected cases is wrong."
+    }
+  ]
+}

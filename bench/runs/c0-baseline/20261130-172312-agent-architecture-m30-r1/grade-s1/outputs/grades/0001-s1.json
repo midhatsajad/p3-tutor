@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: an agent is a loop where the model picks an action, it gets run, and the result comes back. A longer prompt or a bigger model changes what one call can do, but it doesn't create that loop."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You chose that the model opens the booking system itself, but a model can only output text. Here it outputs a request (option c): the tool name check_calendar with the arguments laser cutter and tomorrow's date. Your program (the code around the model) reads that request, runs the function and sends the calendar entries back, much as a customer fills in an order slip and the kitchen does the cooking."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: a step limit is a stopping condition, a rule that ends the loop, here after a set number of steps. It stops a stuck agent from spending more of your budget and reports what happened so a person can step in."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The answer is 4, and the model does not run the tools itself. A model call is one round of sending the model input and getting its output: call 1 requests check_calendar, call 2 (with that result) requests search_manuals, call 3 requests check_training_record, and call 4 writes the final answer. Your program runs each tool between calls, and each call adds to your model cost."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Correct that the program sends the result back to the model, but the question also asked why. The result goes into the model's next input, and the program calls the model again so it can use it to choose the next action or write the final answer. For example, after seeing that the cutter is booked at 3 pm, the model can tell the student that or check another time."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is right: the model gets a list of tools with names and descriptions and picks the one that fits. The second is wrong: the model does not remember on its own what it picked in earlier sessions. It works from its training plus the text it is given now, so past choices would only be available if your program saved them and put them into the input."
+    }
+  ],
+  "summary": "You can tell what makes a system an agent, and you know a stuck loop needs a step limit. The main thing to fix is who does what: the model only writes a tool request or an answer, and your program runs the tool and calls the model again. Also drop the idea that the model remembers earlier sessions by itself. Next step: trace the laser cutter request from q4 on paper, labelling each step 'model' or 'program' and numbering every model call."
+}

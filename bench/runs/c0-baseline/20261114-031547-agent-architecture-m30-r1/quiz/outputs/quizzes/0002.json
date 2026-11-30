@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows or agents: who owns the control flow?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In agent architecture, what is the main difference between a workflow and an agent?",
+      "options": [
+        {"id": "a", "text": "A workflow calls no model, while an agent calls one"},
+        {"id": "b", "text": "Code fixes a workflow's steps, while an agent's model chooses its own"},
+        {"id": "c", "text": "A workflow uses fewer tools, while an agent uses many more"},
+        {"id": "d", "text": "A workflow keeps no memory, while an agent saves everything"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every booking request at the makerspace needs the same three steps in the same order: check the student's training status, check the calendar, then write the booking. Which design is the better choice, and why?",
+      "options": [
+        {"id": "a", "text": "An agent, because it can handle any request a student sends"},
+        {"id": "b", "text": "An agent, because a loop always gives more accurate answers"},
+        {"id": "c", "text": "A fixed workflow, because the known steps need no model decisions"},
+        {"id": "d", "text": "A fixed workflow, because workflows never need to call a model"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A student writes: \"My laser cuts are scorched and uneven, and I don't know why.\" The right steps depend on what each lookup finds: manual pages, machine settings, past bookings. Which design fits this request best?",
+      "options": [
+        {"id": "a", "text": "An agent, because the needed steps cannot be listed in advance"},
+        {"id": "b", "text": "A fixed workflow, because workflows are always cheaper to run"},
+        {"id": "c", "text": "A fixed workflow, because the model should never choose a tool"},
+        {"id": "d", "text": "An agent, because any request with a model needs a loop"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A program makes one model call to label each question as \"manual\", \"booking\" or \"other\". Its own code then sends the question down one of three fixed paths, and each path ends in a final answer. Who owns the control flow, and what is this system?",
+      "options": [
+        {"id": "a", "text": "The model owns it, so this is an agent"},
+        {"id": "b", "text": "The model owns it, so this is a workflow"},
+        {"id": "c", "text": "The code owns it, so this is an agent"},
+        {"id": "d", "text": "The code owns it, so this is a workflow"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "For one routine task, a fixed workflow always makes exactly 2 model calls. An agent doing the same task averages 5 model calls, because each loop step is a separate call. Assuming every call costs the same, how many more model calls does the agent make than the workflow over 200 requests?",
+      "unit": "calls"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A model is given three tools and a goal. It chooses which tool to call next and decides when to stop, and the program only runs what it asks for. Is this a workflow or an agent? Answer with one word."
+    }
+  ]
+}

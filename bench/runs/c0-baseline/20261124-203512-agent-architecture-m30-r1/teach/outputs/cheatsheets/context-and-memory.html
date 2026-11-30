@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: context and memory</title>
+<style>
+  :root { --bg:#fffdf8; --text:#1f1d1a; --rule:#e4dfd4; --accent:#9a4517; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#171614; --text:#e9e5dc; --rule:#36332e; --accent:#eaa77a; } }
+  body { margin:0; background:var(--bg); color:var(--text); font-family: Charter, Georgia, serif; line-height:1.5; }
+  main { max-width:42rem; margin:0 auto; padding:2rem 1.25rem; }
+  h1 { font-size:1.6rem; } h2 { font-size:1.15rem; margin-top:1.75rem; }
+  a { color:var(--accent); }
+  table { width:100%; border-collapse:collapse; font-size:0.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:0.4rem 0.5rem; border-bottom:1px solid var(--rule); }
+  @media print { :root { --bg:#fff; --text:#000; --rule:#ccc; --accent:#000; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Context and memory</h1>
+<p>From <a href="../lessons/0001-context-and-memory.html">lesson 1</a>.</p>
+<h2>Where does a piece of information go?</h2>
+<table>
+<tr><th>If it is...</th><th>Then...</th></tr>
+<tr><td>Small and needed on every call</td><td>Put it in the context</td></tr>
+<tr><td>Produced during this task</td><td>Keep it in the message list; clear or summarize when bulky</td></tr>
+<tr><td>Needed in a later session, with no other official home</td><td>Save it to long-term memory; load it next time</td></tr>
+<tr><td>Owned by an official system (training, bookings)</td><td>Look it up with a tool when needed</td></tr>
+<tr><td>Part of a large collection (manuals)</td><td>Retrieve the relevant chunks, or include it all if it fits and the cost is acceptable</td></tr>
+</table>
+<h2>Terms</h2>
+<table>
+<tr><td><strong>Token</strong></td><td>Small unit of text a model reads and writes</td></tr>
+<tr><td><strong>Context window</strong></td><td>Limit, in tokens, on what the model can work with at once, output included</td></tr>
+<tr><td><strong>Stateless</strong></td><td>Keeps no conversation record between requests</td></tr>
+<tr><td><strong>Context rot</strong></td><td>Accuracy and recall degrade as the context grows</td></tr>
+<tr><td><strong>Compaction</strong></td><td>Summarize history and continue from the summary</td></tr>
+<tr><td><strong>Short-term / long-term memory</strong></td><td>Within one conversation / across sessions</td></tr>
+<tr><td><strong>Retrieval (RAG)</strong></td><td>Search outside material, add the relevant parts to the context, answer from them</td></tr>
+<tr><td><strong>Keyword / embedding search</strong></td><td>Matches exact words / similar meaning; they can be combined</td></tr>
+</table>
+<h2>Counting input cost</h2>
+<p>Add the input size of <em>every</em> call, not just the last one. Multiply by the price per token, then add output cost.</p>
+<h2>Memory checklist</h2>
+<p>Who writes it? Who reads it, and when? Whose is it? How does it get corrected or deleted?</p>
+</main>
+</body>
+</html>

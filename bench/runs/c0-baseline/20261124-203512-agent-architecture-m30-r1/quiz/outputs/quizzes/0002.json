@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflow or agent: who decides the next step?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In a workflow, your code fixes in advance the steps or paths that can be taken. In an agent, the model decides as it goes which step or tool comes next. Which of these designs is an agent?",
+      "options": [
+        {"id": "a", "text": "Code calls the model three times, always in order: outline, draft, then polish"},
+        {"id": "b", "text": "Code always searches the manual first, then has the model answer from that page"},
+        {"id": "c", "text": "Code loops, running whichever tool the model picks next until the model finishes"},
+        {"id": "d", "text": "Code asks the model for a date, then always checks the calendar for that date"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A makerspace assistant first asks the model to label each question as \"manual\" or \"booking\". The code then runs the fixed series of steps it has for that label. Is this design a workflow or an agent? Answer in one word."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every Friday your assistant must read the week's bookings, total the hours for each machine, and write a short summary. The steps never change and the model budget is small. Which design and reason fit best?",
+      "options": [
+        {"id": "a", "text": "An agent, since any task that reads data with tools needs the model in charge"},
+        {"id": "b", "text": "A workflow, since the steps are known and fixed code is cheaper and predictable"},
+        {"id": "c", "text": "An agent, since steps chosen by a model are more reliable than steps in code"},
+        {"id": "d", "text": "A workflow, since fixed code lets the model skip any step it finds unnecessary"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which makerspace request gives the strongest reason to use an agent instead of a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "\"Show my bookings.\" It needs one calendar lookup and then a formatted list"},
+        {"id": "b", "text": "\"Summarize this safety page.\" It needs one page fetched and then summarized"},
+        {"id": "c", "text": "\"Cancel booking 214.\" It needs an ownership check and then one cancellation"},
+        {"id": "d", "text": "\"Why do my prints fail?\" Each check depends on what the earlier checks showed"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In your teammate's design, the code sends the model a goal and a list of tools. The model chooses each tool, the code runs it and returns the result, and this repeats until the model answers or the code's 10-step limit is hit. Your teammate says, \"The code runs the tools and sets the limit, so this is a workflow.\" What is it really: a workflow or an agent? Answer in one word."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your makerspace has a strict rule: a machine is never booked for a student whose training record does not show they are trained on it. Which design best guarantees this?",
+      "options": [
+        {"id": "a", "text": "Code checks the training record and makes the booking only if that check passes"},
+        {"id": "b", "text": "The system prompt firmly tells the model to check training before every booking"},
+        {"id": "c", "text": "An agent gets a clearly described training tool and decides when to call it"},
+        {"id": "d", "text": "After booking, the model reviews its own work and reports any missed check"}
+      ]
+    }
+  ]
+}

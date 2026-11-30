@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: context and memory</title>
+<style>
+  :root { --bg:#fffdf8; --text:#1f1d1a; --rule:#e4dfd4; --accent:#9a4517; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#171614; --text:#e9e5dc; --rule:#36332e; --accent:#eaa77a; } }
+  body { margin:0 auto; max-width:44rem; padding:2rem 1.25rem; background:var(--bg); color:var(--text); font-family:Charter,Georgia,serif; line-height:1.5; }
+  h2 { font-size:1.15rem; color:var(--accent); }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th,td { text-align:left; vertical-align:top; padding:.4rem .5rem; border-bottom:1px solid var(--rule); }
+  a { color:var(--accent); }
+  @media print { :root { --bg:#fff; --text:#000; --accent:#000; --rule:#ccc; } }
+</style>
+</head>
+<body>
+<h1>Context and memory</h1>
+<h2>Where does it go?</h2>
+<table>
+  <tr><th>Place</th><th>Lasts</th><th>Makerspace examples</th></tr>
+  <tr><td>Context window</td><td>As long as the program keeps sending it</td><td>Instructions, tool definitions, current chat, tool results</td></tr>
+  <tr><td>Saved notes / profile</td><td>Across sessions; must be loaded to be used</td><td>Preferences, unfinished project</td></tr>
+  <tr><td>Official records (via tool)</td><td>Owned by that system</td><td>Training status, bookings</td></tr>
+  <tr><td>Searchable manuals</td><td>Until updated; retrieve chunks on demand</td><td>Error codes, procedures</td></tr>
+</table>
+<h2>Token arithmetic</h2>
+<p>Next input = previous input + model's output + new tool result (when nothing is removed).<br>
+<strong>Fit:</strong> largest call, plus room for the reply.<br>
+<strong>Input cost:</strong> sum of all calls' input &times; price per token (before caching discounts). Add output cost.</p>
+<h2>Shrinking context</h2>
+<p><strong>Trim</strong> tool output at the source. <strong>Clear</strong> used tool results. <strong>Compact</strong>: summarize and restart; keep goal, safety warnings, decisions, steps tried.</p>
+<h2>Retrieval</h2>
+<p>Chunk &rarr; index &rarr; search &rarr; add top chunks &rarr; answer with citation.<br>
+Keyword search: exact codes and names. Embedding search: similar meaning. Label each chunk with manual and section.</p>
+<p>From <a href="../lessons/0001-context-and-memory.html">lesson 0001</a>. Primary source: <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>.</p>
+</body>
+</html>

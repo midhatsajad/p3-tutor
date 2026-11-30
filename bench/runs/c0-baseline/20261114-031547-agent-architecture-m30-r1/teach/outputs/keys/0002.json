@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "A model call keeps nothing from earlier calls; the program re-sends the transcript, including the question, each time. Choosing a shows the belief that the model remembers by itself.",
+      "distractors": {"a": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 6500,
+      "tolerance": 0,
+      "rationale": "Call 1: 1,200. Call 2: 1,200 + 100 + 600 = 1,900. Call 3: 1,900 + 100 + 1,400 = 3,400. Total 1,200 + 1,900 + 3,400 = 6,500. Answering 3,400 counts only the last call and forgets that earlier tokens are sent again each time."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "A new session starts with an empty context, so lasting facts must be stored outside it and loaded at the start. A larger window (a) does not keep an ended session's transcript, and asking the model to remember (d) assumes it keeps things by itself.",
+      "distractors": {"a": "M7", "d": "M3"}
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "The chunk lost its surroundings, so nothing in it says it concerns the lathe. Adding the machine name and heading to each chunk lets search match it. Pasting everything (b) costs far more, guessing (c) invents facts, and fewer chunks (d) makes a miss more likely.",
+      "distractors": {"b": "M7"}
+    },
+    {
+      "id": "q5",
+      "answer": "Every token in the context is paid for on every call, and a crowded context can make the model less accurate at finding the right information.",
+      "accepted": [
+        "It costs far more because the manuals are re-sent on every call, and long contexts can reduce accuracy",
+        "Cost per call rises since all the text is billed each step, and answer quality can drop as the context fills"
+      ],
+      "rationale": "Full credit needs two reasons: the cost of re-sending the manuals on every call, and reduced accuracy in a crowded context (context rot). Only one of them is partial. A reason such as the window being too small for any manual is a different point and is not enough alone."
+    }
+  ]
+}

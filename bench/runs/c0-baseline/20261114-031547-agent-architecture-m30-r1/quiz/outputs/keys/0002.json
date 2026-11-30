@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The difference is who owns the control flow: in a workflow, predefined code decides the order of steps; in an agent, the model decides what to do next and when to stop. Both can call models and tools (a, c), and memory is a separate design question (d).",
+      "distractors": {"a": "M7", "c": "M7", "d": "M7"}
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "When the steps and their order are known and never change, code can own the control flow: it is cheaper, more predictable and easier to test, and the model is needed only inside steps if at all. An agent's flexibility (a) buys nothing here, and a loop does not make answers more accurate (b). A workflow may call a model inside its steps, so (d) gives a wrong reason.",
+      "distractors": {"a": "M8", "b": "M8", "d": "M7"}
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "When what to do next depends on what each lookup returns and the steps cannot be listed in advance, the model has to choose them, which is what an agent does. Workflows are not always cheaper and are the better choice only when the path is known (b), tool choice by a model is exactly what agents do (c), and using a model does not by itself require a loop (d).",
+      "distractors": {"b": "M8", "c": "M7", "d": "M7"}
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "The model only labels the question; the code decides which path runs, so the code owns the control flow and the system is a workflow (the routing pattern). Using a model call inside a system does not make it an agent.",
+      "distractors": {"a": "M7", "b": "M7", "c": "M7"}
+    },
+    {
+      "id": "q5",
+      "answer": 600,
+      "tolerance": 0,
+      "rationale": "The agent makes 5 - 2 = 3 more calls per request, and 3 x 200 = 600. Answering 400 or 1000 gives the total for one design instead of the difference. The point for the budget: a loop with a model deciding each step costs more calls, so use a workflow where the steps are known."
+    },
+    {
+      "id": "q6",
+      "answer": "agent",
+      "accepted": ["an agent", "agent."],
+      "rationale": "The model chooses the next action and when to stop, so the model owns the control flow: that is an agent. A fixed workflow would have code choosing the order of steps."
+    }
+  ]
+}

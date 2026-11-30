@@ -1,0 +1,154 @@
+{
+  "duration_api_ms": 45299,
+  "stop_reason": "end_turn",
+  "session_id": "ed018670-0af6-4985-b112-68332f92aeea",
+  "total_cost_usd": 0.204953805,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 31934,
+    "cache_read_input_tokens": 188156,
+    "output_tokens": 3238,
+    "output_tokens_details": {
+      "thinking_tokens": 798
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 31934,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 554,
+        "cache_read_input_tokens": 41907,
+        "cache_creation_input_tokens": 1032,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1032
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 3238,
+      "cacheReadInputTokens": 188156,
+      "cacheCreationInputTokens": 31934,
+      "webSearchRequests": 0,
+      "costUSD": 0.1789596,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 798,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 31934,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 27450,
+      "outputTokens": 3715,
+      "cacheReadInputTokens": 5733,
+      "cacheCreationInputTokens": 10675,
+      "webSearchRequests": 2,
+      "costUSD": 0.025994205000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1667,
+      "cacheCreationEphemeral5mInputTokens": 10675,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 17,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your notes are updated; now I'm writing your answer.\n\nNeither five nor ten: start with **one agent**. More agents don't always give better results.\n\nPicture a student asking your assistant, \"How do I change the laser cutter's lens, and can I book it Friday?\" One agent with a manual-search tool and a booking tool can handle both. Split it up, and the parts have to pass along who the student is, which machine they mean and what's been found. Each handoff can lose something, and the extra model calls cost money.\n\nA **multi-agent system** is several agents, each running its own loop, working on one job. It can pay off. In [Anthropic's report on its research system](https://www.anthropic.com/engineering/multi-agent-research-system) (June 2025), a lead agent with helper agents scored 90.2% higher than a single agent on an internal research eval. It was especially strong on questions with many independent leads to chase at once, which is probably why \"more is better\" sounds right.\n\nThe same report says multi-agent systems used about 15× the **tokens** of a chat (tokens are the small chunks of text that model usage is billed by), while single agents used about 4×. It also says tasks where all agents need the same context, or depend heavily on each other, are a poor fit. Those figures are from their system, not a prediction for yours.\n\nFor your design review: \"We start with one agent, and split only if testing shows a specific failure that splitting fixes.\" [Anthropic's guide to building agents](https://www.anthropic.com/engineering/building-effective-agents) likewise advises adding complexity only when needed.\n\nYour turn: the makerspace wants to check 200 separate machine manuals for outdated safety warnings. Would several agents help more here than with the booking question, and why?",
+  "ttft_ms": 1073,
+  "type": "result",
+  "duration_ms": 40265,
+  "uuid": "e4d9d2e1-5ade-47a0-b736-ccb2e5735c51",
+  "ttft_stream_ms": 577,
+  "time_to_request_ms": 81,
+  "first_content_frame_ms": 578,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 3238,
+      "cacheReadInputTokens": 188156,
+      "cacheCreationInputTokens": 31934,
+      "webSearchRequests": 0,
+      "costUSD": 0.1789596,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 798,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 31934,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 27450,
+      "outputTokens": 3715,
+      "cacheReadInputTokens": 5733,
+      "cacheCreationInputTokens": 10675,
+      "webSearchRequests": 2,
+      "costUSD": 0.025994205000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1667,
+      "cacheCreationEphemeral5mInputTokens": 10675,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-05T08:01:33.789Z"
+}

@@ -1,0 +1,152 @@
+{
+  "duration_api_ms": 27160,
+  "stop_reason": "end_turn",
+  "session_id": "a50c46e0-445f-4b16-8d31-a6853fa168ed",
+  "total_cost_usd": 0.165093,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 28437,
+    "cache_read_input_tokens": 104307,
+    "output_tokens": 2913,
+    "output_tokens_details": {
+      "thinking_tokens": 1015
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 28437,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 610,
+        "cache_read_input_tokens": 36815,
+        "cache_creation_input_tokens": 2627,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2627
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2913,
+      "cacheReadInputTokens": 104307,
+      "cacheCreationInputTokens": 28437,
+      "webSearchRequests": 0,
+      "costUSD": 0.15332869999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1015,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 28437,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 13303,
+      "outputTokens": 868,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0117643,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 130,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 13,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Picture this: your desk lamp is dead, and you phone a friend who's good at fixing things. They **can't see or touch anything**. They can only talk.\n\nYou start by saying what you can do: \"I can swap the bulb, check the plug, or flip the breaker.\"\n\nYour friend says, \"Check the plug.\" Nothing has happened yet, because they've only *asked*. You go and look, then report back: \"It's plugged in.\" They think, then say, \"Swap the bulb.\" You do it and tell them, \"It works now.\" They reply, \"Great, it was the bulb.\"\n\n| On the phone | In an agent |\n|---|---|\n| Your friend | The model |\n| You | The program around the model |\n| Something you can do (\"check the plug\") | A **tool**: an action the program offers |\n| \"Check the plug\" | A **tool call**: the model's request to use a tool |\n| \"It's plugged in\" | The **tool result** |\n\nThe general idea: **the model chooses, the program does.** The model only knows what happened because the result is sent back to it. Then it either asks for another action or gives its final answer.\n\n**Where the analogy breaks:** your friend remembers the whole call. A model keeps nothing between calls, so each time, the program has to send it the conversation so far, including earlier results. Your friend also knows what \"check the plug\" means from experience, while the model has to be told which tools exist and what each is for. ([How tool use works](https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works))\n\nYour turn: a student asks your makerspace assistant to book the 3D printer. In your own words, who plays the friend, who plays you, and what happens between the request and the reply \"You're booked\"?\n\n(Your two attempts at quiz 0001 are still ungraded. I can grade them whenever you ask.)",
+  "ttft_ms": 1349,
+  "type": "result",
+  "duration_ms": 26011,
+  "uuid": "fd056569-135c-42b4-92cf-18a62d85add4",
+  "ttft_stream_ms": 748,
+  "time_to_request_ms": 228,
+  "first_content_frame_ms": 748,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2913,
+      "cacheReadInputTokens": 104307,
+      "cacheCreationInputTokens": 28437,
+      "webSearchRequests": 0,
+      "costUSD": 0.15332869999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1015,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 28437,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 13303,
+      "outputTokens": 868,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0117643,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 130,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-05T08:01:33.789Z"
+}

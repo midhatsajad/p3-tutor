@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Tuesday a student tells your assistant they only work in metric units. On Friday, in a new session, it answers them in inches. The program sends the model only the instructions, tool definitions and the current session's messages. What is the best fix?",
+      "options": [
+        {"id": "a", "text": "Use a model with a bigger window so Tuesday stays inside"},
+        {"id": "b", "text": "Save the preference, then load it into that student's later sessions"},
+        {"id": "c", "text": "Ask the student to repeat it until the model learns it"},
+        {"id": "d", "text": "Nothing, because the model will recall it after a few chats"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An agent makes 3 model calls, and every call resends the whole history. Call 1 has 1,000 input tokens. Before each later call, exactly 500 tokens are added to the history, and nothing is removed. How many input tokens are sent in total across the 3 calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A long agent conversation is close to filling the context window, and the program uses compaction. In one sentence, what does compaction do so the conversation can continue?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student asks which manual section mentions the exact part number \"KX-4471-B\". Which search method is the most dependable choice for finding that identifier?",
+      "options": [
+        {"id": "a", "text": "Embedding search, which compares the overall meaning of texts"},
+        {"id": "b", "text": "Model memory, which relies on facts learned during training"},
+        {"id": "c", "text": "Recent history, which holds only the messages already exchanged"},
+        {"id": "d", "text": "Keyword search, which matches the exact characters being sought"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your machine manuals are far too long to fit in the model's context window together. What is the general name for the technique that searches them and adds only the relevant parts to the context for each question?"
+    }
+  ]
+}

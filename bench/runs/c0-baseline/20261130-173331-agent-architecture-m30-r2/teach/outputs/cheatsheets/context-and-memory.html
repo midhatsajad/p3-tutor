@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: context and memory</title>
+<style>
+  :root { --bg:#fffdf8; --text:#1f1d1a; --rule:#e4dfd4; --accent:#9a4517; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#171614; --text:#e9e5dc; --rule:#36332e; --accent:#eaa77a; } }
+  body { background:var(--bg); color:var(--text); font-family:Charter, Georgia, serif; line-height:1.5; max-width:44rem; margin:0 auto; padding:2rem 1.25rem; }
+  h1 { font-size:1.6rem; } h2 { font-size:1.15rem; color:var(--accent); }
+  table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+  th,td { text-align:left; vertical-align:top; padding:0.35rem 0.5rem; border-bottom:1px solid var(--rule); }
+  a { color:var(--accent); }
+  @media print { :root { --bg:#fff; --text:#000; --rule:#ccc; --accent:#000; } body { padding:0; font-size:10.5pt; } }
+</style>
+</head>
+<body>
+<h1>Context and memory</h1>
+<p><a href="../lessons/0001-context-and-memory.html">Full lesson</a></p>
+
+<h2>In the context window (every token counts)</h2>
+<p>System prompt + tool definitions + messages + tool results + the reply. Measured in tokens.</p>
+
+<h2>Where information lives</h2>
+<table>
+<tr><th>Kind</th><th>Kept by</th><th>Lasts</th><th>Makerspace example</th></tr>
+<tr><td>Short-term (state)</td><td>Your program's message list</td><td>One session</td><td>The calendar result just fetched</td></tr>
+<tr><td>Long-term memory</td><td>Your database or file</td><td>Across sessions, once loaded back</td><td>Answer style, current project</td></tr>
+<tr><td>Retrieval</td><td>Indexed documents</td><td>Fetched per question</td><td>Manual passages</td></tr>
+<tr><td>Notes</td><td>Storage the agent writes to via a tool</td><td>Until changed or deleted</td><td>"Second print still to check"</td></tr>
+<tr><td>Official records</td><td>The system that owns them</td><td>Look up live</td><td>Training status, bookings</td></tr>
+</table>
+
+<h2>Shrinking history</h2>
+<table>
+<tr><th>Method</th><th>Does</th><th>Risk</th></tr>
+<tr><td>Trimming</td><td>Drops messages</td><td>Loses an early detail</td></tr>
+<tr><td>Clearing tool results</td><td>Removes used bulky results</td><td>Fetch again</td></tr>
+<tr><td>Compaction</td><td>Summarizes older history</td><td>Summary omits something</td></tr>
+</table>
+
+<h2>Retrieval</h2>
+<p>Chunk and index → search → add top chunks → answer with page cited.<br>
+Keyword search: exact codes. Embedding search: similar meaning. Combine when you need both.<br>
+Keep machine, section and page with each chunk.</p>
+
+<h2>Cost estimate</h2>
+<p>For each call, add up everything it receives. Sum over all calls. Multiply by the input price. Add output cost. Check that the largest call plus its reply fits the window.</p>
+
+<h2>Sources</h2>
+<p><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a> ·
+<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Context engineering</a> ·
+<a href="https://docs.langchain.com/oss/python/concepts/memory">Memory overview</a> ·
+<a href="https://www.anthropic.com/engineering/contextual-retrieval">Contextual retrieval</a></p>
+</body>
+</html>

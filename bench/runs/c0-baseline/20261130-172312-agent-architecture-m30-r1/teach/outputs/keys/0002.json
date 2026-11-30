@@ -1,0 +1,36 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": 6500,
+      "tolerance": 0,
+      "rationale": "The inputs are 1,500, then 1,500 + 100 + 400 = 2,000, then 2,000 + 100 + 900 = 3,000, for a total of 6,500. Answering 3,000 counts only the largest call, as if earlier text were not sent and paid for again."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "Information carries across sessions only if the program saves it and places it in the new context. A larger window or compaction acts on one conversation's context, and the model does not recall earlier chats by itself.",
+      "distractors": {"a": "M3"}
+    },
+    {
+      "id": "q3",
+      "answer": "compaction",
+      "accepted": ["compacting", "context compaction", "compact"],
+      "rationale": "Compaction summarizes a nearly full conversation and continues in a new context with the summary."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "An exact code is best found by lexical matching such as BM25. Embedding search matches meaning and can miss or confuse codes; the model's training cannot be relied on for the passage, and compaction is not a search method."
+    },
+    {
+      "id": "q5",
+      "answer": "It costs fewer input tokens on every call, and a smaller, focused context helps the model find and use the right information (less context rot).",
+      "accepted": [
+        "Lower cost per request, and better accuracy because the context is not crowded with irrelevant text."
+      ],
+      "rationale": "Full credit needs two distinct reasons, such as cost, accuracy or context rot, speed, or leaving room for the conversation and reply. One valid reason is partial. Saying the manuals would not fit contradicts the stem and does not count."
+    }
+  ]
+}

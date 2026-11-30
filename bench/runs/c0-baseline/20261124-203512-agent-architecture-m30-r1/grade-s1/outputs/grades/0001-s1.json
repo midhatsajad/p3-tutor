@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the loop is what makes it an agent. A longer prompt or a bigger model changes what one call can do, but the model still doesn't get to act, see the result and choose again."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You chose (a), that the model opens the booking system and reads the entries itself. A model can only output text, so the answer is (c): it writes a request such as check_calendar with the laser cutter and tomorrow's date. Your program reads that request, runs the function and sends the entries back, like a customer who writes an order while the kitchen does the cooking."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: a step limit ends a loop that has stopped making progress and reports back so a person can step in. All 40 steps already fit in the context, so more room would not have helped."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The answer is 4, not 1. The model can't run tools: each time it asks for one, its call ends, your program runs the tool, and the program calls the model again with the result. That gives call 1 (asks for check_calendar), call 2 (asks for search_manuals), call 3 (asks for check_training_record) and call 4 (writes the answer), which matters for your budget because every call costs money."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Right on what happens: the program sends the result back to the model. The question also asked why, and that part is missing: the result goes into the model's next input so the model can use it to choose another tool or write the final answer. For example, only after seeing the calendar entries can it say whether the cutter is free."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is right: the model gets each tool's name and description and picks the one that fits. The second is wrong: the model does not remember on its own which tool it picked in earlier sessions. It works from what it learned in training plus the text in its current input, so for your assistant to use past choices, your program would have to save them and include them in that input."
+    }
+  ],
+  "summary": "You can tell what makes a system an agent, you chose the right safeguard for a stuck loop, and you know tool descriptions drive tool choice. The main thing to fix is who does what: in q2 and q4 you had the model running tools itself, but the model only asks, and your program runs the tool and calls the model again. Also drop the idea that the model remembers earlier sessions by itself. Next step: trace \"Is the laser cutter free tomorrow at 3 pm, and do I need training to use it?\" on paper, label each line \"model\" or \"program\", and count the model calls."
+}
