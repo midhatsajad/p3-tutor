@@ -49,8 +49,17 @@ When no length is asked for, use the one `PREFERENCES.md` implies, or 15 minutes
 ## Knowledge and skills
 
 - Teach only the knowledge the skill needs, and make it easy to take in: plain words, one new term at a time, each defined where it first appears, using the terms in `GLOSSARY.md` when it exists.
+- Define a technical term fully, not in a passing clause: say what it is in plain words, what problem it exists to solve, and how it differs from the nearby term the learner is most likely to confuse it with; when the term is central to the objective, add an analogy from the field `PREFERENCES.md` or `MISSION.md` names.
+- Give each central idea of the lesson at least two concrete examples, not one: an analogy that makes the idea intuitive, and an applied case that shows the idea used in practice in the learner's own field or mission, such as a system, workflow or project like the ones they work on, so they can see where they would use it.
+  Fit both inside the section's word budget by cutting explanation, not practice.
 - Then make the skill stick with effortful practice: recall, worked examples followed by faded ones, and applying the idea to a new case.
 - Every practice question gets feedback at once: why the right answer is right, and why each tempting wrong answer is wrong.
+- Scaffold every practice task that asks the learner to work something out, rather than just recall it, so they are never left alone with a blank page:
+  - before the task, one or two sentences on how to approach it: which idea from the section applies and what the first step is;
+  - the task broken into labeled steps that fade gradually, not all at once: the first step fully done, the second set up for them with its numbers or pieces in place so only the last move is theirs, and only the remaining steps left open;
+  - every open step, the last one included, with what it needs written next to it: the formula or rule it uses, with the blanks where their values go, such as `cost = total tokens × price ÷ 1,000,000`, so no step is a bare instruction like "now work out the cost";
+  - one or two hints, each behind its own reveal button, the first a nudge toward the method and the second the next concrete step, before the full solution on demand.
+  Hints never give away the final answer; that stays in the solution.
 - For a multiple-choice question, give every option the same number of words (and characters, if possible), vary which position holds the right one, and never give it away by formatting or order.
 - The lesson's practice questions are never the quiz items: the quiz checks what the practice built, so it needs fresh questions.
 - For a skill done away from the screen, such as a yoga pose, a recipe or a lab procedure, guide the learner through the real steps and tell them how to tell whether they did each one right.
