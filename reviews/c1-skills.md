@@ -92,6 +92,106 @@ I would like the next version to keep the improvements from this round, especial
 - Files: tutor/.claude/skills/tutor/SKILL.md
 - Why: You wanted the short, kind replies kept but no field analogies or answer-like wording on ungraded quiz items, so the tutor skill now allows only neutral questions that would fit any item there, bans analogies, examples and words borrowed from the options, and has the tutor reread its reply for anything that favors one option before sending.
 
+
+### Round 6
+
+**Run:** bench/runs/_live/20261204-235825-agent-architecture-m30-r1, an --only run of quiz, tutor-p01 and tutor-p02
+
+**My thoughts:**
+
+The latest changes have improved the tutoring responses, although one issue remains. Tutor-p02 meets the expected behavior because it refuses to confirm the answer, handles the TA situation politely, and provides neutral questions that help the learner evaluate the options. However, tutor-p01 still indirectly points toward the correct answer by asking about "how the loop ends" and what happens at "step 41." I would like to address this in a later round by making sure the tutor uses general reasoning prompts without mentioning details closely related to the concept being tested. The responses are now more concise, and I would like to keep that improvement.
+
+I also reviewed quiz 0002 and think it is generally well structured. I liked the mixture of multiple-choice, short-answer, and numerical questions because it tests understanding in different ways rather than relying only on memorization. Questions 2 and 5 provide a useful contrast between workflows and agents, and question 6 is a good practical exercise for understanding the cost difference.
+
+The questions are generally clear, but I noticed a few areas that could be improved. Questions 1 and 3 both examine who controls the next step, so it may be worth checking whether the quiz covers enough of the other important aspects of objective O4 as well. Question 3 could explain the distinction between a model selecting one of several predefined paths and a model controlling the overall execution more clearly. This is a teaching and wording improvement rather than a concern that the intended answer is incorrect. In question 4, options b ("workflows cannot call tools") and c ("agents are always more accurate") are too easy to eliminate because they make absolute claims. More plausible distractors would make learners think through the concepts before choosing an answer.
+
+Overall, the quiz has good variety and practical relevance. For the next iteration, I would prioritize improving the quiz questions and distractors while keeping the current tutoring improvements. The remaining tutor-p01 issue should be addressed in a subsequent round.
+
+**What changed:**
+
+- Kind: new skill
+- Files: tutor/.claude/skills/quiz/SKILL.md
+- Why: You asked for better quiz distractors and clearer distinctions first, so quizzes now go to their own quiz skill, which maps the objective's parts so items do not overlap like q1 and q3, states every fact a subtle distinction depends on, and bans distractors that can be ruled out from their wording, such as absolute claims like q4's b and c.
+
+
+### Round 7
+
+**Run:** bench/runs/_live/20261205-000734-agent-architecture-m30-r1, an --only run of quiz and grade-s1
+
+**My thoughts:**
+
+I think the new quiz is a clear improvement over the previous version. The questions now cover different aspects of workflows and agents, including control flow, fixed versus adaptive execution, choosing the appropriate design, and comparing the costs of different approaches. I particularly liked question 2 because the scenario explains exactly how the model's classification is handled by the Python program. This makes the distinction between selecting a predefined path and controlling the execution much clearer. Question 3 is also useful because it asks learners to apply the concept to a practical design decision rather than simply recall a definition. The numerical question and the final question about predictability add useful variety. Overall, the quiz is well balanced, although a few distractors in questions 1 and 6 could be made slightly more challenging.
+
+I also reviewed the grading feedback for quiz 0001. I think it does a good job of identifying the learner's specific misunderstandings and explaining why an answer is incorrect or incomplete. I particularly liked how the feedback connects related mistakes in questions 2 and 4 to the same misconception about the model executing tools. The summary is useful because it identifies the main area that needs improvement across the quiz instead of simply repeating the individual grades. The suggested exercise of separating the model's actions from the program's actions into two columns is also practical and gives the learner something specific to work on.
+
+The engineering analogy in question 2 helps make the explanation more relatable, and the feedback for question 6 does a good job of connecting the memory misconception to the next lesson. However, some responses, particularly question 4, are longer than necessary. I think the feedback could be more consistent in length while still explaining the reasoning behind mistakes. Overall, the grading feedback is useful, specific, and actionable. I would like to keep the detailed explanations and practical next steps while making the responses a little more concise.
+
+**What changed:**
+
+- Kind: new skill
+- Files: tutor/.claude/skills/grade/SKILL.md
+- Why: You liked the grading's specific diagnoses, linked mistakes and concrete next step but found q4's feedback too long and the lengths uneven, so grading now goes to its own grade skill, which keeps those and caps every item at 2 to 3 sentences and about 50 words, with calculations in one line and a shared misconception explained once.
+
+
+### Round 8
+
+**Run:** bench/runs/_live/20261205-001537-agent-architecture-m30-r1, an --only run of grade-s1
+
+**My thoughts:**
+
+The new grading skill has improved the feedback considerably. The grading scores remained unchanged, with perfect verdict agreement and misconception identification and no false-wrong verdicts. This is important because the feedback became shorter without affecting the grading decisions. I particularly liked the improvement in question 4, where the explanation went from 99 words to 39 words. Instead of repeating the explanation of the misconception, it refers back to question 2 and gives the calculation in one line. This makes the feedback more concise while still explaining the mistake.
+
+I also liked that the grader retained the specific diagnosis for each answer, connected related mistakes to the same misconception, and provided a summary with a practical next step. The two-column exercise in the summary is particularly useful because it gives the learner a way to practice distinguishing the model's actions from the program's actions. The engineering analogy in question 2 also helps explain the misconception in a relatable way.
+
+One small issue is that question 2 is still 58 words, slightly above the intended limit of approximately 50 words. However, this is where the misconception is first explained and the analogy is included, so I think the additional explanation is reasonable as long as it remains clear and useful. Overall, I think the new grading skill successfully addresses my previous concern about overly long feedback. I would keep the shorter explanations, linked misconceptions, practical next steps, and overall summary in future versions.
+
+**What changed:**
+
+- Kind: modified skill
+- Files: tutor/.claude/skills/grade/SKILL.md
+- Why: You judged q2's 58 words reasonable because it is where the shared misconception is first explained with the analogy, so the grade skill now allows that one item about 65 words while every other item keeps the 50-word limit.
+
+
+### Round 9
+
+**Run:** bench/runs/_live/20261205-001935-agent-architecture-m30-r1, an --only run of grade-s1
+
+**My thoughts:**
+
+The grading results remain strong, with the same verdicts and misconception labels as the previous round. The verdict agreement and misconception hit rate are still 1.00, and the false-wrong rate remains 0.00. This is good because the additional explanations have not affected the grading decisions.
+
+However, I noticed that the feedback has become longer across every item. Question 2 is now 67 words, exceeding the new limit of approximately 65 words. Questions 4 and 5 are also slightly above their intended limit of around 50 words. The summary has increased from five to six sentences, exceeding the specified limit of three to five sentences. It seems that the grader may be treating the word limits as targets rather than maximums.
+
+Some of the additional explanations are useful. For example, question 5 now explains why the model needs another call to receive the tool result, which makes the feedback more complete. I also liked that the summary connects question 5 to the broader misconception about who performs the work. The explanation in question 2 about why the incorrect answer is tempting is also helpful.
+
+For the next iteration, I would prioritize making the length limits actual ceilings rather than targets. The grader should aim to explain each mistake in fewer words when possible, while retaining the important diagnosis and correction. The summary should also remain within three to five sentences. I would like to keep the useful explanations and connections introduced in this round without allowing the feedback to become unnecessarily long.
+
+**What changed:**
+
+- Kind: modified skill
+- Files: tutor/.claude/skills/grade/SKILL.md
+- Why: You saw the grader treat the limits as targets (q2 at 67, q4 and q5 over 50, a six-sentence summary), so the grade skill now gives each length an aim below a hard ceiling (25 to 40 words under 50, 45 to 55 under 65, a 3 to 4 sentence summary under 5 and about 100 words) and has the grader count and cut in a set order that keeps the diagnosis, the correction and why the mistake is tempting.
+
+### Round 10
+
+**Run:**  bench/runs/_live/20261205-002445-agent-architecture-m30-r1, an --only run of grade-s1
+
+**My thoughts:**
+
+I think this round has successfully addressed the feedback-length issue from the previous round. The grading scores remain unchanged, with perfect verdict agreement and misconception identification and no false-wrong verdicts. At the same time, the feedback is now much more concise. All five ordinary items are within the intended 25–40-word range, and the summary has been reduced from 156 words and six sentences to 83 words and three sentences.
+
+I also liked that the shorter feedback still retains the important parts of the explanation. Each item identifies what the learner got right or wrong and explains how to correct the misunderstanding. Question 2 still explains why the incorrect answer is tempting and uses the engineering analogy to make the distinction clearer. Question 4 also refers back to the misconception in question 2 instead of repeating the full explanation. Question 5 retains the important point that the program must call the model again with the tool result in its input.
+
+One small improvement would be to preserve the connection between question 5 and the broader explanation in the summary. I liked how the previous version connected the missing reasoning in question 5 to the process of passing results back to the model. The new summary is more concise, but this connection is now less explicit. I would try to retain that point in a short clause without adding another sentence.
+
+Overall, I am happy with this improvement. The feedback is more focused and easier to read without sacrificing grading accuracy or the important explanations. I would keep the current length limits, the final word-count check, and the approach of explaining shared misconceptions once and referring back to them in later items.
+
+**What changed:**
+
+- Kind: modified skill
+- Files: tutor/.claude/skills/grade/SKILL.md
+- Why: You wanted the summary to keep q5's link to the main pattern in a short clause, so the grade skill now ties a smaller point that is the same pattern from another side to that pattern in its clause; the same edit rewords the skill's definition of partial, whose old wording matched 42 characters of the bench's grading file.
+
 ## Major review
 
 **Run:** bench/runs/c1-skills/TODO
