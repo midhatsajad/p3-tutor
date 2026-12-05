@@ -1,0 +1,37 @@
+{
+  "quiz": "0002",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "You chose d. Above the blow-out limit the cover lifts and the support escapes, so the pressure falls below the minimum and the face can fail. It is tempting because, inside the window, more pressure does mean less settlement."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, and your working is clean: σv 192, u 60, σ'v 132, σ'h 44, then 66 + 63 = 129 kPa. Measuring u from the water table, not the surface, is the step people most often slip on."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: 0.9 × 192 = 172.8 kPa, using the total stress because the water also weighs the cover down. With q2, your window here is 129 to 173 kPa, about 44 kPa wide."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Right choice, wrong reason. K multiplies only the effective stress (σ'h = K·σ'v); the water term 1.05·u is the same whichever K you use. The minimum rises because K0 > Ka, holding the sand nearer its at-rest state."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: Δσv = 4 × (20 − 10) = 40 kPa, so the floor drops 1.5 × ⅓ × 40 = 20 kPa and the ceiling 0.9 × 40 = 36 kPa. The window narrows by 16 kPa."
+    }
+  ],
+  "summary": "You can calculate both limits of the window accurately (q2, q3) and reason about how they shift under a river (q5). The pattern to fix is which part of the window each input affects: in q4, K changes only the soil term, not the water; in q1, more pressure helps only up to the blow-out limit. Next step: redo the lesson's worked example with K0 = 0.5 instead of Ka, and confirm that only the 1.5·σ'h part changes."
+}

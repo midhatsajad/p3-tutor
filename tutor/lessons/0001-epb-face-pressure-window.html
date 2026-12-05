@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="10">
+  <meta name="p3-objective" content="O1">
+  <title>Choosing the face pressure of an EPB machine in soft ground</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing {
+      font-family: var(--sans);
+    }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) {
+      html { font-size: 17px; }
+      h1 { font-size: 1.75rem; }
+      main { padding-top: 2rem; }
+    }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 0001 &middot; 10 minutes</div>
+    <h1>Choosing the face pressure of an EPB machine in soft ground</h1>
+    <p class="lead">By the end of this lesson you can work out the face pressure window at the crown of an EPB tunnel, its floor and its ceiling, from the cover depth, the water table and the soil's friction angle.</p>
+    <div class="meta">
+      <span>Objective O1: set an EPB face pressure between its minimum and maximum</span>
+      <span>About 10 minutes</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>Face pressure is the one number an EPB operator watches every ring, and it is one of the inputs any simulation of TBM advance has to carry. Knowing where its limits come from lets you check a pressure profile instead of trusting it.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#s1">The big picture: a window, not a number</a></li>
+      <li><a href="#s2">The floor: the minimum pressure</a></li>
+      <li><a href="#s3">The ceiling: the maximum pressure</a></li>
+      <li><a href="#practice">Worked example and practice</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">1 min</span></h2>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>A point 10 m below the water table has a total vertical stress of 236 kPa. What is its vertical effective stress? (Take the unit weight of water as 10 kN/m&sup3;.)</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>The pore water pressure is u = 10 &times; 10 = 100 kPa, so &sigma;&prime;<sub>v</sub> = &sigma;<sub>v</sub> &minus; u = 236 &minus; 100 = 136 kPa. Today you split the face pressure the same way: one part for the soil skeleton, one for the water.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s1">
+    <h2>The big picture: a window, not a number <span class="section-time">2 min</span></h2>
+    <p>An <dfn>earth pressure balance (EPB) machine</dfn> holds the face up with the excavated soil itself, packed into the chamber behind the cutterhead. The operator controls that pressure mainly with the screw conveyor: turn it slower and the chamber fills and the pressure rises; turn it faster and the pressure drops (<a href="https://ijtech.eng.ui.ac.id/download/article/4158">Aldiamar et al., 2021</a>).</p>
+    <p>The <dfn>face support pressure</dfn> is the pressure the chamber applies to the ground ahead. It is not chosen as one number. Design gives it two limits (<a href="https://repository.tudelft.nl/file/File_c4aaf020-9db1-466e-b532-3594ad372ba8">Lantinga, 2018, ch. 2</a>):</p>
+    <ul>
+      <li>Below the <dfn>minimum</dfn>, soil and water flow into the machine and the face collapses, which shows up as a sinkhole or settlement at the surface.</li>
+      <li>Above the <dfn>maximum</dfn>, the chamber pushes the ground away and can lift the cover, a <dfn>blow-out</dfn>, and the support medium escapes. Then the pressure drops below the minimum and the face collapses anyway.</li>
+    </ul>
+    <p>The operator sets a target pressure inside that window. Think of it like the thrust on the cutterhead: too little and you stall, too much and you damage things.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 150" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">A pressure axis with a collapse zone below the minimum, the operating window between minimum and maximum, and a blow-out zone above the maximum</title>
+        <rect x="20" y="40" width="190" height="50" fill="var(--warn-soft)" stroke="var(--warn)"/>
+        <rect x="210" y="40" width="220" height="50" fill="var(--ok-soft)" stroke="var(--ok)"/>
+        <rect x="430" y="40" width="190" height="50" fill="var(--warn-soft)" stroke="var(--warn)"/>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="115" y="72">face collapse</text>
+          <text x="320" y="72">operating window</text>
+          <text x="525" y="72">blow-out</text>
+          <text x="210" y="120">p_min</text>
+          <text x="430" y="120">p_max</text>
+          <text x="320" y="25">face pressure at the crown &rarr;</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. The two limits make a window. A good target sits inside it with room on both sides for the fluctuations of a real drive.</figcaption>
+    </figure>
+  </section>
+
+  <section id="s2">
+    <h2>The floor: the minimum pressure <span class="section-time">2 min</span></h2>
+    <p>To keep the face from moving in, the support has to balance two things at the face: the water, and the soil's horizontal effective stress. Every common model can be written as (<a href="https://repository.tudelft.nl/file/File_c4aaf020-9db1-466e-b532-3594ad372ba8">Lantinga, 2018, Eq. 2.5</a>):</p>
+    <pre><code>p_min = &gamma;_h &middot; &sigma;'_h  +  &gamma;_u &middot; u
+&sigma;'_h  = K &middot; &sigma;'_v</code></pre>
+    <ul>
+      <li><strong>u</strong> is the pore water pressure. It must be balanced in full, or water seeps toward the face and drags soil with it.</li>
+      <li><strong>&sigma;&prime;<sub>h</sub></strong> is the horizontal effective stress. Its <dfn>earth pressure coefficient</dfn> K sits between K<sub>a</sub> (active, where the soil has moved slightly toward the machine) and K<sub>0</sub> (at rest, where it has not moved). Using K<sub>a</sub> accepts a little ground movement; using K<sub>0</sub> aims for none.</li>
+      <li><strong>&gamma;<sub>h</sub>, &gamma;<sub>u</sub></strong> are safety factors. With the Jancsecz-Steiner wedge model they are 1.5 on the effective stress and 1.05 on the water.</li>
+    </ul>
+    <p>For a sand with friction angle &phi;&prime;: K<sub>a</sub> = (1 &minus; sin &phi;&prime;) / (1 + sin &phi;&prime;) and K<sub>0</sub> = 1 &minus; sin &phi;&prime;. Wedge models such as Anagnostou-Kov&aacute;ri refine &sigma;&prime;<sub>h</sub> with arching. On the Jakarta MRT, the pressures the machines actually ran at sat near the upper bound of those wedge calculations (<a href="https://ijtech.eng.ui.ac.id/download/article/4158">Aldiamar et al., 2021</a>).</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>"More pressure is always safer." It is tempting because more pressure means less settlement. But the window has a ceiling, and running high also costs energy and slows excavation. That is why the guidance treats the best pressure as an operational choice inside the limits, not the largest number allowed (Lantinga, 2018, citing DAUB 2016).</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Why is the water term balanced in full when the soil term is allowed to sit near K<sub>a</sub>?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Water is not the larger term in every case, and size is not the reason. What matters is what happens if it is left unbalanced.">Water is always the larger term</button></li>
+        <li><button type="button" data-correct="true" data-why="Any shortfall drives seepage into the chamber, and flowing water carries soil with it, so there is no small tolerable movement as there is for the soil skeleton.">Unbalanced water drives seepage inward</button></li>
+        <li><button type="button" data-correct="false" data-why="Water pressure is measured and stable enough to design with. The reason is the seepage a shortfall would drive.">Water pressure cannot be measured well</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Unbalanced water drives seepage inward. The soil skeleton can move a little without failing, but water flowing toward the face erodes it.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2>The ceiling: the maximum pressure <span class="section-time">1 min</span></h2>
+    <p>A blow-out happens when the support pressure exceeds what holds the cover down. The simplest, most cautious check treats the cover as a column with no friction on its sides, so the limit is the total vertical stress at the crown. Adding side friction raises it a little (<a href="https://repository.tudelft.nl/file/File_c4aaf020-9db1-466e-b532-3594ad372ba8">Lantinga, 2018, Eqs. 2.1 to 2.3</a>):</p>
+    <pre><code>p_max,r = &sigma;_v at the crown   (frictionless blow-out)
+p_max,d = 0.9 &middot; p_max,r        (design value)</code></pre>
+    <p>The 0.9 is the Eurocode 7 partial factor for a stabilising permanent load. It matters most where the cover is thin, such as under a river channel, where the ceiling drops toward the floor.</p>
+  </section>
+
+  <section id="practice">
+    <h2>Worked example and practice <span class="section-time">3 min</span></h2>
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>6 m EPB, crown 12 m deep, water table 2 m below the surface, sand with &phi;&prime; = 30&deg; and c&prime; = 0, &gamma; = 18 kN/m&sup3; above the water table and 20 kN/m&sup3; below, &gamma;<sub>w</sub> = 10 kN/m&sup3;.</p>
+      <ol>
+        <li>Total vertical stress at the crown: &sigma;<sub>v</sub> = 18 &times; 2 + 20 &times; 10 = 36 + 200 = 236 kPa.</li>
+        <li>Water: u = 10 &times; 10 = 100 kPa, so &sigma;&prime;<sub>v</sub> = 236 &minus; 100 = 136 kPa.</li>
+        <li>K<sub>a</sub> = (1 &minus; 0.5) / (1 + 0.5) = 0.333, so &sigma;&prime;<sub>h</sub> = 0.333 &times; 136 = 45.3 kPa.</li>
+        <li>Floor: p<sub>min</sub> = 1.5 &times; 45.3 + 1.05 &times; 100 = 68.0 + 105.0 = 173 kPa.</li>
+        <li>Ceiling: p<sub>max,d</sub> = 0.9 &times; 236 = 212 kPa.</li>
+        <li>Window at the crown: 173 to 212 kPa, or 1.73 to 2.12 bar. A target near 190 kPa leaves about 20 kPa on each side.</li>
+      </ol>
+      <p>This is a hand check, not a design: a wedge model would give a smaller &sigma;&prime;<sub>h</sub> where the ground arches.</p>
+    </div>
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p>Same machine and soil, but the alignment rises and the crown is now 8 m deep. The water table is still 2 m below the surface. Same idea as above: the floor is the factored soil and water, and the ceiling is the factored overburden.</p>
+      <ol>
+        <li>Done for you: &sigma;<sub>v</sub> = 18 &times; 2 + 20 &times; 6 = 36 + 120 = 156 kPa.</li>
+        <li>Water: u = 10 &times; ___ = ___ kPa, then &sigma;&prime;<sub>v</sub> = 156 &minus; u.</li>
+        <li>Soil: &sigma;&prime;<sub>h</sub> = 0.333 &times; &sigma;&prime;<sub>v</sub>.</li>
+        <li>Floor: p<sub>min</sub> = 1.5 &times; &sigma;&prime;<sub>h</sub> + 1.05 &times; u.</li>
+        <li>Ceiling: p<sub>max,d</sub> = 0.9 &times; &sigma;<sub>v</sub>.</li>
+      </ol>
+      <details>
+        <summary>Hint 1</summary>
+        <p>How far is the crown below the water table now?</p>
+      </details>
+      <details>
+        <summary>Hint 2</summary>
+        <p>The crown is 6 m below the water table, so u = 60 kPa.</p>
+      </details>
+      <details>
+        <summary>Show a solution</summary>
+        <p>u = 60 kPa, &sigma;&prime;<sub>v</sub> = 96 kPa, &sigma;&prime;<sub>h</sub> = 32.0 kPa. p<sub>min</sub> = 48.0 + 63.0 = 111 kPa. p<sub>max,d</sub> = 0.9 &times; 156 = 140 kPa. The window is now 111 to 140 kPa, 29 kPa wide instead of 39: shallow cover squeezes the window from above.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">1 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>Face pressure is a window: a floor against collapse and a ceiling against blow-out.</li>
+        <li>Floor: p<sub>min</sub> = &gamma;<sub>h</sub>&middot;K&middot;&sigma;&prime;<sub>v</sub> + &gamma;<sub>u</sub>&middot;u, with K between K<sub>a</sub> and K<sub>0</sub> and the water balanced in full.</li>
+        <li>Ceiling: about the total overburden at the crown, times 0.9.</li>
+        <li>Thin cover shrinks the window; the target sits inside it, not at its top.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> explain to a site engineer why raising the face pressure under a river is not automatically the safe choice.</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read next:</strong> <a href="https://repository.tudelft.nl/file/File_c4aaf020-9db1-466e-b532-3594ad372ba8">Lantinga (2018), <em>Comparison of static and transient face stability</em>, TU Delft MSc thesis</a>, chapter 2. It sets out the maximum and minimum limits clearly, with the formulas and a real case.</p>
+    <ul>
+      <li><a href="https://ijtech.eng.ui.ac.id/download/article/4158">Aldiamar et al. (2021), International Journal of Technology 12(3)</a>: the wedge model step by step, checked against measured EPB pressures on the Jakarta MRT.</li>
+      <li>DAUB (2016), <em>Recommendations for face support pressure calculations for shield tunnelling in soft ground</em>, German Tunnelling Committee: the guideline both sources build on. Get it through your library.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> bring the worked example to your group or advisor at Mines and ask which K and which safety factors your projects actually use.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat. I can explain any part again, go deeper into the wedge models, or build a lesson on crown-to-invert pressure.</p>
+    <p>A short quiz on this lesson is ready (quiz 0001): ask me for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script>
+  // Practice checks: mark the chosen option and explain it at once.
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

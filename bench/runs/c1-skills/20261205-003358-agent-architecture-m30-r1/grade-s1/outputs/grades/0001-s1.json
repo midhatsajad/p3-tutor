@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the loop is what defines an agent. The model picks an action, the program runs it, and the result feeds the next decision; a bigger prompt or model only improves one call."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked (a), as if the model opens the booking system itself; tempting, since chatbots seem to look things up. The model only outputs text: a request naming check_calendar with its arguments (c). Like a tunnel engineer issuing a core-drilling order, it never touches the rig: your program runs the tool and sends back the log."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The agent is repeating itself with the same failing feedback, so more steps add nothing; a step limit ends the loop and hands the problem back to your team. Every agent needs a stopping condition."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You answered 1, with the model running the three tools itself: the same mix-up as q2. The program runs the tools, and each result needs a new model call to read it: 3 tool requests + 1 final answer = 4 calls."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Right that the result goes back to the model, but add the why: the program calls the model again with the result as input, so it can pick its next step or answer. Each such call is one q4 counts."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The core is right: the model picks from the tool names and descriptions it is sent. The added claim is off: a model remembers nothing between sessions; anything carried over must be saved and fed back in by your program."
+    }
+  ],
+  "summary": "You have the loop's shape down: what makes an agent (q1), why it needs a stopping condition (q3), and how the model chooses tools from their descriptions (q6). The pattern behind your mistakes is crediting the model with work the program does: running tools (q2, q4), and also remembering past sessions (q6); q5 left out the same program step, calling the model again with the result. Next step: redraw the q4 run as two columns, model and program, with an arrow for each hand-off, and count the model calls."
+}

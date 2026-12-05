@@ -1,0 +1,34 @@
+{
+  "id": "0001",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Above the maximum the chamber pushes the cover up (blow-out) and the support medium escapes, after which the pressure falls below the minimum and the face can collapse. Option a shows M1; b and d are risks of too little pressure, so picking them confuses the two limits (M3).",
+      "distractors": {"a": "M1", "b": "M3", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 225,
+      "tolerance": 2,
+      "rationale": "sigma_v = 20 x 15 = 300 kPa; u = 10 x 15 = 150 kPa; sigma'_v = 150 kPa; sigma'_h = 0.3 x 150 = 45 kPa; p_min = 1.5 x 45 + 1.05 x 150 = 67.5 + 157.5 = 225 kPa. An answer of 135 applies K to the total stress and leaves out the water term (M2); 112.5 omits the water term."
+    },
+    {
+      "id": "q3",
+      "answer": 270,
+      "tolerance": 2,
+      "rationale": "sigma_v = 20 x 15 = 300 kPa at the crown; p_max,d = 0.9 x 300 = 270 kPa. An answer of 135 uses the effective stress instead of the total stress, which ignores the water's share of the weight holding the cover down."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "K0 is larger than Ka, so sigma'_h and therefore the minimum pressure rise; the soil is held closer to its at-rest state, so less movement occurs. The coefficient does not enter the frictionless maximum or the water term."
+    },
+    {
+      "id": "q5",
+      "answer": "pore water pressure",
+      "accepted": ["water pressure", "groundwater pressure", "the water pressure", "pore pressure", "the pore water pressure", "u", "water"],
+      "rationale": "Water must be fully balanced or it flows into the chamber and carries soil with it; the soil term may sit near Ka and allow a little movement. Naming the effective earth pressure shows M2."
+    }
+  ]
+}

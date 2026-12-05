@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your makerspace assistant is on its third model call of one run. The calendar tool was run after the first call. How does the model, on this third call, know what the calendar tool returned?",
+      "options": [
+        {"id": "a", "text": "The model kept the calendar result in its own memory after the earlier call"},
+        {"id": "b", "text": "The calendar tool sends its result directly into the model's stored long-term memory"},
+        {"id": "c", "text": "The program re-sends the whole history, including that result, in this call's input"},
+        {"id": "d", "text": "The model was trained on the booking calendar, so it already knows the result"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "In one run of your assistant, the system prompt, tool definitions and the student's question together take 3,000 tokens. The model is called three times: it requests one tool, then a second tool, then writes the final answer. Each tool request the model writes is 100 tokens, and each tool result is 900 tokens. The program sends the whole history on every call. How many input tokens are sent in total, across all three calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student finished laser cutter training through your assistant last week. Today, in a new session, the assistant asks them whether they have done the training. The model and its settings have not changed. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The model's memory of last week's chat faded over the seven days"},
+        {"id": "b", "text": "The program never saved the training to a record and loads none now"},
+        {"id": "c", "text": "Last week's long chat filled up the context window for this student"},
+        {"id": "d", "text": "The system prompt is too short for the model to remember the student"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Students will ask your assistant questions that are each answered on one or two pages of a 300-page lathe manual. Your model's context window is large enough to hold the whole manual. Which design best balances answer quality and cost per request?",
+      "options": [
+        {"id": "a", "text": "Put the whole manual into every model call, since the window can hold it all"},
+        {"id": "b", "text": "Rely on what the model learned in training about lathes, and send no manual"},
+        {"id": "c", "text": "Send the whole manual once, so the model remembers it for later sessions"},
+        {"id": "d", "text": "Search the manual for the question and put only the top few sections in"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Halfway through a very long task, your agent's message history is close to the context window's limit. The program asks the model to summarize the history so far, keeping the decisions and open problems, and then continues the task with that summary in place of the full history. What is this technique called? Answer in one or two words."
+    }
+  ]
+}

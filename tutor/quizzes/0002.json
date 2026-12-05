@@ -1,0 +1,57 @@
+{
+  "id": "0002",
+  "objective": "O1",
+  "title": "Setting the EPB face pressure window",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "An EPB machine is driving at 9 m cover in saturated sand. To cut settlement further, the operator raises the chamber pressure well above the design maximum (the blow-out limit) for several rings. What is the main risk of doing this?",
+      "options": [
+        {"id": "a", "text": "The sand ahead moves into its active state and slides in"},
+        {"id": "b", "text": "Water seeps toward the face and erodes the sand ahead"},
+        {"id": "c", "text": "The cover heaves, the support escapes, and the face can fail"},
+        {"id": "d", "text": "Settlement keeps falling, since the face is held more firmly"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "An EPB tunnel's crown is 10 m below the ground surface, and the water table is 4 m below the surface. The soil weighs 18 kN/m3 above the water table and 20 kN/m3 below it; water weighs 10 kN/m3. Use K = Ka = 1/3, a safety factor of 1.5 on the horizontal effective stress and 1.05 on the pore water pressure. What is the minimum face pressure at the crown, in kPa?",
+      "unit": "kPa"
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "For the same tunnel (crown 10 m deep, water table 4 m below the surface, soil 18 kN/m3 above the water table and 20 kN/m3 below), take the maximum face pressure as the frictionless blow-out limit: the total vertical stress at the crown, multiplied by a design factor of 0.9. What is the design maximum face pressure at the crown, in kPa?",
+      "unit": "kPa"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "Under a settlement-sensitive building, the designer recalculates the minimum face pressure with K0 instead of Ka for the same sand. The depth, water table, unit weights and safety factors stay the same, and the maximum is still the frictionless blow-out limit. What is the effect?",
+      "options": [
+        {"id": "a", "text": "The minimum falls, because K0 assumes the sand has already relaxed"},
+        {"id": "b", "text": "The maximum rises, because the at-rest sand presses harder on the cover"},
+        {"id": "c", "text": "The minimum is unchanged, because the water term sets the minimum"},
+        {"id": "d", "text": "The minimum rises, because the sand is held nearer its at-rest state"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "An EPB drive in saturated sand passes under a river. There, 4 m of saturated soil (20 kN/m3) above the crown is replaced by 4 m of river water (10 kN/m3), and the pore water pressure at the crown stays the same as on land. The minimum uses K = Ka = 1/3 with a factor of 1.5 on the horizontal effective stress; the maximum is 0.9 times the total vertical stress at the crown. Compared with the section on land, what happens to the window at the crown?",
+      "options": [
+        {"id": "a", "text": "Both limits fall by the same amount, so the window keeps its width"},
+        {"id": "b", "text": "Both limits fall, and the maximum falls further, so the window narrows"},
+        {"id": "c", "text": "Both limits rise, because the river adds weight above the crown"},
+        {"id": "d", "text": "Only the minimum falls, because the maximum follows the water pressure"}
+      ]
+    }
+  ]
+}

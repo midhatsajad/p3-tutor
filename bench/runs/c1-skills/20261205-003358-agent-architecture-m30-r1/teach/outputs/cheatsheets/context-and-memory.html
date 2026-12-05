@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    :root { --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4; --accent: #9a4517; --code-bg: #f3efe6;
+            --serif: Charter, "Iowan Old Style", Cambria, Georgia, serif; --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e; --accent: #eaa77a; --code-bg: #23211e; } }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.5; font-size: 17px; }
+    main { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem; }
+    h1 { font-size: 1.6rem; margin: 0 0 0.5rem; }
+    h2 { font-size: 1.1rem; margin: 1.5rem 0 0.4rem; color: var(--accent); font-family: var(--sans); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--rule); }
+    th { font-family: var(--sans); font-size: 0.75rem; text-transform: uppercase; color: var(--muted); }
+    code { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); padding: 0.1em 0.3em; border-radius: 4px; }
+    .muted { color: var(--muted); font-size: 0.85rem; font-family: var(--sans); }
+    @media print { :root { --bg: #fff; --text: #000; --accent: #000; } body { font-size: 10.5pt; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Context and memory in an agent</h1>
+  <p class="muted">From <a href="../lessons/0001-context-and-memory.html">lesson 1</a>. Objective O3.</p>
+
+  <h2>Terms</h2>
+  <table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>Token</td><td>The unit models read, write and bill text in; a word or a piece of one.</td></tr>
+    <tr><td>Context window</td><td>All the text the model can use in one call, its reply included. Fixed maximum size in tokens.</td></tr>
+    <tr><td>Stateless</td><td>The model keeps nothing between calls. The program keeps the history.</td></tr>
+    <tr><td>Context rot</td><td>Recall gets worse as the window fills. More context is not automatically better.</td></tr>
+    <tr><td>Tool-result clearing</td><td>Replace old raw tool outputs in the history with short placeholders.</td></tr>
+    <tr><td>Compaction</td><td>Summarize a long history, then continue with the summary instead.</td></tr>
+    <tr><td>Long-term memory / notes</td><td>Facts saved outside the window (file, database) and loaded back into a later session.</td></tr>
+    <tr><td>Retrieval</td><td>Search a document store and put only the relevant chunks into the context.</td></tr>
+  </table>
+
+  <h2>What is in one call</h2>
+  <p>System prompt + tool definitions + loaded memory + messages (question, tool requests, tool results) + retrieved text, and then the reply.</p>
+
+  <h2>What is kept where</h2>
+  <table>
+    <tr><th>Scope</th><th>Kept by</th><th>How</th></tr>
+    <tr><td>Within one call</td><td>The context window</td><td>Whatever the program put in the bundle</td></tr>
+    <tr><td>Between steps of a run</td><td>The program</td><td>The <code>messages</code> list, re-sent in full on every call</td></tr>
+    <tr><td>Between sessions</td><td>The program's store</td><td>Short notes written at the end and loaded at the start; nothing else survives</td></tr>
+  </table>
+
+  <h2>Token cost of one run</h2>
+  <p><code>input(call 1) = prompt + tools + memory + question</code><br>
+     <code>input(call n) = input(call n&minus;1) + request(n&minus;1) + result(n&minus;1)</code><br>
+     <code>total input = sum over all calls</code><br>
+     <code>cost = total tokens &times; price per million &divide; 1,000,000</code></p>
+
+  <h2>Design rules of thumb</h2>
+  <ul>
+    <li>Small, always-needed facts (training status): load up front.</li>
+    <li>Large, sometimes-needed text (manual pages): retrieve, up front or just in time through a search tool.</li>
+    <li>Save durable facts, not transcripts or raw tool output.</li>
+    <li>Keep the system prompt and tool list tight: they are paid for on every call.</li>
+    <li>Do the simplest thing that works.</li>
+  </ul>
+  <p class="muted">Sources: <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic, Effective context engineering</a>; <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Claude docs, Context windows</a>.</p>
+</main>
+</body>
+</html>

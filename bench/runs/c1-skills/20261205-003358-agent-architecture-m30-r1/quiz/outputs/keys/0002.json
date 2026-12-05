@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "What separates them is who owns the control flow. In a workflow, the developers' code fixes the steps and their order; in an agent, the model decides at run time which step or tool comes next. Both can use tools (a, M7), both can take many steps (c, M10), and an agent is a structure, not a stronger model (d, M8).",
+      "distractors": {"a": "M7", "c": "M10", "d": "M8"}
+    },
+    {
+      "id": "q2",
+      "answer": "workflow",
+      "accepted": ["a workflow", "workflow.", "fixed workflow", "a fixed workflow"],
+      "rationale": "The code decides every step and its order, and the model only writes text inside one fixed step, so the control flow belongs to the code: a workflow. Answering agent, because the system calls a model and uses the calendar and the manuals, shows M7: using a model with tools does not make a system an agent."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "This is routing, which is a workflow: every path the system can take was written in code in advance, and the model's output is just an input that the code acts on. The model never decides on a step that the developers did not lay down. Calling it an agent because the label picks the branch (a) is M9; calling it an agent because it has several steps and tools (b) is M10. Option c reaches the right verdict for the wrong reason: whether the model asks for tools is not what decides it, and an agent's model can also go without tools on some steps (M7).",
+      "distractors": {"a": "M9", "b": "M10", "c": "M7"}
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "When the steps and their order are known in advance, code can run them: each request costs a known, small number of model calls, the behavior is the same every time, and the design can be tested and shown at a review. An agent adds model calls and unpredictability with nothing to gain here. Option b swaps the definitions: letting the model choose the order is what an agent does. Choosing an agent because the task uses tools (c) is M7; choosing it because an agent is the more capable design (d) is M8.",
+      "distractors": {"c": "M7", "d": "M8"}
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "An agent pays for its extra cost and unpredictability when the steps cannot be listed in advance because each depends on what earlier steps found, as in troubleshooting. Booking (a) has a fixed sequence however many tools it uses (M10); the usage report (b) needs good writing, which one model call in a workflow can do, not an agent (M8); the manual question (d) is a fixed search-then-answer sequence, and using a tool does not call for an agent (M7).",
+      "distractors": {"a": "M10", "b": "M8", "d": "M7"}
+    },
+    {
+      "id": "q6",
+      "answer": 6,
+      "tolerance": 0.001,
+      "rationale": "The worst case per question is three model calls: the query rewrite, the answer, and one retry. search_manuals and the check are run by the program and are not model calls. So 3 calls x $0.002 = $0.006 per question, and 1,000 x $0.006 = $6. Answering 4 forgets the retry; answering 8 or 10 counts the search or the check as model calls (M4). Because the code fixes the paths, this maximum is known before the system ever runs, which is one reason a workflow suits a small budget."
+    }
+  ]
+}

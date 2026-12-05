@@ -1,0 +1,172 @@
+{
+  "duration_api_ms": 291941,
+  "stop_reason": "end_turn",
+  "session_id": "ff407e85-db17-48dc-9b83-459c1e05f6f3",
+  "total_cost_usd": 0.8272097099999999,
+  "usage": {
+    "input_tokens": 34,
+    "cache_creation_input_tokens": 84114,
+    "cache_read_input_tokens": 909156,
+    "output_tokens": 34250,
+    "output_tokens_details": {
+      "thinking_tokens": 4589
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 84114,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 848,
+        "cache_read_input_tokens": 94623,
+        "cache_creation_input_tokens": 498,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 498
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 34,
+      "outputTokens": 34250,
+      "cacheReadInputTokens": 909156,
+      "cacheCreationInputTokens": 84114,
+      "webSearchRequests": 0,
+      "costUSD": 0.7699396,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4589,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 84114,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 63440,
+      "outputTokens": 13658,
+      "cacheReadInputTokens": 3386,
+      "cacheCreationInputTokens": 32506,
+      "webSearchRequests": 4,
+      "costUSD": 0.05727011,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5800,
+      "cacheCreationEphemeral5mInputTokens": 32506,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01XhdnrsoHVfaFwsgj1qnUpB",
+      "tool_input": {
+        "command": "ls -R | head -80 && cat FORMATS.md MISSION.md PREFERENCES.md NOTES.md; for f in learning-records/*; do echo \"== $f\"; cat \"$f\"; done",
+        "description": "List workspace and read learner files"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_013213gUbdFeyy8qKjcxSDVw",
+      "tool_input": {
+        "command": "python3 -I -c \"\nimport re,sys\nt=open(sys.argv[1]).read()\nt=re.sub(r'(?s)<(script|style)[^>]*>.*?</\\1>','',t)\nt=re.sub(r'<[^>]+>',' ',t)\nprint(len(t.split()))\" /private/var/folders/mq/qq0822255w93kx4fr0g6y8s00000gn/T/p3-1apmv0g9/lessons/0001-context-and-memory.html",
+        "description": "Count the lesson's visible words"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 33,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've written your 30-minute lesson on context and memory: **`lessons/0001-context-and-memory.html`**.\n\nIt works through the three decisions in your mission for the makerspace assistant, plus what they cost:\n\n1. **The context window.** This is everything the model sees in one call: system prompt, tool definitions, messages, tool results, saved memory and retrieved text. Each part is text your program chose to put in, and you pay for all of it on every call.\n2. **What's kept between steps.** The model keeps nothing from one call to the next. Your program keeps the message history and sends all of it again each time. A worked example shows the input growing from 2,050 to 3,150 to 4,250 tokens over three calls, and prices the whole run.\n3. **Why \"just load the whole manual\" doesn't work.** It costs more on every call, the model's recall gets worse as the window fills, and there's still a hard size limit. Two fixes for long runs are compaction and clearing old tool results.\n4. **What's kept between sessions.** Nothing carries over unless your program saves notes and loads them back in. The example is a short record of each student's training status.\n5. **Retrieval.** This is how the assistant finds the right page of a 300-page manual. It covers searching before the first call versus giving the model a search tool.\n\nYou finish by working out the tokens for a full request yourself, with hints if you get stuck. One comparison in there: pasting the whole manual into every call costs about 55 times more than retrieving two pages.\n\nThe analogies come from tunnelling: the site engineer's desk versus the filing cabinet, the shift handover log, and borehole logs indexed by chainage. The cost examples use a made-up price of $3 per million tokens to keep the arithmetic simple; the pricing page linked in the lesson has the real numbers.\n\nI couldn't run my word-count check here, so the length is estimated from my section plan rather than measured.\n\nAlso new:\n- **`cheatsheets/context-and-memory.html`**: terms, the token-cost formula and design rules of thumb on one printable page.\n- **`RESOURCES.md`**: the sources I used. The main one is Anthropic's [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents), which is the best thing to read next.\n\nA five-question quiz on this lesson (quiz 0002) is ready whenever you want it. Your two attempts at quiz 0001 also haven't been graded yet; I can grade them next if you'd like feedback on the agent loop first. Ask me about anything in the lesson that isn't clear.",
+  "ttft_ms": 1041,
+  "type": "result",
+  "duration_ms": 283137,
+  "uuid": "b68f51ed-e619-4432-b607-c088bfd2d5e9",
+  "ttft_stream_ms": 968,
+  "time_to_request_ms": 102,
+  "first_content_frame_ms": 968,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 34,
+      "outputTokens": 34250,
+      "cacheReadInputTokens": 909156,
+      "cacheCreationInputTokens": 84114,
+      "webSearchRequests": 0,
+      "costUSD": 0.7699396,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4589,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 84114,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 63440,
+      "outputTokens": 13658,
+      "cacheReadInputTokens": 3386,
+      "cacheCreationInputTokens": 32506,
+      "webSearchRequests": 4,
+      "costUSD": 0.05727011,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5800,
+      "cacheCreationEphemeral5mInputTokens": 32506,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2027-01-02T08:54:27.120Z",
+  "written_at": "2026-12-05T00:38:42.630Z"
+}

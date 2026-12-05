@@ -1,0 +1,51 @@
+{
+  "id": "0001",
+  "objective": "O1",
+  "title": "The EPB face pressure window",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "An EPB operator runs the chamber pressure well above the design maximum for several rings at shallow cover. What is the main risk?",
+      "options": [
+        {"id": "a", "text": "None, because higher pressure only reduces settlement"},
+        {"id": "b", "text": "Water seeps toward the face and erodes the soil"},
+        {"id": "c", "text": "The cover is lifted and the support medium escapes"},
+        {"id": "d", "text": "The soil moves into its active state at the face"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "An EPB tunnel's crown is 15 m deep, with the water table at the ground surface. The soil has a saturated unit weight of 20 kN/m3, the unit weight of water is 10 kN/m3, and K = Ka = 0.3. Using p_min = 1.5 x sigma'_h + 1.05 x u, what is the minimum face pressure at the crown, in kPa?",
+      "unit": "kPa"
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "For the same tunnel (crown 15 m deep, water table at the surface, saturated unit weight 20 kN/m3), take the maximum face pressure as the frictionless blow-out limit, the total vertical stress at the crown, multiplied by a design factor of 0.9. What is the design maximum face pressure at the crown, in kPa?",
+      "unit": "kPa"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "Under a settlement-sensitive building, the designer switches the earth pressure coefficient in the minimum-pressure calculation from Ka to K0. Everything else stays the same. What changes?",
+      "options": [
+        {"id": "a", "text": "The minimum rises, allowing less ground movement"},
+        {"id": "b", "text": "The minimum falls, allowing less ground movement"},
+        {"id": "c", "text": "The maximum rises, allowing more ground movement"},
+        {"id": "d", "text": "The water term rises, allowing less ground movement"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O1",
+      "stem": "Which part of the minimum face pressure must be balanced in full, with no allowance for small movement, because any shortfall drives seepage toward the face? Answer in two or three words."
+    }
+  ]
+}

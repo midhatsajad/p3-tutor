@@ -1,0 +1,35 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Above the maximum, the chamber lifts the cover (blow-out) and the support medium escapes; the pressure then drops below the minimum and the face can collapse. Options a and b are failures of too little pressure, not too much (M3); d treats more pressure as always safer (M1).",
+      "distractors": {"a": "M3", "b": "M3", "d": "M1"}
+    },
+    {
+      "id": "q2",
+      "answer": 129,
+      "tolerance": 2,
+      "rationale": "sigma_v = 18 x 4 + 20 x 6 = 72 + 120 = 192 kPa; u = 10 x 6 = 60 kPa; sigma'_v = 132 kPa; sigma'_h = 132 / 3 = 44 kPa; p_min = 1.5 x 44 + 1.05 x 60 = 66 + 63 = 129 kPa. An answer of 66 leaves out the water term (M2); 96 applies K to the total stress and drops the water term; 147 uses u = 10 x 10, measuring the water from the surface instead of the water table."
+    },
+    {
+      "id": "q3",
+      "answer": 172.8,
+      "tolerance": 1,
+      "rationale": "sigma_v = 18 x 4 + 20 x 6 = 192 kPa at the crown; p_max,d = 0.9 x 192 = 172.8 kPa, so the window is about 129 to 173 kPa. An answer of 118.8 uses the effective stress (132 kPa) instead of the total stress, ignoring the water's share of the weight holding the cover down."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "K0 = 1 - sin(phi') is larger than Ka, so sigma'_h and the minimum rise; the sand is held closer to its at-rest state, so less ground moves. Option a swaps the meaning of K0 and Ka; b puts K into the frictionless maximum, which depends only on the total overburden (M4); c ignores the soil term, which still adds to the minimum.",
+      "distractors": {"b": "M4"}
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "The total vertical stress falls by 4 x (20 - 10) = 40 kPa and u is unchanged, so sigma'_v also falls by 40 kPa. The minimum falls by 1.5 x (1/3) x 40 = 20 kPa and the maximum by 0.9 x 40 = 36 kPa, so the window narrows by 16 kPa. Option c counts the river's weight but forgets the heavier soil it replaces (M5); a and d miss that the two limits respond to different stresses.",
+      "distractors": {"c": "M5"}
+    }
+  ]
+}

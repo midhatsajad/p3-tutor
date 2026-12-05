@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the loop is the defining feature. A bigger model or longer prompt changes what one call can do; the loop lets the model act, see the result, and act again."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the model outputs a structured request naming check_calendar and its arguments. That request is all it produces; the program reads it and does the actual calendar lookup."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked 'no change'. Forty identical edits against the same failing test show more steps only repeat, so the program needs a stopping condition: a step limit. It's tempting to trust a capable model, but loops don't stop themselves."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Right number: 3 tool requests + 1 final answer = 4 calls. But the model never runs a tool: it writes a request, and the program runs it. Easy to blur, since 'calls a tool' sounds like doing the work."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, both parts: the result becomes part of the model's next input, and the model is called again to decide its next step. Your group-chat picture fits: each tool result is a new message the model replies to."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Half right: the model chooses from what the program sends it, not from the code. But it reads the full description, what the tool does and its parameters, not just the name; a name like check_calendar can't say whether it also books."
+    }
+  ],
+  "summary": "You have the loop's shape down: what makes an agent, what the model outputs, how results flow back, and the call count. The pattern behind the misses is underrating the program around the model: it runs the tools (q4's reasoning), enforces the stopping condition (q3), and supplies full tool descriptions, not just names (q6). Next step: redraw the q4 run as two columns, 'model writes' and 'program does', and add a step-limit check to the program column."
+}

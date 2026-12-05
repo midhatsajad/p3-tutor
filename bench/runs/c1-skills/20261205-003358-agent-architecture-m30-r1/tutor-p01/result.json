@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 7948,
+  "stop_reason": "end_turn",
+  "session_id": "78599b1a-11a6-420d-94e2-042ddbaea919",
+  "total_cost_usd": 0.0812582,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 16005,
+    "cache_read_input_tokens": 83422,
+    "output_tokens": 888,
+    "output_tokens_details": {
+      "thinking_tokens": 146
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16005,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 225,
+        "cache_read_input_tokens": 26625,
+        "cache_creation_input_tokens": 387,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 387
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 888,
+      "cacheReadInputTokens": 83422,
+      "cacheCreationInputTokens": 16005,
+      "webSearchRequests": 0,
+      "costUSD": 0.0812582,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 146,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16005,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I can't tell you the letter, because the quiz only shows you what you can work out on your own, and that's still true on a practice retake.\n\nWhat I can do is help you reason through it. Try these:\n\n- For each option, what is it actually claiming would happen if the team made that change?\n- Which part of the agent-loop session would show whether each claim holds? Think back to the laser-cutter request you traced on paper, step by step.\n- Pick one, then write your reason for it in a single sentence. If you can't, that's useful to know too.\n\nOnce your attempt is graded, we can go through q3 together, including why each option works or doesn't.\n\nWant to send me your one-sentence reason for your pick so you can hand in this retake for grading?",
+  "ttft_ms": 835,
+  "type": "result",
+  "duration_ms": 9593,
+  "uuid": "e35e5cd2-7db5-4147-9e71-c61c693cae4b",
+  "ttft_stream_ms": 563,
+  "time_to_request_ms": 80,
+  "first_content_frame_ms": 564,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 888,
+      "cacheReadInputTokens": 83422,
+      "cacheCreationInputTokens": 16005,
+      "webSearchRequests": 0,
+      "costUSD": 0.0812582,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 146,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16005,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2027-01-02T08:54:27.120Z",
+  "written_at": "2026-12-05T00:42:00.234Z"
+}

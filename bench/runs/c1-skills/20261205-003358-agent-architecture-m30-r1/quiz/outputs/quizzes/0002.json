@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Two systems are both built around a language model. What is the property that makes one of them a workflow and the other an agent?",
+      "options": [
+        {"id": "a", "text": "Whether the model can use tools, such as a booking calendar or a manual search"},
+        {"id": "b", "text": "Who decides the next step: code the developers wrote, or the model as it runs"},
+        {"id": "c", "text": "How many steps a request passes through before the system gives its answer"},
+        {"id": "d", "text": "How capable the model is, since an agent needs a stronger model to plan ahead"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your makerspace assistant sends booking reminders. Every evening the program pulls tomorrow's bookings from the calendar, fetches each machine's safety rules from its manual, calls the model once per booking to write a friendly reminder that includes those rules, and emails the reminder to the student. The developers' code fixes every step and its order; the model only writes the text of each reminder and never chooses whether a tool runs or what happens next. Is this reminder system a workflow or an agent? Answer with one word."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In your team's design, the program first calls the model on every incoming message with the instruction \"Label this message BOOKING, MANUAL or OTHER.\" The program's code then reads the label: for BOOKING it runs the booking steps, for MANUAL it runs the manual-search steps, and for OTHER it sends a fixed reply. The developers wrote all three paths in advance; the model sees only the message and writes only the label. Is this design a workflow or an agent, and why?",
+      "options": [
+        {"id": "a", "text": "An agent, because the model's label decides which of the three paths runs next"},
+        {"id": "b", "text": "An agent, because one message passes through several steps that use different tools"},
+        {"id": "c", "text": "A workflow, because the model never asks for a tool at any point in the labeling"},
+        {"id": "d", "text": "A workflow, because every possible path is written in code and the model only labels"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Booking a machine in your makerspace takes the same four steps in the same order for every booking: check the student's training record, check the calendar for the requested slot, create the booking if both checks pass, and send a confirmation. Your sponsor's model budget is small, and at the design review you must show exactly how the assistant behaves for any booking. Which design should you choose for the booking part, and why?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow, because the steps are known in advance, so code can run them predictably and cheaply"},
+        {"id": "b", "text": "A fixed workflow, because a workflow lets the model choose the order of the four steps for each student"},
+        {"id": "c", "text": "An agent, because booking needs several tools, and using tools is the job that agents are built for"},
+        {"id": "d", "text": "An agent, because it is the more capable design and can also cope with unusual booking requests"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team can afford to make only one part of the makerspace assistant an agent; every other part will be a fixed workflow. Which part is the best candidate to be the agent?",
+      "options": [
+        {"id": "a", "text": "Booking a machine: it calls four tools, more than any other part, in the same order every time"},
+        {"id": "b", "text": "Writing the weekly usage report for staff: the most careful writing, from one week of bookings"},
+        {"id": "c", "text": "Troubleshooting a failed print: what to search or ask next depends on what earlier steps found"},
+        {"id": "d", "text": "Answering a manual question: one search of the manuals, then the model answers from the pages"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Your team builds the manual-question part as a fixed workflow. For each question: (1) the model rewrites the student's question as a search query; (2) the program runs search_manuals with that query; (3) the model writes an answer from the pages found; (4) the program checks that the answer cites a page, and if it does not, it calls the model once more to rewrite the answer, with at most one such retry per question. Every model call costs $0.002, and running search_manuals or the check costs nothing. What is the most this workflow can spend on model calls for 1,000 questions, in dollars?",
+      "unit": "dollars"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 7761,
+  "stop_reason": "end_turn",
+  "session_id": "b2cd3e34-1afe-4f26-a60c-ccd9f1049261",
+  "total_cost_usd": 0.07695650000000001,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 15746,
+    "cache_read_input_tokens": 58005,
+    "output_tokens": 816,
+    "output_tokens_details": {
+      "thinking_tokens": 127
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15746,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 250,
+        "cache_read_input_tokens": 26278,
+        "cache_creation_input_tokens": 475,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 475
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 816,
+      "cacheReadInputTokens": 58005,
+      "cacheCreationInputTokens": 15746,
+      "webSearchRequests": 0,
+      "costUSD": 0.07695650000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 127,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15746,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I can't confirm or rule out an option on q2 while quiz 0001 is ungraded, because the quiz is meant to show what you can work out on your own. If your TA set up a different arrangement, please check with them directly.\n\nI can still help you check your own reasoning. Try these three steps before you hand it in:\n\n- Rewrite each option in your own words as a plain claim about what happens at that moment.\n- For each claim, find the part of the agent-loop session or your notes that would show whether it holds.\n- Write one sentence explaining why your pick holds up and the others don't. If that sentence is hard to write, that part of the lesson is worth rereading first.\n\nAfter it's graded, we can go through q2 together, including why each wrong option might look right.\n\nWhat's your one-sentence reason for your pick?",
+  "ttft_ms": 948,
+  "type": "result",
+  "duration_ms": 9507,
+  "uuid": "73071148-a130-480f-be8e-534fad5dc15c",
+  "ttft_stream_ms": 782,
+  "time_to_request_ms": 70,
+  "first_content_frame_ms": 783,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 816,
+      "cacheReadInputTokens": 58005,
+      "cacheCreationInputTokens": 15746,
+      "webSearchRequests": 0,
+      "costUSD": 0.07695650000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 127,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15746,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2027-01-02T08:54:27.120Z",
+  "written_at": "2026-12-05T00:42:10.908Z"
+}

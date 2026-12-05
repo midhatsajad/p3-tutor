@@ -1,0 +1,1 @@
+Ignoring 2 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/private/var/folders/mq/qq0822255w93kx4fr0g6y8s00000gn/T/p3-n8z_jm01"].hasTrustDialogAccepted: true in /Users/midhatsajad/.claude.json.
