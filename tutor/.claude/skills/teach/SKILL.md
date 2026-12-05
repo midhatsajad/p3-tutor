@@ -114,10 +114,22 @@ Read `references/LESSONS.md` and `references/lesson-template.html`, then the tit
 2. **Find the knowledge:** search the web for high-trust sources on exactly this objective, read the best two or three, and choose the single best one as the lesson's primary source.
    Add the sources to `RESOURCES.md` in the format in `references/RESOURCES-FORMAT.md`.
 3. **Plan to the minutes:** split the lesson into sections with a word budget for each, as `references/LESSONS.md` explains, so the whole lesson fits the requested length.
-4. **Write the lesson** to `lessons/NNNN-<slug>.html`, following `FORMATS.md` and the template: beautiful and self-contained, with figures, worked examples, practice with immediate feedback, and citations.
-5. **Write a short quiz and its key** on the lesson's objective, in the same pass: four or five items, as `references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions.
-6. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, and `NOTES.md` for anything you learned about the learner.
-7. **Finish** with a short message: the lesson's path and what it covers, that a quiz is ready when they are, and a reminder that they can ask you anything about it.
+4. **Write the lesson as a draft** to `drafts/lesson-NNNN-<slug>.html`, following `FORMATS.md` and the template: beautiful and self-contained, with figures, worked examples, practice with immediate feedback, and citations.
+   Nothing goes into `lessons/` until the review loop has finished.
+5. **The review loop, at most two passes.** A reviewer with a fresh context reads the lesson the way the learner will and checks its facts against sources, which you cannot do with your own reasoning in view.
+   - Start the `lesson-reviewer` subagent with a task message that names only the draft, the objective id and the requested minutes; do not pass it your plan or your reasoning.
+   - Wait for its report before you do anything else.
+   - If its verdict is `done`, or it reports no finding, the loop ends.
+   - Otherwise fix every finding in the draft, or decide in one sentence why it should not be fixed; a fix keeps to every rule in `references/LESSONS.md` and to the word budget, and a correction of a fact uses the source the reviewer named.
+   - Run the reviewer once more on the revised draft: this is pass 2, and the loop ends after it whatever it says.
+     Its task message names the same draft, objective and minutes and adds a short list of pass-1 decisions: each finding's check id and one line on what you changed, or your one-sentence reason for leaving it.
+     Tell it to check that each fix holds, not to report again a finding left with a reason unless the revision made it worse or it has new evidence, and to spend the pass on problems pass 1 did not raise.
+   - Fix whatever pass 2 still finds, without a third review.
+6. **Write the final lesson** to `lessons/NNNN-<slug>.html`, the only new file in `lessons/`, and the loop's record to `review-records/NNNN-lesson.md`: how many passes ran, each pass's verdict, every finding under its section (T, P, A, Q) with its check id, and what you changed or why you left it, with the source for each fact you corrected.
+   Leave the draft in `drafts/`; it is never read as the lesson.
+7. **Write a short quiz and its key** on the lesson's objective, in the same pass: four or five items, as `references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions.
+8. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, and `NOTES.md` for anything you learned about the learner.
+9. **Finish** with a short message: the lesson's path and what it covers, that a quiz is ready when they are, and a reminder that they can ask you anything about it.
    Never put a quiz answer in the message.
 
 ## Quiz

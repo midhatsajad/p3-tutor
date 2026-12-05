@@ -50,11 +50,35 @@ Cut in this order: restated praise, a repeated explanation, a clause that says w
 
 The `summary` is 3 to 4 sentences, never more than 5 and never more than about 100 words: what the learner has down, the one pattern behind their mistakes (naming the items that show it), any smaller point in a short clause rather than its own sentence, and when a smaller point is the same pattern seen from another side, such as a partial answer that left out a step of the very process the main mistake is about, link it to the pattern in that clause instead of listing it apart, and one concrete next step they can do in a few minutes, such as an exercise, a section of a lesson to revisit, or a drawing to make.
 
-## 4. Write the files
+## 4. Write the draft
 
-- Write `grades/NNNN-sN.json`, named after the quiz and the submission, exactly as `FORMATS.md` shows, with one entry per quiz item in the quiz's order, including unanswered items.
+Write the grades to `drafts/grade-NNNN-sN.json`, named after the quiz and the submission, in exactly the shape `FORMATS.md` gives for `grades/`, with one entry per quiz item in the quiz's order, including unanswered items.
+Check it against every rule above before the review.
+Nothing goes into `grades/` until the review loop below has finished.
+
+## 5. The review loop: at most two passes
+
+A reviewer with a fresh context reads the feedback the way the learner will, which you cannot do with your own reasoning in view.
+
+1. Start the `grade-reviewer` subagent with a task message that names only the draft `drafts/grade-NNNN-sN.json`, the quiz in `quizzes/`, its key in `keys/` and the submission in `submissions/`.
+   Do not pass it your reasoning.
+2. Wait for its report before you do anything else.
+3. If its verdict is `done`, or it reports no finding, the loop ends.
+4. Otherwise fix every finding in the draft, or decide in one sentence why a finding should not be fixed, and note which.
+   Every fix still follows every rule above, the length limits included; change a verdict only when you agree, after rereading the answer and the key, that the finding is right.
+5. Run the reviewer again on the revised draft, once: this is pass 2, and the loop ends after it whatever it says.
+   Its task message names the same four files and adds a short list of pass-1 decisions: for each finding you fixed, its check id and one line on what changed; for each finding you left, its check id and your one-sentence reason.
+   Tell it to check that each fix holds, not to report again a finding you left with a reason unless the revision made it worse or it has new evidence, and to spend the pass on problems pass 1 did not raise.
+   The list carries decisions only, never your reasoning about the answers.
+   Fix whatever pass 2 still finds before you go on, without a third review.
+
+## 6. Write the final files and the record
+
+- Write the final grades to `grades/NNNN-sN.json`, exactly as `FORMATS.md` shows.
+- Write the loop's record to `review-records/NNNN-sN-grade.md`: how many passes ran, each pass's verdict, every finding with its check id, and for each one what you changed or why you left it; end it with a line listing any verdict or misconception id the loop changed, before and after.
 - Write a learning record when the grades are evidence of real understanding or of a misconception to work on, in the format in `.claude/skills/teach/references/LEARNING-RECORD-FORMAT.md` and as `FORMATS.md` shows.
 - Update `NOTES.md` with what the learner knows and does not yet know.
+- Leave the draft in `drafts/`; it is never read as the grade.
 
 ## Finish
 
