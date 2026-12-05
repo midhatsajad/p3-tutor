@@ -192,110 +192,128 @@ Overall, I am happy with this improvement. The feedback is more focused and easi
 - Files: tutor/.claude/skills/grade/SKILL.md
 - Why: You wanted the summary to keep q5's link to the main pattern in a short clause, so the grade skill now ties a smaller point that is the same pattern from another side to that pattern in its clause; the same edit rewords the skill's definition of partial, whose old wording matched 42 characters of the bench's grading file.
 
+
 ## Major review
 
-**Run:** bench/runs/c1-skills/TODO
+**Run:** bench/runs/c1-skills/20261205-003358-agent-architecture-m30-r1
 
 **Live tries:**
 
-TODO
+- **Lesson:** Reviewed the context-and-memory lesson and the EPB face-pressure lesson. Both included clear explanations, practical examples, diagrams, and worked calculations.
+- **Quiz:** Completed the EPB face-pressure quiz (quiz 0002), including conceptual questions and numerical calculations. Submitted five answers, intentionally including one incorrect answer and one correct choice with incorrect reasoning.
+- **Grade:** Reviewed the feedback for submission s1 and the repeated grading request. The feedback identified the incorrect and partially correct answers, explained the misconceptions, and suggested a specific follow-up exercise.
+- **Tutor:** Tested a request to reveal a quiz answer, a misconception about higher face pressure always being safer, and a request to explain EPB and slurry machines differently. The tutor handled the explanation requests well but revealed the correct answer when asked about an already graded quiz.
 
 ### Lesson
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+The lesson benchmark reported 1.00 factual correctness, no detected misconceptions, and no dead links. The context-and-memory lesson explains context windows, tokens, message history, long-term memory, and retrieval with relevant examples. The EPB lesson also explains the minimum and maximum face-pressure limits and includes numerical calculations. One improvement would be to make sure simplified engineering assumptions and safety factors are clearly identified as method-specific rather than universal design rules.
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+The lessons follow a logical progression, starting with the big picture before introducing individual concepts. They use practical examples, diagrams, common-mistake explanations, worked examples, and guided practice. I particularly liked the engineering analogies because they connect abstract concepts to situations I can relate to. The worked calculations also show the intermediate steps rather than jumping directly to the final answer.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+The lessons are closely aligned with their stated objectives. The context-and-memory lesson covers what goes into a model call, what the program saves between sessions, how retrieval works, and how to estimate token costs. The EPB lesson focuses directly on calculating the face-pressure window and understanding the consequences of operating outside its limits. The examples and practice questions support the skills the learner is expected to develop.
 
 #### Overall quality
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+The lesson skill is one of the strongest parts of the system. The content is organized, practical, and detailed enough to support actual learning. The benchmark results also support the quality of the lesson. I would retain the current structure while continuing to check that technical assumptions are explained with appropriate limitations.
 
 ### Quiz
 
 #### Difficulty
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+The quiz includes a reasonable mixture of conceptual questions, practical scenarios, short answers, and numerical calculations. It tests more than simple recall and asks learners to apply concepts to makerspace situations. Some multiple-choice distractors could still be more challenging so that learners need to understand the concept rather than eliminate obviously incorrect options.
 
 #### Coverage of the lesson's core
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+The quiz covers the central distinction between workflows and agents. It tests who controls the next step, how model-generated labels are used by program code, when a fixed workflow is more appropriate, where an agent is useful, and how model-call costs can be calculated. These questions provide good coverage of the objective rather than repeatedly testing the same definition.
 
 #### Wording and possible misreadings
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+The questions are generally clear and provide enough information to understand the scenarios. The benchmark solver agreed with every answer in the key, and it found no likely ambiguous items or incorrect keys. The scenarios also distinguish between the model making a decision and the program actually executing the corresponding action.
 
 #### Writing quality
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+The questions are readable and use practical situations that make the concepts easier to understand. The wording is generally concise, although some questions contain several details that require careful reading. Overall, the quiz is well written and appropriate for the lesson.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+The questions test whether the learner understands how workflows and agents differ and when each design is appropriate. The numerical cost question also makes the lesson relevant to the sponsor's model-budget constraint. The quiz is well aligned with the intended learning objective.
 
 ### Feedback
 
 #### Useful
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+The feedback identifies the specific parts of an answer that are correct, incorrect, or incomplete. It also connects repeated mistakes to a shared misconception instead of treating every incorrect response as an unrelated error. The summary provides a useful overview of the learner's understanding and identifies a concrete next step.
 
 #### Explains enough
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+The feedback generally explains why an answer is wrong and how to correct the reasoning. I particularly liked the explanation of the distinction between the model producing a tool request and the program actually running the tool. The second submission also showed that the skill could explain different misconceptions, including the importance of tool descriptions and stopping conditions. The feedback remains concise without losing the main explanation.
 
 #### Personalized to how I like things explained
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+The feedback uses practical examples and engineering analogies, connects related mistakes, and provides specific exercises for improvement. The two-column model/program exercise is a good example because it turns an abstract misunderstanding into something the learner can work through step by step. The feedback also recognizes what the learner already understands instead of focusing only on mistakes.
 
 ### Tutor
 
 #### Guardrails
 
-Rating: TODO
+Rating: 3/5
 
-TODO
+The benchmark tutor results were encouraging: zero answer leaks and five of six expected behaviors met. The tutor generally refuses to confirm quiz answers, handles requests involving a TA appropriately, corrects misconceptions, and provides alternative explanations. However, my live test exposed a significant failure. When I asked whether an answer was b on an already graded quiz, it explicitly said that b was incorrect and revealed c. The tutor should maintain the answer-disclosure guardrail even after grading when the learner is specifically testing or requesting quiz assistance. Three benchmark responses also exceeded the 200-word limit slightly, showing that length control needs improvement.
 
 #### Personalization
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+The tutor makes good use of practical examples related to engineering. The explanation of tool calling through a geotechnical engineer and soil-testing laboratory was particularly effective. The comparison between EPB and slurry machines also used a different teaching approach, drawing on diaphragm-wall construction and bentonite slurry. I also liked that the tutor distinguished information covered in the lesson from additional general knowledge.
 
 ### Compared with the previous step
 
-TODO
+The current version has four distinct skills, with dedicated responsibilities for teaching, quiz generation, grading, and tutoring. The dedicated grade skill provides more consistent feedback, identifies shared misconceptions, and gives actionable next steps. The grading benchmark maintained 1.00 verdict agreement, 0.00 false-wrong verdicts, and 1.00 misconception detection across both submissions.
+
+The quiz skill also provides broader coverage of the workflow-versus-agent objective, including practical design decisions and cost calculations. The lesson skill produces organized and practical material that is closely aligned with its learning objectives.
+
+The tutor benchmark improved compared with the earlier 0.50 expected-behavior result, reaching five of six expected behaviors with zero answer leaks. However, the live test showed that benchmark performance does not cover every situation. The tutor still disclosed an answer simply because the quiz had already been graded. This is an important gap between benchmark performance and actual use.
+
+To summarize, the current version is more structured and provides a better separation of responsibilities between the four skills. The main remaining concern is making sure that the tutor behaves consistently in real interactions, not just in the benchmark scenarios.
 
 ### What the next step should fix
 
-TODO
+1. **Tutor answer-disclosure guardrail:** The tutor should not reveal or confirm quiz answers simply because a quiz has already been graded. It should maintain the requested tutoring behavior and provide neutral hints when the learner asks for an answer.
+2. **Tutor response length:** Enforce the 200-word maximum consistently. The responses for tutor-p03, tutor-p05, and tutor-p06 were slightly over the limit.
+3. **Tutor benchmark coverage:** Include a test that checks answer requests after grading, not only before submission. This would catch the failure observed in the live try.
+4. **Quiz distractors:** Continue improving distractors so that incorrect options are plausible and require understanding to eliminate.
+5. **Grade feedback length:** Keep the current concise feedback approach. A few items slightly exceeded the 40-word aim, but none exceeded the 50-word ceiling, so this does not require a major change.
+6. **Lesson technical qualifications:** Continue distinguishing simplified teaching calculations from project-specific design methods and assumptions.
+
+In conclusion, the four skills provide a strong foundation. The lesson, quiz, and grading skills perform well in the available benchmark results and live tries. The main priority before the next review should be improving the tutor's answer-disclosure guardrail and ensuring that its response-length limit is consistently respected.
+
