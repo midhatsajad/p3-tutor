@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The defining difference is who decides the sequence of steps: in a workflow, code written in advance fixes the path; in an agent, the model chooses its next action at each step, based on what came back. In both, the program runs the tools (a is M4), a workflow can chain several model calls (b is M9), and prompt length does not make a system an agent (d is M1).",
+      "distractors": {"a": "M4", "b": "M9", "d": "M1"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "This is routing, a workflow: every possible path and its steps are fixed in code, and the model only produces one value that the code acts on. The model taking part, or reading free-form language, does not hand it the control flow (a and d are M7), and the number of branches is not the test (c is M9).",
+      "distractors": {"a": "M7", "c": "M9", "d": "M7"}
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "The model decides, from each result, whether to act again, what to do, and when to stop, so it owns the control flow: this is an agent. A step cap in code is a safeguard that every agent should have, and a fixed tool set limits what the model can choose from; neither takes the choice away from the model (a and b are M10). Calling the model several times is not the test, since a workflow can chain several calls too (c is M9).",
+      "distractors": {"a": "M10", "b": "M10", "c": "M9"}
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "The steps and their order are fixed before the request arrives, so there is no next step for a model to choose. When that is so, a fixed workflow does the job more predictably, with fewer model calls, and is easier to test and to defend. An agent is not better by default (b is M8); varied wording can be handled by one model call that pulls out the machine, date and time inside a workflow (c is M7); and step count is not the reason (d is M9): a long fixed sequence is still a workflow.",
+      "distractors": {"b": "M8", "c": "M7", "d": "M9"}
+    },
+    {
+      "id": "q5",
+      "answer": 12,
+      "tolerance": 0.5,
+      "rationale": "Workflow: 2 model calls per question. Agent: 3 calls that each request a search, plus 1 call that writes the answer, so 4 calls per question. Extra: 4 - 2 = 2 calls x $0.003 x 2,000 = $12 a month (agent $24, workflow $12). An answer of 6 counts the 3 search requests but forgets the call that writes the answer; a negative answer, from counting the agent as one call that runs its searches itself, shows M4; 24 is the agent's total, not the difference; 0.006 is the extra per question, not per month."
+    },
+    {
+      "id": "q6",
+      "answer": "2",
+      "accepted": ["step 2", "two", "step two"],
+      "rationale": "Step 2 is the only step whose actions, and their number and order, depend on what each earlier action turns up, so it is the only place where the model needs to own the control flow. Step 1 uses a model, but as one fixed call, so it stays part of the workflow; answering 1 shows M7. Step 3 has many actions, but they are the same routine every time, so code can run them; answering 3 shows M9."
+    }
+  ]
+}

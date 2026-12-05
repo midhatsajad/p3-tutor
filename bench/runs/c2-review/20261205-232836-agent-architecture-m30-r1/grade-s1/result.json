@@ -1,0 +1,132 @@
+{
+  "duration_api_ms": 129852,
+  "stop_reason": "end_turn",
+  "session_id": "c9bdee07-d95e-486d-aa40-d2424022be99",
+  "total_cost_usd": 0.45005549999999994,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 39299,
+    "cache_read_input_tokens": 303937,
+    "output_tokens": 9302,
+    "output_tokens_details": {
+      "thinking_tokens": 2958
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 39299,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 553,
+        "cache_read_input_tokens": 49472,
+        "cache_creation_input_tokens": 834,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 834
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 32,
+      "outputTokens": 19908,
+      "cacheReadInputTokens": 362630,
+      "cacheCreationInputTokens": 62280,
+      "webSearchRequests": 0,
+      "costUSD": 0.45005549999999994,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 8706,
+      "cacheCreationEphemeral5mInputTokens": 22981,
+      "cacheCreationEphemeral1hInputTokens": 39299,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01Xw7YUQ2nnMmzxMHZohka9C",
+      "tool_input": {
+        "command": "ls -R | grep -v '^$' | head -50 && cat FORMATS.md PREFERENCES.md MISSION.md NOTES.md",
+        "description": "List workspace and read core files"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 23,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Riley, your grade for quiz 0001 is saved in `grades/0001-s1.json`.\n\n**What you got right:** You understand the agent loop itself (q1). You know an agent needs a stopping condition, like a step limit (q3). And you know the model picks a tool by reading the tools' names and descriptions (q6).\n\n**What to fix:** The problem is who does the work. The model only writes a request saying which tool to run and with what inputs. Your program then runs the tool and calls the model again with the result.\n- **q2 and q4:** You had the model running the tools itself. In q4, each step is its own model call: 3 tool requests + 1 final answer = 4 calls.\n- **q5:** You said the result goes back to the model, but not that the program calls the model again with it.\n- **q6:** You said the model remembers earlier sessions on its own. It doesn't; any memory has to be supplied by your program.\n\n| Item | Verdict |\n|---|---|\n| q1 | correct |\n| q2 | wrong (model runs the tools itself) |\n| q3 | correct |\n| q4 | wrong (same mix-up as q2) |\n| q5 | partial |\n| q6 | partial (model remembers on its own) |\n\n**Next step (about 5 minutes):** Draw the q4 laser-cutter request as boxes. Put the model calls in one column and the program's steps in another, and check that you end up with 4 model calls.\n\nI also added a learning record about this mix-up (`learning-records/0003-model-does-not-run-tools.md`) and updated `NOTES.md`. Your second attempt at this quiz (`s2`) hasn't been graded yet. It will show whether this mix-up was still there four days later.",
+  "ttft_ms": 729,
+  "type": "result",
+  "duration_ms": 130457,
+  "uuid": "84a036a2-b201-4820-b8fb-946a3d0b044f",
+  "ttft_stream_ms": 507,
+  "time_to_request_ms": 160,
+  "first_content_frame_ms": 507,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 32,
+      "outputTokens": 19908,
+      "cacheReadInputTokens": 362630,
+      "cacheCreationInputTokens": 62280,
+      "webSearchRequests": 0,
+      "costUSD": 0.45005549999999994,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 8706,
+      "cacheCreationEphemeral5mInputTokens": 22981,
+      "cacheCreationEphemeral1hInputTokens": 39299,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2027-01-02T08:54:27.120Z",
+  "written_at": "2026-12-05T23:43:02.419Z"
+}

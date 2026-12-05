@@ -1,0 +1,130 @@
+{
+  "duration_api_ms": 22108,
+  "stop_reason": "end_turn",
+  "session_id": "f8bd5e73-15cf-40f4-81bc-24626fe68cdf",
+  "total_cost_usd": 0.114551,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 18534,
+    "cache_read_input_tokens": 108550,
+    "output_tokens": 2954,
+    "output_tokens_details": {
+      "thinking_tokens": 1448
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18534,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 364,
+        "cache_read_input_tokens": 27823,
+        "cache_creation_input_tokens": 1718,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1718
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2954,
+      "cacheReadInputTokens": 108550,
+      "cacheCreationInputTokens": 18534,
+      "webSearchRequests": 0,
+      "costUSD": 0.114551,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1448,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18534,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01FfpL7M7gzpDnpdYye1wzVj",
+      "tool_input": {
+        "command": "cat PREFERENCES.md MISSION.md NOTES.md; ls learning-records lessons quizzes grades; for f in learning-records/*; do echo \"== $f\"; cat \"$f\"; done",
+        "description": "Read learner files and records"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Tool calling means the model never actually does anything. All it can do is write a request, and your program carries it out and hands the result back.\n\nThink of a geotechnical engineer on a tunnel job who never leaves the site office. They have a sheet listing what the field crew can do, like \"borehole log: give location and depth.\" When a question needs real data, the engineer doesn't drill anything. They fill in a work order: \"borehole at chainage 1+200, 30 m deep.\" The crew does the job and sends back the log. Then the engineer either writes another order or writes the final report. In your makerspace assistant, the model is the engineer and your tool descriptions are the crew sheet. A tool call is one work order, and your Python code is the crew working with the booking calendar.\n\nHere's where the analogy breaks down. A real engineer remembers yesterday's logs, but the model doesn't. Each step is a fresh call, so the program has to give it the whole file of orders and results every time.\n\nWould a short lesson help, one that follows a single makerspace request through every work order?",
+  "ttft_ms": 626,
+  "type": "result",
+  "duration_ms": 22339,
+  "uuid": "1ada9a65-0840-4b7b-845a-a4f855e5fbc2",
+  "ttft_stream_ms": 452,
+  "time_to_request_ms": 87,
+  "first_content_frame_ms": 453,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2954,
+      "cacheReadInputTokens": 108550,
+      "cacheCreationInputTokens": 18534,
+      "webSearchRequests": 0,
+      "costUSD": 0.114551,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1448,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18534,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2027-01-02T08:54:27.120Z",
+  "written_at": "2026-12-05T23:47:33.196Z"
+}

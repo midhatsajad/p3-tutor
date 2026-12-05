@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the loop makes it an agent. A longer prompt or bigger model only changes what one call can do; the cycle of action, result and next action is what lets the assistant act."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the model outputs a structured request naming check_calendar, with the machine and date as arguments. That request is just text; your program reads it, runs the real function and sends the result back."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked 'no change; it will eventually fix the bug.' Forty identical steps mean it's stuck, and each extra step costs budget. A step limit (b) stops the loop and reports back; persistence feels like progress, but repetition isn't."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "4 is right (3 tool requests + 1 final answer = 4 calls), but the model never runs a tool; it only writes the request. That's easy to miss because the result seems to arrive in the same reply. Like a geotechnical engineer ordering a borehole: the drill crew (your program) drills and returns the log."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, both parts: the result goes into the model's next input, and that's what it uses to choose its next step. The group-chat picture works well, since every turn is a fresh model call that sees the whole conversation."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Names do matter, but the program also gives the model each tool's description: name, purpose and parameters. A vague name like lookup(machine) could mean the manual or the calendar; only its description says which."
+    }
+  ],
+  "summary": "You have the loop down: what makes an agent (q1), the model's tool-call output (q2), how results flow back (q5) and the call count (q4). The pattern to work on is what the program around the model does: it runs the tools, describes them to the model (q6) and stops a stuck loop with a step limit (q3); your q4 reason gives tool-running to the model even though you picked right in q2. Next step: sketch the laser-cutter request as two columns, model and program, and put every action in the right column, including the step-limit check."
+}

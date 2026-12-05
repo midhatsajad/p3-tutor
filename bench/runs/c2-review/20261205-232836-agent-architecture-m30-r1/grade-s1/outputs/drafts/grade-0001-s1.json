@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the loop is what defines an agent. A longer prompt or a bigger model only changes what a single call can do; the loop is what lets the system act and react to results."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked (a), as if the model opens the booking system itself; that's tempting because chatbots seem to act. The model only outputs text: a request naming check_calendar with the laser cutter and tomorrow's date (c), which the program runs. It's like a tunnel engineer issuing a work order that the drill crew carries out."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The agent keeps getting the same failing feedback, so more steps add nothing; a step limit ends the loop and hands the problem back to a person. Every agent loop needs a stopping condition like this."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You answered 1, as if the model ran the tools itself: the same mix-up as q2. Each model call ends with one tool request or the final answer: 3 tool requests + 1 final answer = 4 calls."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Right: the result goes back to the model. What's missing is why: the program calls the model again with the result in its input, so it can pick its next step or write the final answer."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "First part right: the model picks from the tool names and descriptions it's given. But it has no memory between sessions; chat apps that seem to remember re-feed saved notes into its input, which your program would have to do."
+    }
+  ],
+  "summary": "You have the agent loop itself down (q1), and you know an agent needs a stopping condition (q3) and picks tools from their descriptions (q6). The pattern to fix is who does the work: the model only writes requests, and the program runs each tool and calls the model again (q2, q4); q5 left out that same call-again step, and q6 added memory the model doesn't have. Next step: draw the q4 laser-cutter request as boxes, labelling each model call and each program step, and check that you count 4 calls."
+}

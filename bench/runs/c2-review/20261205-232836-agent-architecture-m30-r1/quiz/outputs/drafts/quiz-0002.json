@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows versus agents",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A teammate says the makerspace assistant should be \"an agent, not a workflow.\" Both kinds of system can call a language model and use tools. What is the difference between them?",
+      "options": [
+        {"id": "a", "text": "In a workflow, the program carries out the tools; in an agent, the model carries out the tools itself"},
+        {"id": "b", "text": "In a workflow, the model is called once per request; in an agent, the model is called many times"},
+        {"id": "c", "text": "In a workflow, your team's code sets the order of steps; in an agent, the model picks each next step"},
+        {"id": "d", "text": "In a workflow, the model gets a short prompt; in an agent, it gets a long and detailed system prompt"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your front-desk handler works like this. The model reads a student's message and outputs exactly one label: manual_question, booking or other. Python code then looks up that label and runs the pipeline written for it. Every pipeline's steps were written by your team in advance, and the model's only output is the label. By the test of who owns the control flow, what is this system?",
+      "options": [
+        {"id": "a", "text": "An agent, because the model's label decides which part of the program runs next"},
+        {"id": "b", "text": "A workflow, because the label is just data that your team's code then acts on"},
+        {"id": "c", "text": "A workflow, because it has just three pipelines, which is too few branches for an agent"},
+        {"id": "d", "text": "An agent, because the model has to understand messages students write in their own words"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Another design for manual questions: a Python loop calls the model, and each time the model either requests search_manual with a query it writes, or writes the final answer. Depending on what earlier searches returned, the model sometimes requests another search with a new query and sometimes answers. The Python code stops the loop after at most 5 searches. By the test of who owns the control flow, what is this system?",
+      "options": [
+        {"id": "a", "text": "A workflow, because the Python code caps the loop at 5 searches, so the code holds control"},
+        {"id": "b", "text": "A workflow, because its only tool is search_manual, which your team wrote in advance"},
+        {"id": "c", "text": "An agent, because the model is called more than once while it answers one question"},
+        {"id": "d", "text": "An agent, because what happens after each search result is up to the model, not the code"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every booking request goes through the same four steps in the same order: check the student's training record, check the calendar, create the booking, and send a confirmation email. If a check fails, the request stops and the student is told why. Your sponsor's model budget is small, and bookings must behave the same way every time. Which design should the booking part of your assistant use, and why?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow, because there is no next-step choice left for a model to make, so plain code is enough"},
+        {"id": "b", "text": "An agent, because it is the more capable and flexible design, so it will handle the bookings more smoothly"},
+        {"id": "c", "text": "An agent, because students word their booking requests in many different ways that are hard for code to foresee"},
+        {"id": "d", "text": "A fixed workflow, because four steps is a short task, and agents are meant for tasks with many more steps"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Your team compares two designs for answering manual questions. Workflow: code calls the model once to write a search query, code runs that one search, then code calls the model once more to write the answer from the result. Agent: in a loop, each model call either requests exactly one search_manual call or writes the final answer, and on average the model requests 3 searches before it answers. Assume every model call costs $0.003 in either design, and that you expect 2,000 questions a month. On average, how many dollars more per month would the agent design cost than the workflow?",
+      "unit": "US dollars per month"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your team settles on a hybrid design for walk-in help: a fixed sequence of three steps written in code, where exactly one step is handed to an agent loop. Step 1: one model call reads the student's free-text complaint and pulls out the printer's name and the symptom. Step 2: work out what is wrong with the printer by searching the manual, asking the student follow-up questions and checking the maintenance log, as many times and in whatever order it takes to find the cause. Step 3: a set routine of six actions: log the visit, update the maintenance log, order any part needed, email the student a summary, email the lab manager, and book a follow-up check. Which step should be the agent loop? Answer with the step number only."
+    }
+  ]
+}

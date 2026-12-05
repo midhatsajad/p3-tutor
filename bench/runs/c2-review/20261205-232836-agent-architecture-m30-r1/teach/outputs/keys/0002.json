@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Within a session, the conversation history lives in the program's message list, which is resent with every model call; that is how the model sees the earlier booking. The model keeps nothing between calls on its own (a), a notes file from a past visit would not hold today's booking (c), and a manual passage has nothing about this student's booking (d).",
+      "distractors": {"a": "M7"}
+    },
+    {
+      "id": "q2",
+      "answer": 4500,
+      "tolerance": 0,
+      "rationale": "Call 1: 1,000 + 50 = 1,050. Call 2: 1,050 + 50 + 300 = 1,400. Call 3: 1,400 + 50 + 600 = 2,050. Total: 1,050 + 1,400 + 2,050 = 4,500 tokens. Answering 2,050 counts each piece only once (the same as the last call alone), as if the history were not resent on every call; that suggests the model is thought to keep the history itself (M7)."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "The manual fits, so nothing was cut off (a); models use information in the middle of a long input less reliably than information at the beginning or end (Lost in the Middle), and recall falls as context grows (context rot). The model did not memorise this manual in training (b), and it does read the whole input, just not equally well (d). Option a treats fitting as the only limit, close to M8.",
+      "distractors": {"a": "M8"}
+    },
+    {
+      "id": "q4",
+      "answer": "Retrieval puts only the few relevant passages into the context, while pasting sends and bills the whole manual set on every model call.",
+      "accepted": [
+        "Because retrieval sends only the matching passages instead of resending all the manuals on every call, so far fewer input tokens are paid for.",
+        "Only the relevant chunks are added to the context, not the entire manuals, and input tokens are billed on every call."
+      ],
+      "rationale": "Full credit needs the core idea that retrieval sends far fewer tokens (only the relevant passages) and that cost is per input token, paid on every call. Saying only 'it is faster' or 'it is more accurate' is partial at best, since the question is about cost. Saying the manuals are free because they fit in the window shows M8."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "The memory tool is client-side: the model only asks to read or write files, and your application stores them wherever you choose, then puts them back into the context in a later session. The model's weights never change from use (a), the context window empties when a session ends (b), and nothing is kept automatically by the provider for this tool (c).",
+      "distractors": {"a": "M3", "b": "M3", "c": "M3"}
+    }
+  ]
+}

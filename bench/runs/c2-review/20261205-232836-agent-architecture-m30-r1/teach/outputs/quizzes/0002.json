@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Midway through one chat, a student tells your makerspace assistant, \"Actually, make that booking 4 pm instead of 3 pm.\" To know which booking \"that\" means, the model needs the earlier part of this same chat. Where does that information come from on this model call?",
+      "options": [
+        {"id": "a", "text": "The model's own memory of this chat's earlier turns"},
+        {"id": "b", "text": "The message list the program resends with each call"},
+        {"id": "c", "text": "A notes file saved after the student's last visit"},
+        {"id": "d", "text": "A manual passage returned by the manual search tool"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An agent run answers one question. The system prompt plus tool definitions are 1,000 tokens and the question is 50 tokens. The model is called three times: call 1 ends with a tool request (50 tokens) whose result is 300 tokens; call 2 ends with another tool request (50 tokens) whose result is 600 tokens; call 3 writes the final answer. The program resends the full history on every call and nothing is removed. How many input tokens are sent in total, adding up all three calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your team pastes a 300-page machine manual into every request; it fits well inside the model's context window. Testers find the assistant often misses a safety rule on page 150 but rarely misses rules on page 1. What best explains this?",
+      "options": [
+        {"id": "a", "text": "The window overflowed, so the middle pages were cut"},
+        {"id": "b", "text": "The model learned page 1 by heart during training"},
+        {"id": "c", "text": "Long inputs are used less reliably in the middle"},
+        {"id": "d", "text": "Models only read the first few pages of documents"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one or two sentences: why does answering from long manuals with retrieval usually cost less per question than pasting all the manuals into every request?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your team gives the assistant a memory tool, so the model can ask to save notes to a /memories folder and read them in a later session. Where are those notes actually kept?",
+      "options": [
+        {"id": "a", "text": "Inside the model's weights, updated after every session"},
+        {"id": "b", "text": "In the context window, which keeps them between sessions"},
+        {"id": "c", "text": "With the provider, who keeps them automatically for you"},
+        {"id": "d", "text": "In storage that your own application provides and controls"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 7285,
+  "stop_reason": "end_turn",
+  "session_id": "bf57c801-59ba-4d6d-aa35-53a8c27cc3f6",
+  "total_cost_usd": 0.0845973,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 17632,
+    "cache_read_input_tokens": 60273,
+    "output_tokens": 803,
+    "output_tokens_details": {
+      "thinking_tokens": 38
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 17632,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 319,
+        "cache_read_input_tokens": 28246,
+        "cache_creation_input_tokens": 393,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 393
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 803,
+      "cacheReadInputTokens": 60273,
+      "cacheCreationInputTokens": 17632,
+      "webSearchRequests": 0,
+      "costUSD": 0.0845973,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 38,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17632,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Not quite: a language model doesn't remember anything between calls by itself. Each time your program calls it, the model sees only the text sent in that one request. When that call ends, nothing about it stays with the model.\n\nIt seems like it remembers because chat apps do the remembering for you. They save the conversation and quietly send the earlier messages along with each new one. Some apps also keep saved notes about you and slip them in too. Think of a site engineer who walks onto a tunnel heading with no memory of yesterday's shift. They only know what's in the shift log someone hands them. The model is that engineer, and your program has to write the log and hand it over.\n\nSo your makerspace assistant will only \"remember\" a student's training status from last week if your code saves it somewhere, like a database or a file, and adds it to the input next time. Deciding what to save and what to send back is a design choice, and it affects cost, since every bit of text you send gets billed.\n\nTo check it landed: if a student comes back next week, where would your assistant get their training status from?",
+  "ttft_ms": 1501,
+  "type": "result",
+  "duration_ms": 9234,
+  "uuid": "89e43a57-c2d6-47ae-b853-f6d846cc79af",
+  "ttft_stream_ms": 698,
+  "time_to_request_ms": 101,
+  "first_content_frame_ms": 699,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 803,
+      "cacheReadInputTokens": 60273,
+      "cacheCreationInputTokens": 17632,
+      "webSearchRequests": 0,
+      "costUSD": 0.0845973,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 38,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 17632,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2027-01-02T08:54:27.120Z",
+  "written_at": "2026-12-05T23:46:41.830Z"
+}

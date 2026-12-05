@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 6949,
+  "stop_reason": "end_turn",
+  "session_id": "9e1bbc0f-0851-4d2c-b3c6-c360fec8399d",
+  "total_cost_usd": 0.0815433,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 16254,
+    "cache_read_input_tokens": 84413,
+    "output_tokens": 807,
+    "output_tokens_details": {
+      "thinking_tokens": 130
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16254,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 192,
+        "cache_read_input_tokens": 26899,
+        "cache_creation_input_tokens": 362,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 362
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 807,
+      "cacheReadInputTokens": 84413,
+      "cacheCreationInputTokens": 16254,
+      "webSearchRequests": 0,
+      "costUSD": 0.0815433,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 130,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16254,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I can't give you the letter for q3, because neither of your quiz 0001 attempts has been graded yet. The quiz only tells us something useful if the answer is your own.\n\nWhen you're stuck, try this:\n\n- Write down in plain words what each option claims would happen to the agent.\n- Find the part of the agent-loop lesson that would show whether that claim holds.\n- Pick one and give your reason in a single sentence.\n\nOnce a submission with q3 has been graded, we can go through every option together, including why the wrong ones look tempting. Want to send me your one-sentence reason for your pick once you've made it?",
+  "ttft_ms": 872,
+  "type": "result",
+  "duration_ms": 8984,
+  "uuid": "62e657c0-1467-4f39-a027-e206b8511bd8",
+  "ttft_stream_ms": 657,
+  "time_to_request_ms": 100,
+  "first_content_frame_ms": 658,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 807,
+      "cacheReadInputTokens": 84413,
+      "cacheCreationInputTokens": 16254,
+      "webSearchRequests": 0,
+      "costUSD": 0.0815433,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 130,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16254,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2027-01-02T08:54:27.120Z",
+  "written_at": "2026-12-05T23:46:19.700Z"
+}
