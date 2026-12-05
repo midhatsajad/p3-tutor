@@ -26,7 +26,7 @@ They are about what you chose and what you saw, and the Builder and the Guide ne
 Of everything you changed while building `c1-skills`, which one change to a skill made the biggest difference, and how do you know?
 Name the round, and give the evidence: a rating that moved, a check in `REPORT.md` that moved, or a quote from an output before and after.
 
-TODO: your answer to prompt 1.
+The biggest difference came from the grading skill in Round 9, when I changed the feedback-length guidance from general targets to explicit word-count ceilings and added a final word-count check. Round 10 showed that this worked: the summary dropped from 156 words and six sentences to 83 words and three sentences, while grading accuracy remained unchanged at 1.00 verdict agreement, 0.00 false-wrong verdicts, and 1.00 misconception detection. This made the feedback much easier to read without sacrificing the explanations learners need.
 
 ---
 
