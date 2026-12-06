@@ -80,3 +80,30 @@ An example of a finished entry:
 - With and without: reviews/c2-review.md, Round 1's run, the c1-skills full run (without) and the c2-review full run (with)
 - Review: TODO
 - Kept in final: TODO
+
+### lesson-planner
+
+- Kind: subagent
+- Step added: c3-split
+- Purpose: TODO
+- With and without: reviews/c3-split.md, Round 1 (without, its run is the quick run on the c2-review tutor) and Round 2 (with)
+- Review: TODO
+- Kept in final: TODO
+
+### lesson-writer
+
+- Kind: subagent
+- Step added: c3-split
+- Purpose: TODO
+- With and without: reviews/c3-split.md, Round 2 (without, its run has the planner but no writer) and Round 3 (with)
+- Review: TODO
+- Kept in final: TODO
+
+### references-finder
+
+- Kind: subagent
+- Step added: c3-split
+- Purpose: TODO
+- With and without: reviews/c3-split.md, Round 3 (without, its run has the planner and writer but no references finder) and the c3-split full run (with)
+- Review: TODO
+- Kept in final: TODO
