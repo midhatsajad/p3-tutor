@@ -36,9 +36,9 @@ The live run showed that the new grader workflow works as intended. The grader w
 
 **What changed:**
 
-- Kind: No change (kept existing implementation).
-- Files: None.
-- Why: The live run confirmed that the grader was the only agent accessing `keys/`, the main conversation remained isolated, and the reviewer completed its work without the key. No further implementation change was needed.
+- Kind: other
+- Files: None
+- Why: The grader workflow was retained after the live run confirmed it worked: the grader was the only agent accessing `keys/`, the main conversation stayed isolated, and the reviewer completed its work without the key.
 
 
 ### Round 3 (optional)
@@ -54,6 +54,40 @@ The quiz run produced good results: key agreement was 1.00, with zero likely amb
 - Kind: modified skill
 - Files: tutor/.claude/skills/quiz/SKILL.md
 - Why: The quiz run showed the skill listing and searching keys/ and editing drafts with commands that named it, all blocked, so the skill now works from the drafts and the review records, tells its reviewer it cannot read keys/, and writes the final key once.
+
+### Round 4 (optional)
+
+**Run:** bench/runs/_live/20261206-170858-agent-architecture-m30-r1, an --only run of quiz
+
+**My thoughts:**
+
+The updated quiz workflow worked as intended. The run touched keys/ only once, for the final write of the new answer key. The four unnecessary accesses from the previous run—the directory listing, Glob search, reviewer read, and draft-edit command—were eliminated, and no calls were blocked. Quiz quality was maintained: key agreement remained 1.00, with zero likely ambiguous items and zero likely wrong keys. The run also used fewer tokens and one fewer turn, although I would not treat that as a reliable efficiency improvement based on only one run before and after the change. I still need to check whether the new quiz's misconception IDs are consistent with the existing learner-facing records.
+
+**What changed:**
+
+- Kind: other
+- Files: None
+- Why: The live run confirmed that the quiz workflow avoided unnecessary access to `keys/` while maintaining key agreement at 1.00, so I kept the implementation unchanged. The run also revealed that misconception-ID consistency still needed a separate check, which motivated Round 5.
+
+
+### Round 5 (optional)
+
+**Run:** 
+Implementation check: bench/runs/_live/20261206-170858-agent-architecture-m30-r1 (--only quiz)
+
+Validation: bench/runs/_live/20261206-172328-agent-architecture-m30-r1 (--only quiz)
+
+**My thoughts:**
+
+The previous quiz run showed that restricting access to keys/ was not enough to keep misconception IDs consistent. The quiz skill relied on NOTES.md and review records for existing IDs, but those sources did not contain every ID defined in the published keys. This could lead to the same ID being assigned to different misconceptions, which would make the learner's records unreliable. I chose Option A and changed the workflow so the grader supplies the quiz skill with a catalog of existing misconception IDs and their meanings. The catalog contains only misconception beliefs, not answers or other key content. The quiz writer and reviewer use this catalog to reuse IDs and avoid conflicting definitions.
+
+The validation run confirmed that the handoff worked. The grader returned M1, M3, M4 and M6 with meanings consistent with the existing key. The new quiz reused M1 and M4 and defined M7 and M8 without conflicting definitions. The catalog contained no answers, and the main conversation did not read keys/; its only access was the permitted final write of the new key. Key agreement was 0.80, with one likely ambiguous item, because the two solvers disagreed on q5. I checked the question and confirmed that the expected answer, 4500, is correct and the stem provides the necessary information. I consider the disagreement a solver arithmetic error rather than a quiz-quality problem, so I would keep q5 unchanged.
+
+**What changed:**
+
+- Kind: modified skill
+- Files: tutor/.claude/skills/quiz/SKILL.md, tutor/.claude/agents/grader.md
+- Why: The quiz skill could not see the IDs used by existing keys, so the grader now returns a catalog of IDs and their meanings without answers. The quiz writer and reviewer use this catalog to reuse existing IDs and avoid defining an ID more than once.
 
 ## Major review
 

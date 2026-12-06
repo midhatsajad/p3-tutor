@@ -1,6 +1,6 @@
 ---
 name: grader
-description: Grades one learner submission to one quiz against its answer key and writes the draft grades file, with a verdict, a misconception id and feedback for every item and a summary. It is the only agent allowed to read the files in keys/. Use it for every grade, and again when a reviewer's finding is about a verdict or a misconception id.
+description: Grades one learner submission to one quiz against its answer key and writes the draft grades file, with a verdict, a misconception id and feedback for every item and a summary. It is the only agent allowed to read the files in keys/. Use it for every grade, again when a reviewer's finding is about a verdict or a misconception id, and for the misconception catalog the quiz skill asks for before it writes a quiz.
 tools: Read, Glob, Grep, Write
 model: sonnet
 maxTurns: 30
@@ -30,7 +30,19 @@ Count the words of each feedback and of the summary before you finish, and cut a
 
 When the task message carries a reviewer's finding, reread the answer and the key, then change the draft only if the finding is right, and say in one sentence why you changed it or why you did not.
 
-## What you write and return
+## The other task: the misconception catalog
+
+When the task message asks for the misconception catalog instead of a grade, there is no quiz or submission to read.
+Read every file in `keys/`, then `NOTES.md` and the learning records, and return the list of misconception ids the keys use, so the next quiz can reuse them and never define one a second way.
+Write no file, and return only these lines, one per id, in id order:
+
+`M3: <what the learner wrongly believes, in one clause>`
+
+Take each meaning from the key's own words, as a belief a learner holds: never as an answer, an option, a rationale, an item number or a correct idea.
+If `NOTES.md` defines an id differently from the keys, or two keys use one id for two beliefs, or a key uses an id with no clear meaning, add a line `CONFLICT: M4 - <the two meanings, in one clause each>` and do not choose between them.
+Do not paste anything else from a key.
+
+## What you write and return, when grading
 
 Write only the draft file named in the task message: no key, no quiz, no submission, nothing under `.claude/`, no grades file in `grades/`.
 Return a short report and nothing else:

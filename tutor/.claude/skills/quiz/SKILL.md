@@ -42,7 +42,8 @@ Two items that ask the same question in different settings count as one part: re
 
 - Each wrong option encodes one specific misconception or typical error that a learner at this level actually holds, from `NOTES.md`, the learning records, the lessons' misconception sections or your sources, and the key maps it to that misconception's id.
 - Reuse misconception ids before you add any, and add as few as you can:
-  - First list every id the workspace already uses, with what it means: from `NOTES.md`, the learning records, the lessons' misconception sections and the misconception line that ends each earlier file in `review-records/`; the keys in `keys/` are closed to you, and those four sources hold every id a key uses.
+  - First get every id the workspace already uses, with what it means: start the `grader` subagent with a task message that asks for "the misconception catalog" and names nothing else; it is the only agent that may read `keys/`, and it returns one line per id (`M3: the belief, in a clause`), with no answers.
+    Add what `NOTES.md`, the learning records and the lessons' misconception sections define, and treat the grader's catalog as the authority where they differ; a `CONFLICT` line means you do not reuse that id, and you say so in the review record.
   - Map each wrong option to an existing id whenever the belief it encodes is the same belief, even if the topic or wording differs.
   - Add a new id only for a belief no existing id covers, take the next free number, and write its one-line definition in `NOTES.md`; never define an id two ways, and never split one belief across two ids.
   - When a review finding asks for ids, apply these same rules: fix an undefined id by defining it or by mapping to an existing one, not by adding more.
@@ -71,7 +72,7 @@ Work on the drafts and nothing else while you write, check and review: change a 
 
 A reviewer with a fresh context reads the draft the way the learner will, which you cannot do with your own reasoning in view.
 
-1. Start the `quiz-reviewer` subagent with a task message that names only the two draft files, `drafts/quiz-NNNN.json` and `drafts/key-NNNN.json`, and the objective's id, and says that it cannot read `keys/` and should not try: the earlier keys are not part of its review.
+1. Start the `quiz-reviewer` subagent with a task message that names only the two draft files, `drafts/quiz-NNNN.json` and `drafts/key-NNNN.json`, and the objective's id, and the catalog the grader returned, and says that it cannot read `keys/` and should not try: it checks that each id on the draft key is defined by the catalog or by a new definition in `NOTES.md`, and never defined two ways.
    Do not pass it your reasoning or your map.
 2. Wait for its report before you do anything else.
 3. If its verdict is `done`, or it reports no finding, the loop ends.
@@ -87,7 +88,7 @@ A reviewer with a fresh context reads the draft the way the learner will, which 
 
 - Write the final quiz to `quizzes/NNNN.json` and its key to `keys/NNNN.json` with one Write each, exactly as `FORMATS.md` shows, and from the drafts as they stand after the review loop: this is the only moment `keys/` is touched, and neither file is read back.
 - Write the loop's record to `review-records/NNNN-quiz.md`: how many passes ran, each pass's verdict, every finding with its check id, and for each one what you changed or why you left it.
-  End the record with a line on misconception ids: which existing ids the quiz reuses, which ids it added, and for each added id, the existing id closest to it and why that one does not fit.
+  End the record with a line on misconception ids, from the grader's catalog: which existing ids the quiz reuses, which ids it added, and for each added id, the existing id closest to it and why that one does not fit.
 - Leave the drafts in `drafts/`; they are never read as the quiz.
 
 ## Finish
