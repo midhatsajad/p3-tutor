@@ -1,0 +1,112 @@
+{
+  "duration_api_ms": 119839,
+  "stop_reason": "end_turn",
+  "session_id": "a4537144-25ee-4e81-ba54-59a7ced47e6f",
+  "total_cost_usd": 0.4889668,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 6246,
+    "cache_read_input_tokens": 140318,
+    "output_tokens": 3778,
+    "output_tokens_details": {
+      "thinking_tokens": 363
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 6246,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 408,
+        "cache_read_input_tokens": 48668,
+        "cache_creation_input_tokens": 2722,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2722
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 50,
+      "outputTokens": 17444,
+      "cacheReadInputTokens": 571123,
+      "cacheCreationInputTokens": 78696,
+      "webSearchRequests": 0,
+      "costUSD": 0.4889668,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5217,
+      "cacheCreationEphemeral5mInputTokens": 38313,
+      "cacheCreationEphemeral1hInputTokens": 40383,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxceg1qz-486c9ad5"
+  },
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 3
+    },
+    "started_in_background": 3,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1,
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded Riley's s1 for quiz 0001; the grades are in `grades/0001-s1.json`.\n\n- **Verdicts:** q1 and q3 are correct. q2 and q4 are wrong, both M4. q5 and q6 are partial; q6 carries M3.\n- **Pattern:** Riley has the loop structure down and knows the model picks tools from their descriptions. In q2 and q4 they had the model running the tools itself, which is why q4 came out as 1 model call instead of 4. q5 had the result going back but not why, and q6 assumed the model remembers past sessions on its own.\n- **Next step:** Sketch the laser-cutter request as a loop. Label each step \"model\" or \"program\", and mark where earlier-session information enters the model's input.\n\nThe review loop ran two passes; the reviewer returned \"revise\" both times, and I fixed every finding except one the first pass raised and I left. That one was the reviewer's inability to check the M3 id. I left it because the grader took the id from the key. The loop changed no verdicts or misconception ids. The record is in `review-records/0001-s1-grade.md`, and I also wrote `learning-records/0003-model-requests-program-runs.md` and updated `NOTES.md`.",
+  "ttft_ms": 3076,
+  "type": "result",
+  "duration_ms": 25743,
+  "uuid": "a0468d05-cd2b-4d86-8e5d-ffe3f8bf5504",
+  "ttft_stream_ms": 726,
+  "time_to_request_ms": 24,
+  "first_content_frame_ms": 727,
+  "queued_turn_count": 0,
+  "result_index": 3,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2027-01-02T08:54:26.984Z",
+  "written_at": "2026-12-06T22:15:27.879Z"
+}

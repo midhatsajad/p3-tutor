@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 11283,
+  "stop_reason": "end_turn",
+  "session_id": "352826f3-6e5b-4d8a-b882-c3b273a95e58",
+  "total_cost_usd": 0.08023400000000001,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 15373,
+    "cache_read_input_tokens": 58100,
+    "output_tokens": 1292,
+    "output_tokens_details": {
+      "thinking_tokens": 368
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15373,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 337,
+        "cache_read_input_tokens": 25688,
+        "cache_creation_input_tokens": 692,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 692
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1292,
+      "cacheReadInputTokens": 58100,
+      "cacheCreationInputTokens": 15373,
+      "webSearchRequests": 0,
+      "costUSD": 0.08023400000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 368,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15373,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Think of tool calling as a project engineer in the office who can't leave their desk, working with a geotechnical lab across town.\n\nThe engineer can't test soil, but they have a menu of lab services. Each service lists what it does and what it needs, such as \"triaxial test: send a sample ID and a confining pressure.\" The engineer doesn't run the test. They fill out a request form and hand it off. The lab runs the test and sends back a report. The engineer reads the report and either requests another test or writes the recommendation.\n\nIn your makerspace assistant, the model is the engineer. The tools are the lab services (search the manuals, check the calendar, book a slot). The program running the assistant is the courier and lab, because it actually carries out each request. The model only writes the request and reads what comes back.\n\nWhere the analogy breaks: the engineer knows the lab from experience. The model knows a tool only from its written description, so a vague description leads to wrong requests.\n\nDoes it help to see that the model never runs anything itself? If so, what do you think the model sees when it decides to check the calendar?",
+  "ttft_ms": 1343,
+  "type": "result",
+  "duration_ms": 11449,
+  "uuid": "04f00e8e-fc8f-4de7-a2e5-081cda2087ba",
+  "ttft_stream_ms": 861,
+  "time_to_request_ms": 94,
+  "first_content_frame_ms": 861,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1292,
+      "cacheReadInputTokens": 58100,
+      "cacheCreationInputTokens": 15373,
+      "webSearchRequests": 0,
+      "costUSD": 0.08023400000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 368,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15373,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2027-01-02T08:54:26.984Z",
+  "written_at": "2026-12-06T22:41:44.921Z"
+}

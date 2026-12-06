@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents in the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Team A's assistant handles each request in this order: the model extracts the machine name, the code calls the calendar tool, the model writes the reply. Team B gives its model a goal and three tools, and the model keeps requesting tools until it decides it can answer. In both, the program runs every tool call. Which statement is right?",
+      "options": [
+        {"id": "a", "text": "Both are agents, because each calls the model more than once per request."},
+        {"id": "b", "text": "A is a workflow and B is an agent, because the code fixes A's steps while the model chooses B's."},
+        {"id": "c", "text": "B is a workflow, because the program runs every tool call and so the code controls the flow."},
+        {"id": "d", "text": "A is an agent, because it chains three steps, while B is just one loop."}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your makerspace assistant handles each request like this. Step 1: the model outputs one label, BOOKING or MANUAL. Step 2: the program reads the label and runs the branch it names: check_calendar for BOOKING, search_manuals for MANUAL. Step 3: the model writes the final answer from the result. Your code, not the model, decides which step runs after each step. Which is it?",
+      "options": [
+        {"id": "a", "text": "An agent, because the model is called more than once on a single request."},
+        {"id": "b", "text": "An agent, because the model's label determines which branch gets run."},
+        {"id": "c", "text": "A workflow, because it uses only two tools, each with a single purpose."},
+        {"id": "d", "text": "A workflow, because the program decides which step runs after each step."}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Manual Q&A is expected to get 500 requests per week, and every model call costs the same. Built as a fixed workflow, each request takes exactly 2 model calls. Built as an agent, each request averages 6 model calls. The sponsor's budget is 1,200 model calls per week. By how many model calls per week would the agent design exceed the budget?",
+      "unit": "model calls"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "An agent is worth its extra cost when the next step cannot be known in advance. Which of these makerspace tasks should be built as an agent rather than a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Booking a slot (check calendar, book if free, send confirmation), because a mistake costs students time and the model should judge each step."},
+        {"id": "b", "text": "Reading the one manual passage that gives a machine's maximum material thickness, because manuals are long and the model should pick pages."},
+        {"id": "c", "text": "Diagnosing a failing print, because which question or manual page comes next depends on what the student reports at each turn."},
+        {"id": "d", "text": "Emailing a reminder 24 hours before each booking, because it acts outside the system and extra model judgment is safer."}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A teammate says: \"Let's make manual Q&A an agent so it can handle any question.\" Your design has manual Q&A always do the same two things: search the manuals with the student's question, then write an answer from the top passages. Apart from cost, what is one reason a fixed workflow is the better choice here? Answer in one short sentence."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your assistant's program always runs two steps first, in this order: check_training_record, then search_manuals. After those, the model decides whether to call check_calendar, call search_manuals again, or write the final answer, and it repeats until it writes the answer. At each point in a run, who decides which step happens next?",
+      "options": [
+        {"id": "a", "text": "The program decides for the first two steps, and the model decides for every step after them."},
+        {"id": "b", "text": "The program decides throughout, because it starts the run, runs each tool and ends the run."},
+        {"id": "c", "text": "The model decides throughout, because the run as a whole is driven by a model loop."},
+        {"id": "d", "text": "The model decides for the first two steps, and the program decides for every step after them."}
+      ]
+    }
+  ]
+}

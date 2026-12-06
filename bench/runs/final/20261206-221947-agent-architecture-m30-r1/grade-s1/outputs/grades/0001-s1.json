@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. What makes an agent is the loop: the model picks an action, the program runs it, and the result comes back. A longer prompt or bigger model changes one call, not that structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You chose that the model opens the booking system itself, but the model only outputs a request: check_calendar with the laser cutter and tomorrow's date. \"Using\" a tool sounds like running it, which is tempting. Think of a site engineer who writes a borehole test request; the drilling crew runs it. The program is the crew."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. Forty identical failures mean more steps add nothing, so a step limit that stops the loop and reports back is the safeguard. A bigger window wouldn't help, since all 40 steps already fit."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You answered 1: the same mix-up as q2, where the model only writes requests and the program runs the tools. Each call ends in one request or the final answer: 3 requests + 1 final answer = 4 calls."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Right that the result goes back to the model, but you left out why. The program adds it to the model's next input and calls again, so the model can decide its next step."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Right: the model picks from the tool descriptions it is sent. The memory claim is tempting because chat apps seem to remember, but the model has no memory of its own: it sees only what the program sends each call. Drop that sentence."
+    }
+  ],
+  "summary": "You have the shape of the loop (q1, q3) and know the model chooses tools from their descriptions. The pattern behind q2 and q4 is giving the model work the program does: the model only writes requests, and the program runs tools and re-sends anything the model should know (q6). q5 named the feed-back step but not why. Next, sketch the laser-cutter request as numbered steps, label each 'model' or 'program', and mark where the result is fed back."
+}

@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student finishes a session with your makerspace assistant. A week later they start a new session. Your program saved nothing from the first one. What does the model have when it answers the first question of the new session?",
+      "options": [
+        {"id": "a", "text": "Only what it learned in training, plus the text the program puts in that first call"},
+        {"id": "b", "text": "A compressed copy of last week's chat that stays stored inside the model itself"},
+        {"id": "c", "text": "Last week's chat, because the provider keeps each student's window alive for them"},
+        {"id": "d", "text": "Last week's chat, but only when the same account opens the session again"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "In one student request, the instructions and tool descriptions take 2,000 tokens and the student's question takes 500 tokens. The model makes three calls. After call 1 the program adds a 1,500-token tool result, and after call 2 it adds another 1,500-token tool result. Each call re-sends the whole window. Ignoring the model's own output, how many input tokens are sent across the three calls in total?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Midway through a long session, the assistant's window is nearly full of old tool results. In one sentence, name one thing the program can do so the assistant keeps working without losing the thread."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant must remember the date each student completed laser cutter safety training, so it can use it in later sessions. Where should that fact live?",
+      "options": [
+        {"id": "a", "text": "In the system instructions, so that every student's date is sent on every call"},
+        {"id": "b", "text": "In the manuals, where the assistant fetches it by page when someone asks"},
+        {"id": "c", "text": "In a saved record the program reads and writes, and loads at session start"},
+        {"id": "d", "text": "In the model, which learns each date permanently once a student mentions it"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your assistant keeps a short index of the manuals in its window and fetches single pages with a tool. In one or two sentences, why is that better than putting every manual in the window?"
+    }
+  ]
+}

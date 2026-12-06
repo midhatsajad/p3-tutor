@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student chats with your makerspace assistant on Monday, then starts a new session on Thursday. Nothing from Monday was written to any file or database. What does the model have at the start of Thursday's session?",
+      "options": [
+        {"id": "a", "text": "A short summary of Monday that the model itself keeps"},
+        {"id": "b", "text": "Only its training, the instructions and Thursday's question"},
+        {"id": "c", "text": "Monday's chat, because the model learned from that chat"},
+        {"id": "d", "text": "Monday's tool results, kept until the window fills up"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An agent answers one question in three model calls. Call 1 sees only 500 tokens of fixed text. Its tool returns 2,000 tokens. Call 2 sees the history so far and asks for a second tool, which returns 300 tokens. Call 3 sees the full history and writes the answer. Ignore the model's own requests and replies, and clear nothing. How many input tokens are billed across the three calls in total?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant must answer questions from a 300-page bandsaw manual, and your sponsor's model budget is small. Which design best fits just-in-time retrieval?",
+      "options": [
+        {"id": "a", "text": "Paste the whole manual into the first call and keep it there"},
+        {"id": "b", "text": "Save the whole manual as a note and read it back each visit"},
+        {"id": "c", "text": "Trust the model to recall the manual from what it learned"},
+        {"id": "d", "text": "Keep a page index and give the model a tool to read one page"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A teammate proposes saving the full transcript of every session as the assistant's memory. In one sentence, give a reason this is a poor design."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student's saved note says \"trained on the laser cutter\", but their training lapsed last week. The assistant is about to book the laser cutter, which is a safety permission. Which design is the most defensible?",
+      "options": [
+        {"id": "a", "text": "Use the note as a hint and confirm with the staff training tool"},
+        {"id": "b", "text": "Trust the note, because saved notes are always up to date"},
+        {"id": "c", "text": "Ignore notes entirely and ask the student what they have done"},
+        {"id": "d", "text": "Rewrite the note each session from the student's own chat"}
+      ]
+    }
+  ]
+}

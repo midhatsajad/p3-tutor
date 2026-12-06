@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: what defines an agent is the loop of choosing actions, running them and feeding results back. A longer prompt or a bigger model only changes what one call can do, not the structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked a, that the model opens the booking system itself; it is tempting because the answer seems to come from the model. Like a site engineer who writes a drilling request while the crew drills, the model only outputs a request naming check_calendar and its arguments; the program runs it."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The same failing edit repeats with all 40 steps visible, so more context or more urging will not help; a step limit ends the loop and hands the problem back to a person."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You answered 1, as if the model runs the three tools itself, the same mix-up as q2. The program runs them, and each tool request is its own call: 3 tool requests + 1 final answer = 4 calls."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Right that the result goes back to the model, but the why is missing. The program feeds it into the model's next input and calls the model again, so it can choose its next step or write the answer."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Right: it picks from the descriptions it is sent. But it doesn't remember on its own; each call sees only its input, so past sessions carry over only if the program adds them, as chat apps do behind the scenes."
+    }
+  ],
+  "summary": "You have the agent loop down (q1, q3) and know the model chooses tools from their descriptions. The pattern is who does what: in q2 and q4 the model ran tools itself, and in q5 you had the result going back but not why (the program calls the model again so it can pick its next step); q6 adds a separate point, that memory across sessions is not automatic. Next, sketch the laser-cutter request as a loop, label each step 'model' or 'program', and mark where earlier-session information enters the input."
+}

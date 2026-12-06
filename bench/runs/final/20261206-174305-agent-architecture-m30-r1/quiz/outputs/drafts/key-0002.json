@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The difference is who owns the control flow: in a workflow the program's code sets the path, in an agent the model decides the next step. A workflow can call the model many times and use tools. Choosing a shows M7 (more model calls means agent), b shows M8 (human approval is the divider), d shows M9 (tools belong to one design).",
+      "distractors": {"a": "M7", "b": "M8", "d": "M9"}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "A fixed sequence is cheap, predictable and easy to test, and it can use several tools; what it gives up is flexibility for a question that needs a step the code does not include. Choosing b shows M10 (the model-chosen path is cheaper), c shows M9 (tool use depends on the design), d shows M8 (a person approves steps).",
+      "distractors": {"b": "M10", "c": "M9", "d": "M8"}
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "With known steps, fixed code gives lower cost and a predictable path, so a workflow wins on the stated criteria. Choosing a shows M12 (an agent is the safe default for flexibility), c shows M9 (tool calls belong to one design), d shows M7 (any model call makes an agent).",
+      "distractors": {"a": "M12", "c": "M9", "d": "M7"}
+    },
+    {
+      "id": "q4",
+      "answer": 500,
+      "tolerance": 0.5,
+      "rationale": "Workflow: $0.01 x 3 = $0.03 per request, so $30 / $0.03 = 1000 requests. Agent: $0.01 x 6 = $0.06 per request, so $30 / $0.06 = 500 requests. The workflow pays for 1000 - 500 = 500 more. An answer of 1000 or 500 stops before the subtraction."
+    },
+    {
+      "id": "q5",
+      "answer": "the model",
+      "accepted": ["model", "the model owns it", "model owns the control flow", "the language model"],
+      "rationale": "The model chooses each next step, so it owns the control flow and this is an agent. A step limit set by the code is a safeguard on the loop, not a path the code fixed in advance. An answer of the code shows M7-style reasoning that program-run tools or a code-set limit make it a workflow."
+    },
+    {
+      "id": "q6",
+      "answer": "d",
+      "rationale": "The needed lookups and their order depend on earlier results, so the model must choose each step, with a stop rule: an agent. Choosing a or b shows M11 (a fixed workflow can cover an open-ended task: a fixed order wastes or misses lookups, and causes cannot all be listed in advance). Choosing c shows M6 (an agent needs no stopping condition).",
+      "distractors": {"a": "M11", "b": "M11", "c": "M6"}
+    }
+  ]
+}

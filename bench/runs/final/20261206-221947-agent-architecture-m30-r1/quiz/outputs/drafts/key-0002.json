@@ -1,0 +1,57 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Who owns the control flow decides it: in A the code fixes the sequence, in B the model chooses the next step. a counts model calls (M7); c treats the program running the tools as owning the flow, though the model still picks each action (M9); d counts steps (M7).",
+      "distractors": {"a": "M7", "c": "M9", "d": "M7"}
+    },
+    {
+      "id": "q2",
+      "answer": "d",
+      "rationale": "The stem says the code decides which step runs after each step; the model only supplies a label and text, so this is a routing workflow. a counts model calls, b treats a model-made label as model control, and c counts tools (all M7).",
+      "distractors": {"a": "M7", "b": "M7", "c": "M7"}
+    },
+    {
+      "id": "q3",
+      "answer": 1800,
+      "tolerance": 0.5,
+      "rationale": "Agent: 500 x 6 = 3,000 calls; budget 1,200; excess 3,000 - 1,200 = 1,800. The workflow uses 500 x 2 = 1,000 calls and fits. An answer of 2,000 is the saving over the workflow (3,000 - 1,000) and ignores the budget; 3,000 forgets to subtract the budget."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "Only diagnosing a failing print has next steps that depend on what earlier results show, so the model should choose them. Booking, a single passage lookup and a reminder email have known steps, so code can fix them; a, b and d defend an agent by saying more model judgment is safer or better (M8).",
+      "distractors": {"a": "M8", "b": "M8", "d": "M8"}
+    },
+    {
+      "id": "q5",
+      "answer": "It is more predictable and easier to test.",
+      "accepted": [
+        "more predictable",
+        "easier to test",
+        "predictable",
+        "it is more predictable",
+        "it is easier to test",
+        "it behaves the same way every time",
+        "more reliable",
+        "more consistent",
+        "easier to debug",
+        "faster",
+        "lower latency",
+        "easier to control",
+        "fewer failure modes",
+        "no loop that can run away",
+        "no need for the model to choose steps"
+      ],
+      "rationale": "With the same two steps every time, code can fix the sequence, so behavior is predictable, faster, easier to test and debug, and there is no loop that can wander or fail to stop. An answer that says an agent is more advanced or capable shows M8."
+    },
+    {
+      "id": "q6",
+      "answer": "a",
+      "rationale": "Ownership is decided step by step: the program fixes the first two steps, and after them the model picks each next action. b gives the program credit just for running the tools (M9); c lets a model loop swallow the fixed steps; d reverses who owns which part.",
+      "distractors": {"b": "M9"}
+    }
+  ]
+}

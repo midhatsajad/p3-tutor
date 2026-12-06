@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the loop of choosing actions, running them and feeding results back is the structure that makes it an agent. A longer prompt or bigger model only changes what a single call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The model only outputs a structured request naming the tool and its arguments; your program runs check_calendar and returns the result. The model never touches the booking system itself."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Tempting, because each retry feels like progress, but identical retries just repeat the failure, even with all 40 steps visible. The program, not the model, enforces the stop, so b: a step limit that reports back."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Four is right, but the model only requests each tool and your program runs it; that's easy to miss because the request reads like the work. Like an engineer who specifies a borehole survey while the crew drills and reports back. 3 requests + 1 final answer = 4 calls."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right on both parts: the result goes back as the model's next input, so it can pick its next step or write the final answer. That is also how the model sees every earlier result."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "A name is part of it, but the model relies on the whole tool description the program gives it: name, what the tool does and its parameters. A name alone can mislead, so write clear descriptions."
+    }
+  ],
+  "summary": "You have the loop's core down: what makes an agent (q1), what the model outputs for a tool call (q2) and why results go back (q5). The pattern behind your slips is who does what in the loop: in q4 you gave the model the job of running tools, in q3 you missed that the program enforces the stop, and in q6 you left out the descriptions the program hands the model. Next, spend five minutes sketching q4's three-tool run, labeling each step 'model' or 'program' and marking where, and who, stops it."
+}

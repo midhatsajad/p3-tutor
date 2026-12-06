@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows or agents: who owns the control flow?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A design team compares two ways to build an assistant around a language model. Which statement correctly says what separates a workflow from an agent?",
+      "options": [
+        {"id": "a", "text": "A workflow calls the model once per request, while an agent calls it several times"},
+        {"id": "b", "text": "A workflow has a person approve each step, while an agent runs without that approval"},
+        {"id": "c", "text": "In a workflow the code sets the order of steps, while in an agent the model picks them"},
+        {"id": "d", "text": "A workflow runs without tools, while an agent is the design that gets tool access"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The team builds the manual-question path as a fixed sequence written in code: search the manuals, take the top three passages, then write an answer from them. Compared with an agent, what is the main cost of this design?",
+      "options": [
+        {"id": "a", "text": "It handles a question badly when the question needs a step the sequence lacks"},
+        {"id": "b", "text": "It costs more per request, because the model is called more often on every question"},
+        {"id": "c", "text": "It is harder to test, because the path is set before any question arrives"},
+        {"id": "d", "text": "It gives the model less to read, so answers come out shorter and less accurate"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every booking reminder follows the same three steps: look up the booking, fill in an email template, send it. The team wants low cost per request and predictable behaviour. Which choice, with its reason, is best?",
+      "options": [
+        {"id": "a", "text": "An agent, because a model that picks its own steps keeps cost low and adapts to later changes"},
+        {"id": "b", "text": "A workflow, because the steps are known in advance and fixed code can run them"},
+        {"id": "c", "text": "A workflow, because tool calls are cheaper in fixed code, and a model-driven loop makes poor ones"},
+        {"id": "d", "text": "An agent, because a task that includes a language model call is an agent task"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "The sponsor gives the team $30 for model usage. Every model call costs $0.01, and running a tool costs nothing. A fixed workflow answers a request with exactly 3 model calls. An agent answers the same kind of request with an average of 4 model calls. How many more requests can $30 pay for with the workflow than with the agent?",
+      "unit": "requests"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In the makerspace assistant, three tools are available. At each step the model's output decides which tool runs next, or ends the loop with a final answer. The code runs the chosen tool, passes the result back, and stops the loop after at most 5 steps. Who owns the control flow here: the code or the model? Answer in one word."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A student writes: 'My laser-cut acrylic keeps cracking. Find out why and what to do.' The assistant could check the manual, the maintenance log, the student's past bookings and the settings other users chose. Which of these it needs, and in what order, depends on what each lookup turns up. Which design fits best?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow that runs all four lookups in the same order every time, then answers"},
+        {"id": "b", "text": "A fixed workflow with one branch per possible cause, written by the team beforehand"},
+        {"id": "c", "text": "An agent with no step limit or stop rule, so it keeps looking until it is sure"},
+        {"id": "d", "text": "An agent that picks each next lookup from earlier results and stops once it can answer"}
+      ]
+    }
+  ]
+}

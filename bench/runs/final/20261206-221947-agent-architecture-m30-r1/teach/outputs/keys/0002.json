@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model is stateless and training does not change from chats, so without a saved note it starts with only its training, the instructions and the new question. Picking c shows the belief that the model learns from conversations; a and d assume the model itself keeps something between sessions."
+    },
+    {
+      "id": "q2",
+      "answer": 5800,
+      "tolerance": 0,
+      "rationale": "Call 1 is 500; call 2 is 500 + 2,000 = 2,500; call 3 is 2,500 + 300 = 2,800. The total is 500 + 2,500 + 2,800 = 5,800. An answer of 2,800 counts only the last call; 2,800 is the size of the final history, not the bill across calls."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "A light index plus a read-page tool brings in only the page needed, which saves tokens and avoids context rot. Pasting the whole manual (a) is costly in every call, a note (b) is re-read into context each session, and the model does not recall the manual from training (c)."
+    },
+    {
+      "id": "q4",
+      "answer": "A full transcript is large and mostly redundant, and it would be read back into the context every session, costing tokens and burying the few facts that matter.",
+      "accepted": [
+        "it costs too many tokens to read back each session",
+        "it fills the context with mostly useless text",
+        "too long: it costs tokens and dilutes the useful facts",
+        "only small durable facts should be saved, not transcripts"
+      ],
+      "rationale": "Notes are read back into the context, so everything saved is paid for each session and adds noise. Save small durable facts instead. A reason about privacy alone, or that it is hard to store, does not address the context cost."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "A note records only what the assistant last saw, so it can go stale. For a safety permission the staff training tool should stay the authority, with the note as a hint. Trusting the note (b) fails when training lapses; ignoring notes (c) throws away useful memory and relies on the student's word; rewriting from chat (d) makes the note no more reliable."
+    }
+  ]
+}

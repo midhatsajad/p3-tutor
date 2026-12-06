@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The defining feature is the loop: the model chooses an action, the program runs it, the result comes back. A longer prompt or bigger model still makes just one call."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The model only writes a structured request naming check_calendar with its arguments; the program runs the tool and returns the result. The model never touches the booking system itself."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You chose to let it run longer, which feels like persistence pays off. But the same failing edit 40 times means step 41 will fail the same way, so the loop needs a stopping condition: a step limit that ends it and reports back."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your 4 is right, but the reason isn't: the model never runs a tool, though it seems to because it drives the work. It writes a request, like an engineer issuing a work order, and the program, like the drilling crew, carries it out. 3 requests + 1 final answer = 4 calls."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, with both parts: the result goes back into the model's next input, and the why, so it can decide its next step. That feedback is what makes the loop a loop."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partly right: the name helps, but the model sees only the description the program hands it: what the tool does and its parameters. Same split as q4: it never sees or runs the code, and a name alone can mislead."
+    }
+  ],
+  "summary": "You have the core loop down (q1), that the model only writes a tool request (q2), and that results return as its next input (q5). The pattern behind q4 and q6 is who does what: the program runs the tools and shows the model only their descriptions, not the code. Separately, q3 shows the loop needs a stopping condition. Next step: sketch the makerspace loop, label each box 'model' or 'program', mark the step limit, and write the description the model sees for check_calendar."
+}

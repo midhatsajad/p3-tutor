@@ -1,0 +1,33 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "The model keeps nothing between calls; the program decides what text each call contains, so with nothing saved the new session starts empty apart from training. Options b, c and d each assume the model or provider holds the earlier chat."
+    },
+    {
+      "id": "q2",
+      "answer": 12000,
+      "tolerance": 0,
+      "rationale": "Call 1 sends 2,000 + 500 = 2,500. Call 2 sends 2,500 + 1,500 = 4,000. Call 3 sends 4,000 + 1,500 = 5,500. Total 2,500 + 4,000 + 5,500 = 12,000. Adding only the new text (5,500) undercounts because every call re-sends the whole window."
+    },
+    {
+      "id": "q3",
+      "answer": "Summarize or compact the history, or save notes outside the window, and continue with the summary or notes",
+      "accepted": ["compaction", "compact the history", "summarize the history", "summarise the history", "write notes to a file and continue from them", "save notes and reload them", "clear old tool results", "summarize old messages and restart the window with the summary"],
+      "rationale": "Compaction (summarizing the history and continuing with the summary), writing notes outside the window, or clearing old tool results all keep the window small while preserving what matters. A bigger window alone is not the answer."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "A per-student fact that changes between sessions is a note: the program saves it outside the window and loads it when the session starts. Instructions are for fixed facts shared by everyone, manuals are static reference material, and the model does not change when it reads text."
+    },
+    {
+      "id": "q5",
+      "answer": "The window stays small, so it costs less per call and avoids burying the relevant text, while the index lets the model choose which one page to fetch.",
+      "accepted": ["cheaper and less noise", "keeps the window small and cheaper", "only the needed page is loaded, which saves tokens and avoids context rot", "fewer tokens per call and the model can find the right page from the index"],
+      "rationale": "Everything in the window is re-sent and billed at every step, and recall gets worse as it fills, so the index plus one fetched page is cheaper and clearer than all the manuals."
+    }
+  ]
+}
