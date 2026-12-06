@@ -4,8 +4,8 @@ Registered in tutor/.claude/settings.json for Read, Grep, Glob, Bash and PowerSh
 "onFailure": "block". Claude Code sends the tool call as JSON on stdin. Exit 0 lets it run; exit 2
 blocks it and the model reads the message printed on stderr.
 
-Who may read keys/: only a subagent whose agent_type is in ALLOWED_AGENTS (the grader, and the
-grade-reviewer, which checks feedback against the key). The main conversation has
+Who may read keys/: only a subagent whose agent_type is in ALLOWED_AGENTS (the grader). An allowed
+subagent can still relay what it read to the main conversation, so the list stays as short as possible. The main conversation has
 no agent_type, so it is always blocked, and so is any other subagent.
 
 What counts as reaching keys/:
@@ -32,7 +32,7 @@ import os
 import re
 import sys
 
-ALLOWED_AGENTS = {"grader", "grade-reviewer"}
+ALLOWED_AGENTS = {"grader"}
 PROTECTED = "keys"
 WILDCARDS = set("*?[")
 
@@ -107,7 +107,7 @@ def main() -> int:
         return 2
     if why:
         print(
-            f"keys guard: blocked, {why}. The answer keys are for the grading subagents only. "
+            f"keys guard: blocked, {why}. The answer keys are for the grader subagent only. "
             "Work from the quiz, the submission and the lesson, and name a folder such as "
             "lessons/ or quizzes/ when you search.",
             file=sys.stderr,

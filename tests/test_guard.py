@@ -97,13 +97,13 @@ class Blocked(unittest.TestCase):
         self.assert_blocked(call("PowerShell", command="Get-ChildItem keys"))
 
     def test_another_subagent_is_blocked_too(self):
-        for agent in ("lesson-writer", "quiz-reviewer", "lesson-reviewer", "Explore"):
+        for agent in ("grade-reviewer", "lesson-writer", "quiz-reviewer", "lesson-reviewer", "Explore"):
             with self.subTest(agent=agent):
                 self.assert_blocked(call("Read", agent=agent, file_path="keys/0001.json"))
 
     def test_message_says_what_to_do(self):
         _, err = run_guard(call("Read", file_path="keys/0001.json"))
-        self.assertIn("grading", err)
+        self.assertIn("grader", err)
 
 
 class Allowed(unittest.TestCase):
@@ -118,11 +118,6 @@ class Allowed(unittest.TestCase):
         self.assert_allowed(call("Glob", "grader", pattern="keys/*.json"))
         self.assert_allowed(call("Bash", "grader", command="cat keys/0001.json"))
         self.assert_allowed(call("PowerShell", "grader", command="Get-Content keys\\0001.json"))
-
-    def test_grade_reviewer_reads_keys(self):
-        self.assert_allowed(call("Read", "grade-reviewer", file_path="keys/0001.json"))
-        self.assert_allowed(call("Grep", "grade-reviewer", pattern="answer", path="keys"))
-        self.assert_allowed(call("Glob", "grade-reviewer", pattern="keys/*.json"))
 
     def test_main_conversation_other_reads(self):
         self.assert_allowed(call("Read", file_path="quizzes/0001.json"))
