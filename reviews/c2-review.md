@@ -111,98 +111,108 @@ Overall, I would keep the grade reviewer and its two-pass process. For the next 
 - Why: You asked for a reviewer on the teach skill so all three jobs have a loop, so one lesson reviewer with a fresh context now makes four separate reviews (facts checked against sources with web search, including your c1 point that simplified assumptions and safety factors be labelled method-specific; pedagogy; alignment; overall quality), and the teach skill drafts, has it reviewed for at most two passes with the pass-1 decisions handed to pass 2, and records the loop.
 
 
-
-
 ## Major review
 
-**Run:** bench/runs/c2-review/TODO
+**Run:** bench/runs/c2-review/20261205-232836-agent-architecture-m30-r1
+
 
 **Live tries:**
 
-TODO
+No separate live tries were recorded for this step. This review is based on the full benchmark run and its generated outputs.
 
 ### Lesson
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+The lesson was factually strong, and the benchmark recorded 1.00 factual accuracy, zero misconceptions, and zero dead links. The independent reviewer still caught several issues that the benchmark did not capture. Most importantly, it found that the prompt-caching cost comparison did not state its assumptions clearly and that the worked example needed consistent token counts. It also caught an incorrect description of the caching cost and statements that needed qualification. These corrections made the technical explanation more reliable. I am giving it 4 rather than 5 because the first draft contained several avoidable technical and explanatory issues, even though the review loop corrected them.
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+The lesson uses a good progression from the context window to conversation history, long-term memory, and retrieval. It also connects the concepts to the makerspace assistant and uses engineering analogies, which makes the material easier to relate to practical systems. The reviewer improved the teaching by defining terms such as prompt caching and prefix, correcting a practice question whose correct answer was too easy to identify, and adding a formula to a practice exercise. It also corrected the section timings to fit the requested 30 minutes. The lesson is well structured, although some technical sections remain dense.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+The lesson stays focused on O3: context and memory in an agent. It explains where information lives, how it is carried between model calls, what persists between sessions, and how retrieval brings relevant information into the context window. The worked example and practice exercise connect these concepts to the makerspace assistant. The reviewer found no alignment issues in either pass.
 
 #### Overall quality
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+The final lesson is a useful and technically detailed learning resource. It includes practical examples, engineering analogies, figures, a worked calculation, and opportunities to check understanding. The review loop improved both its technical accuracy and presentation. The benchmark length ratio was 0.95, close to the requested duration. I would keep this lesson, although its technical density means that some learners may need additional explanation.
 
 ### Quiz
 
 #### Difficulty
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+The quiz has a reasonable mix of conceptual questions, practical scenarios, short answers, and a numerical question. It tests whether learners understand who controls the next step in a workflow or agent, rather than relying only on definitions. The hybrid-design question and the cost calculation add useful application. Some questions are still relatively direct, but overall the quiz requires learners to apply the distinction in different situations.
 
 #### Coverage of the lesson's core
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+The quiz covers the central distinction between workflows and agents, including control flow, model decisions, tool use, and hybrid designs. It also includes a numerical comparison of the cost of two designs. The questions test the main learning objective from different angles rather than repeating the same definition. The reviewer improved coverage by adding a mixed-design question and reducing overlap between items.
 
 #### Wording and possible misreadings
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+The reviewer caught several issues that could have made questions easier to answer through clues rather than understanding. It improved distractors, removed some wording that gave away answers, and corrected questions that lacked a clear decision criterion. The two-pass process also helped identify new problems after the first revisions. However, both review passes returned "revise", so the quiz did not reach a final "done" verdict. The benchmark nevertheless recorded 1.00 key agreement, zero likely ambiguous questions, and zero incorrect keys.
 
 #### Writing quality
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+The questions are generally clear and use practical makerspace examples. The reviewer improved the answer options and made the question set more varied. I particularly liked the use of scenarios where learners must decide which part of a system should be controlled by code and which part should be handled by an agent loop. Some stems are still fairly long, but the wording is generally understandable.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+The quiz is aligned with the workflow-versus-agent learning objective. It tests the difference between a model producing information and a model controlling the next step in a process. The hybrid-design question is especially useful because it asks learners to apply the distinction to a system containing both fixed steps and an agent loop.
 
 ### Feedback
 
 #### Useful
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+The feedback identifies what the learner got right and what needs correction. The grade reviewer caught cases where feedback did not explain why a misconception was tempting or credited the learner with something they had not actually written. It also improved the next-step exercise so that it addressed the learner's needs rather than repeating an earlier calculation. These are meaningful improvements to the usefulness of the feedback.
 
 #### Explains enough
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+The feedback generally explains the correct concept, identifies the misconception, and provides a reason or example. The benchmark remained strong, with 1.00 verdict agreement, 0.00 false-wrong rate, and 1.00 misconception hit rate. The reviewer also improved explanations that were incomplete or unclear. However, the s2 review needed both passes to correct problems introduced during the first revision, and its second pass still returned "revise". This shows that the feedback process can improve substantially but does not always reach a fully satisfactory result within two passes.
 
 #### Personalized to how I like things explained
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+The feedback uses practical examples and engineering analogies, connects related mistakes, and gives learners a concrete next step. It also follows the preference for explaining why an answer is wrong rather than simply providing the correct answer. The feedback-length guidance helped keep most item explanations concise while preserving the reasoning needed to understand a misconception.
 
 ### Compared with the previous step
 
-TODO
+The main improvement in this step was the addition of independent reviewers to the teach, quiz, and grade skills. The c1-skills benchmark already showed strong scores, but those scores did not reveal every issue in the generated material. The reviewers found problems with technical assumptions in the lesson, question construction in the quiz, and the accuracy and completeness of grading feedback.
+
+The changes improved the quality of the outputs without reducing the benchmark scores. Lesson factual accuracy remained 1.00, quiz key agreement remained 1.00, and grading verdict agreement remained 1.00 with a zero false-wrong rate. The review records also show that the reviewers checked the revisions rather than simply accepting the first changes.
+
+The main trade-off was cost. The full run increased from 2.33M tokens and 9.2 minutes in c1-skills to 5.22M tokens and 18.9 minutes in c2-review. This is approximately 2.2 times the token usage and about twice the runtime. I think the additional cost is justified by the qualitative improvements, but it should continue to be monitored.
+
+The tutor was not changed in this step. Its benchmark score was 0.67, compared with 0.83 in c1-skills, but the difference came from different tutoring questions failing in the two single runs. The two questions that were not met in c2-review missed specific requirements rather than getting the core concepts wrong. These tutor findings should be considered in the final review, not treated as a result of the three review loops.
 
 ### What the next step should fix
 
-TODO
+The next step should focus on the tutor and the overall system rather than adding more review loops. The tutor should follow explicit requests more closely, especially when a learner asks for an everyday analogy, and should finish explanations with a question or short example that checks understanding. When recommending an agent architecture, it should also explain that additional agents should only be introduced when a measured problem justifies the extra complexity.
+
+I would also continue monitoring the review loops' token usage and look for ways to reduce unnecessary review work without losing the quality improvements. In particular, the quiz loop did not reach "done" within two passes, and the s2 grading loop found further problems in its second pass. The next step should examine whether the reviewers are consistently distinguishing essential corrections from optional improvements and whether the two-pass limit is sufficient.
+
+Overall, I would keep the three independent review loops. They caught issues that the benchmark scores alone could not identify and improved the final learning materials and feedback. The main remaining priorities are improving tutor behavior and making the review process more cost-efficient.
+
