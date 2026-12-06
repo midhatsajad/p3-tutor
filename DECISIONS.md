@@ -36,7 +36,7 @@ In `c2-review` you put reviewers on teach, quiz and grade.
 Which loop earned its cost and which did not?
 For each of the two, give what it cost in tokens against `c1-skills` and one thing its reviewer caught, or say that it caught nothing.
 
-TODO: your answer to prompt 2.
+I think the quiz review loop earned its cost, even though token usage increased from 0.25M in c1-skills to 1.01M in c2-review (4.0×). The reviewer caught several issues that the benchmark scores did not show, including q4 having no clear criterion for “should” and q6's distractors not representing specific misconceptions. I am less convinced that the teach review loop justified its additional cost: token usage increased from 1.14M to 2.32M (2.0×), although the reviewer did catch an important technical issue—the lesson's cost comparison assumed no prompt caching without stating that assumption.
 
 ---
 
