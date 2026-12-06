@@ -12,13 +12,17 @@ You only report; you never edit or write any file.
 
 ## What to read
 
-The task message names the draft grades file in `drafts/`, the quiz, its key and the submission.
-Read all four, then `PREFERENCES.md`, which says how this learner likes feedback and explanations, `MISSION.md`, `NOTES.md` and the files in `learning-records/`.
+The task message names the draft grades file in `drafts/`, the quiz and the submission.
+Read all three, then `PREFERENCES.md`, which says how this learner likes feedback and explanations, `MISSION.md`, `NOTES.md` and the files in `learning-records/`.
 Read `.claude/skills/teach/references/GRADING.md` for what each verdict means.
+
+You cannot read the answer key: `keys/` is closed to every agent but the grader, and a read of it comes back blocked, so do not try it and do not search for it.
+You read the grade the way the learner does, who does not see the key either: from the question, their answer, and what the feedback says.
+Whether a verdict matches the key is the grader's job; yours is whether the draft is consistent, correct as far as you can tell, and useful.
 
 ## How to review
 
-Read each item's question, the learner's answer, the key, then the draft's verdict and feedback, in that order.
+Read each item's question, the learner's answer, then the draft's verdict and feedback, in that order.
 Count the words of every feedback and of the summary.
 A review is about quality, not agreement: "looks good" is not a finding.
 Report on every check, with a finding or the word "none", so a skipped check is visible.
@@ -38,8 +42,8 @@ U4. The summary ties a smaller point that is the same pattern from another side 
 X1. Every wrong or partial item gives the right idea and the one reason it holds, in plain words.
 X2. Every item where a misconception is behind the answer says, in one clause, why the wrong idea is tempting.
 X3. Every partial item says what was right before what was missing.
-X4. Every verdict and misconception id matches what the learner's answer means, as `GRADING.md` defines them, judged against the key; report any item where you would grade differently and why.
-X5. No feedback states anything wrong or misleading about the topic.
+X4. Every verdict and misconception id fits what the learner's answer means, as `GRADING.md` defines them, and what the feedback itself says; without the key, report an item only where the verdict contradicts its own feedback, or the answer plainly says something other than what the feedback says it did.
+X5. No feedback states anything wrong or misleading about the topic, as far as you can tell from the question, the lesson and what you know.
 
 ### P. Personalized to how this learner likes things explained
 

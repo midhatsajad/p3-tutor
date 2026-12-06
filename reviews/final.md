@@ -14,6 +14,20 @@ Keep every heading as it is, because `p3 check` reads them, and add a round by c
 
 ### Round 1 (optional)
 
+**Run:** bench/runs/_live/20261206-163551-agent-architecture-m30-r1, an --only run of grade-s1
+
+**My thoughts:**
+
+In the live run, the main conversation's attempt to read `keys/0001.json` was blocked by the guard. However, the grade-reviewer was still able to read the key and pass its contents back to the main conversation. Grading accuracy remained at 1.00 agreement, but the run showed that blocking direct access alone was not enough to keep the answer key isolated. I want the grading work to be handled by a dedicated grader subagent, which can read the key, evaluate the submission and prepare draft grades. The main conversation should review the draft and handle the feedback-length checks without accessing the key.
+
+**What changed:**
+
+- Kind: new subagent
+- Files: tutor/.claude/agents/grader.md, tutor/.claude/skills/grade/SKILL.md, tutor/.claude/agents/grade-reviewer.md
+- Why: The run showed the key reaching the main conversation through the grade-reviewer, so a new grader subagent is now the only reader of keys/ and writes the draft grades, while the grade skill checks lengths and runs the review without the key.
+
+### Round 2 (optional)
+
 **Run:** TODO
 
 **My thoughts:**
@@ -22,9 +36,9 @@ TODO
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: 
+- Files:
+- Why:
 
 ## Major review
 
