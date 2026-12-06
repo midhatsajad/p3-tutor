@@ -46,7 +46,7 @@ I think the quiz review loop earned its cost, even though token usage increased 
 Did the lesson get better by your own ratings, and what did the split cost against `c2-review`?
 Say in one sentence whether you would pay that price again.
 
-TODO: your answer to prompt 3.
+The lesson improved in structure, practical application, and separation of responsibilities, although my ratings remained at 4/5 for technical correctness, 4/5 for pedagogy, and 5/5 for alignment. Compared with c2-review, the teach pipeline used 16% more tokens (2.69M vs. 2.32M) and took 2.4 minutes longer (10.2 vs. 7.8 minutes), while maintaining 1.00 factual accuracy, zero misconceptions, and zero dead links. I would pay this price again because the separate planning, source-verification, and writing stages make the lesson development process more organized and easier to inspect, but I would prioritize improving the final editing handoff before adding more subagents.
 
 ---
 
