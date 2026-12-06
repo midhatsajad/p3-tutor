@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which statement correctly tells a workflow apart from an agent?",
+      "options": [
+        {"id": "a", "text": "A workflow calls the model once per request, while an agent calls the model several times in a row"},
+        {"id": "b", "text": "A workflow is plain code with no model calls, while an agent is built around a language model"},
+        {"id": "c", "text": "In a workflow, code sets the steps and their order ahead of time; in an agent, the model picks them"},
+        {"id": "d", "text": "An agent is the stronger design whenever a task matters, so workflows only suit minor jobs"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your makerspace assistant handles a booking request like this every time. Step 1: the program asks the model to pull the machine, date and time out of the student's message. Step 2: the program calls check_calendar with those values. Step 3: if the slot is free, the program calls book_slot. Step 4: the program asks the model to write the confirmation message. Is this a workflow or an agent?",
+      "options": [
+        {"id": "a", "text": "An agent, because it calls tools and uses a model to complete the task"},
+        {"id": "b", "text": "A workflow, because the order of the steps is set in the program's code"},
+        {"id": "c", "text": "An agent, because the model decides the machine, date and time that steer the later steps"},
+        {"id": "d", "text": "A workflow, because four steps is few; with many more steps it would become an agent"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In another design, the program gives the model three tools (search_manuals, check_calendar, book_slot) and a limit of 6 model calls per request. The model picks a tool, the program runs it and returns the result, and this repeats until the model writes its answer or the limit is reached. Which is it, and why?",
+      "options": [
+        {"id": "a", "text": "An agent: the model picks each next step, and the limit only caps how long the loop can run"},
+        {"id": "b", "text": "A workflow: the code sets a limit on calls, so the code controls how the run goes"},
+        {"id": "c", "text": "A workflow: the three tools are fixed in advance, so the possible steps are fixed"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "For the booking feature, every booking has needed the same four steps in the same order: check the training record, check the calendar, book the slot, confirm. To keep cost per request low and behavior predictable, which design is the best choice, and why?",
+      "options": [
+        {"id": "a", "text": "An agent, because the model could then cope with unusual requests that come up"},
+        {"id": "b", "text": "An agent, because agents are the stronger design and suit an important feature like booking"},
+        {"id": "c", "text": "A workflow, because dropping the model calls removes most of the cost for each request"},
+        {"id": "d", "text": "A workflow, because fixed code runs the known steps with fewer model calls and no surprises"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Your sponsor's budget is tight, so you compare two designs for the same booking feature. As a fixed workflow, every request uses exactly 3 model calls. As an agent, requests average 7 model calls. Assume every model call costs the same flat $0.004. For 500 requests, how much more does the agent design cost than the workflow design, in dollars?",
+      "unit": "dollars"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your assistant also answers troubleshooting questions such as \"my 3D print keeps warping\". Which manuals to search, and how many lookups are needed, depend on what each search returns. In a few words, what about this feature makes it a case for an agent rather than a fixed workflow?"
+    }
+  ]
+}

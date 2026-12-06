@@ -1,0 +1,19 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {"id": "q1", "verdict": "correct", "misconception": null,
+     "feedback": "Correct. The loop of action, result and next step is what makes a system an agent; a longer prompt or a bigger model only changes what a single call can do."},
+    {"id": "q2", "verdict": "wrong", "misconception": "M4",
+     "feedback": "You chose a, but the model only writes text; the program runs the tool. Like a tunnel design engineer writing a work order while the site crew does the inspection, the model outputs a request: check_calendar, laser cutter, tomorrow's date, so c. It's tempting because the answer just seems to appear."},
+    {"id": "q3", "verdict": "correct", "misconception": null,
+     "feedback": "Correct. The agent is repeating itself, so more context or more effort won't help; a step limit ends the loop and hands the problem back to a person."},
+    {"id": "q4", "verdict": "wrong", "misconception": "M4",
+     "feedback": "You answered 1, the same mix-up as q2: the program runs the three tools, not the model, even though it feels like one smooth answer. 3 tool requests + 1 final answer = 4 calls."},
+    {"id": "q5", "verdict": "partial", "misconception": null,
+     "feedback": "Right that the result goes back to the model, but the why is missing. The program puts it into the model's next input and calls the model again, so it can choose the next step or write the answer."},
+    {"id": "q6", "verdict": "partial", "misconception": "M3",
+     "feedback": "Right: it picks from the names and descriptions it is sent. But it can't remember past choices on its own, though chat products can feel that way; each call sees only the text it is given."}
+  ],
+  "summary": "You have the shape of the loop (q1, q3) and know the model picks tools from the descriptions it is sent. The pattern behind q2 and q4 is thinking the model runs the tools; it only writes requests, and the program runs them and calls the model again, which is also the missing 'why' in q5. The model also has no automatic memory across sessions (q6). Next, redraw your laser-cutter trace in two columns, model and program, and label who does each step."
+}

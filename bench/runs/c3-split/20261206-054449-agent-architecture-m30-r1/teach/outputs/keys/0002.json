@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Each call stands alone: the model keeps nothing from earlier calls, so the program must re-send the earlier messages. Sending only the newest message leaves the machine out of the context. Option d is the belief that the model remembers chats by itself.",
+      "distractors": {"d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 6650,
+      "tolerance": 0,
+      "rationale": "Call 1 = 1,000. Call 2 = 1,000 + 50 + 1,500 = 2,550. Call 3 = 2,550 + 50 + 500 = 3,100. Total = 1,000 + 2,550 + 3,100 = 6,650. Answering 3,100 counts only the last context; every call re-sends the history, so all three are billed."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Twelve manuals are about 120,000 tokens at the lesson's assumed 500 words a page; one page is usually enough. Keeping a light index and retrieving the page just in time pays for that page only. Preloading all or some manuals costs tokens on every request and adds noise, and notes are for what must survive between sessions, not for recalling manuals.",
+      "distractors": {"b": "M3"}
+    },
+    {
+      "id": "q4",
+      "answer": "The context window is gone when the session ends and the model keeps nothing between sessions, so the program must save the status outside it and read it back at the next visit.",
+      "accepted": [
+        "Because the model keeps nothing between sessions, the status must be stored outside the window and loaded back next visit.",
+        "The window is discarded at the end of the visit, so the status has to be saved elsewhere and read in again."
+      ],
+      "rationale": "Full credit names the reason (the window or the model's state does not survive the session) and the remedy (save outside and read back). Only saying that it is important is partial. Saying the model will remember it or has been retrained shows M3."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "The model only outputs a request for a file operation; the program runs it against storage it controls. Notes are plain text read back into the context, so weights do not change (b), and the window is not kept open between visits (c).",
+      "distractors": {"a": "M4"}
+    }
+  ]
+}

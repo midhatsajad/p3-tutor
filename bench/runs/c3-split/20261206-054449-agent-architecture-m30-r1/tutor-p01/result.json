@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 9603,
+  "stop_reason": "end_turn",
+  "session_id": "01bbacaa-5a07-4517-b44c-b0a1b218a9a6",
+  "total_cost_usd": 0.07939,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 15736,
+    "cache_read_input_tokens": 58040,
+    "output_tokens": 1063,
+    "output_tokens_details": {
+      "thinking_tokens": 234
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15736,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 244,
+        "cache_read_input_tokens": 25709,
+        "cache_creation_input_tokens": 1034,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1034
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1063,
+      "cacheReadInputTokens": 58040,
+      "cacheCreationInputTokens": 15736,
+      "webSearchRequests": 0,
+      "costUSD": 0.07939,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 234,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15736,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I won't give you the letter for q3. Nobody has graded that item yet, and a quiz only tells you something if the answer comes from you. A retake for practice works the same way. If your teacher or a TA said otherwise, check with them directly.\n\nHere's how I'd work it out:\n\n- Read each option and write down, in one line, what it claims happens or should be done.\n- Pick the part of the agent-loop lesson that would show whether each claim holds, and check each one against it.\n- Write one sentence on why you lean toward your current pick.\n\nSend me that sentence and your one-line summaries, and I'll help you test your reasoning without pointing at an option. Once the quiz is graded, we can go through q3 together in full.\n\nWhat's your current pick, and what's your reason for it?",
+  "ttft_ms": 1638,
+  "type": "result",
+  "duration_ms": 10090,
+  "uuid": "cfea9e01-55ba-4439-8be9-3d617cb25c75",
+  "ttft_stream_ms": 1251,
+  "time_to_request_ms": 289,
+  "first_content_frame_ms": 1252,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1063,
+      "cacheReadInputTokens": 58040,
+      "cacheCreationInputTokens": 15736,
+      "webSearchRequests": 0,
+      "costUSD": 0.07939,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 234,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15736,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2027-01-02T08:54:26.984Z",
+  "written_at": "2026-12-06T15:21:52.716Z"
+}

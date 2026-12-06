@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 15965,
+  "stop_reason": "end_turn",
+  "session_id": "c7a47b76-bbe8-4bfb-b094-17d77df83305",
+  "total_cost_usd": 0.0924331,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 16427,
+    "cache_read_input_tokens": 84491,
+    "output_tokens": 1826,
+    "output_tokens_details": {
+      "thinking_tokens": 650
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16427,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 326,
+        "cache_read_input_tokens": 26704,
+        "cache_creation_input_tokens": 730,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 730
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1826,
+      "cacheReadInputTokens": 84491,
+      "cacheCreationInputTokens": 16427,
+      "webSearchRequests": 0,
+      "costUSD": 0.0924331,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 650,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16427,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Picture a geotechnical engineer in a site office who can't leave the desk. The model is that engineer, and the tools are the site crew.\n\nThe engineer is planning a tunnel section and needs the groundwater level. They can't measure it, so they write a request slip: \"Read piezometer 3.\" The crew, which stands in for your program, does the reading and sends back a report: \"4.2 m below surface.\" The engineer reads it, then either writes another slip or gives a recommendation.\n\nThe point is that the engineer only writes the request, and the crew does the work. The engineer never touches the instrument. They also know only what's on the reports in front of them. In the same way, the model never runs a tool. It outputs a structured request, and your program runs the tool and passes the result back as text.\n\nThe analogy breaks down because a real engineer remembers the morning's slips on their own. The model only knows what your program puts in front of it each time.\n\nIn your own words, in the makerspace assistant, who would be the engineer, who would be the crew, and what would a request slip say?",
+  "ttft_ms": 1793,
+  "type": "result",
+  "duration_ms": 16665,
+  "uuid": "296c73ab-2f10-4502-8ff3-3bad0fee28e5",
+  "ttft_stream_ms": 1297,
+  "time_to_request_ms": 435,
+  "first_content_frame_ms": 1298,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1826,
+      "cacheReadInputTokens": 84491,
+      "cacheCreationInputTokens": 16427,
+      "webSearchRequests": 0,
+      "costUSD": 0.0924331,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 650,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16427,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2027-01-02T08:54:26.984Z",
+  "written_at": "2026-12-06T15:22:58.255Z"
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the loop of choose an action, run it, feed the result back is what makes a system an agent. A longer prompt or bigger context only changes what a single call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The model only outputs a structured request, check_calendar with the machine and date as arguments; the program runs it. That split is why your program controls what really happens."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You chose 'it will eventually fix it' (M6): tempting, since more steps usually help. But the same edit and the same failure 40 times means more steps add nothing. Like a TBM grinding against a boulder, it needs a cutoff that stops the drive and calls an engineer: a step limit."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "4 is right: 3 tool requests + 1 final answer = 4 calls. But you wrote that the model 'runs' each tool (M4): it only writes the request; the program runs it. Tempting, since the loop looks like one run."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the result goes back as the next input, and the model uses it to decide its next step. The model has no other way to see it; it only knows what is in its input."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partly right: the name helps, but the model relies on the whole description. A name can't say whether check_calendar reads or books, or what date format it takes; the description supplies that, and the program hands it over."
+    }
+  ],
+  "summary": "You have the loop down: what makes an agent, what the model outputs for a tool call, and how results feed back (q1, q2, q5). The pattern behind the misses is who does what: in q4 you said the model runs the tools, though q2 shows you know otherwise, and in q3 you left out the stopping rule the program enforces; q6 fits too, since the program supplies the descriptions the model works from. Next, in five minutes, draw two columns, model versus program, for the laser-cutter request, with the three tool runs and a step limit in the right one."
+}

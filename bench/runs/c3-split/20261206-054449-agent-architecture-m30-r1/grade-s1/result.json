@@ -1,0 +1,111 @@
+{
+  "duration_api_ms": 91482,
+  "stop_reason": "end_turn",
+  "session_id": "f0087dee-d687-41b2-9543-0995bfb16e86",
+  "total_cost_usd": 0.3614109000000001,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 3819,
+    "cache_read_input_tokens": 91116,
+    "output_tokens": 2684,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3819,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 503,
+        "cache_read_input_tokens": 46104,
+        "cache_creation_input_tokens": 2727,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2727
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 40,
+      "outputTokens": 12967,
+      "cacheReadInputTokens": 428924,
+      "cacheCreationInputTokens": 52813,
+      "webSearchRequests": 0,
+      "costUSD": 0.3614109000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3500,
+      "cacheCreationEphemeral5mInputTokens": 14989,
+      "cacheCreationEphemeral1hInputTokens": 37824,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxbzlz51-2377e5f4"
+  },
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grade-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded submission s1 and wrote the grades to `grades/0001-s1.json`. You got 2 items right, 2 partly right and 2 wrong.\n\n| Item | Verdict | What happened |\n|---|---|---|\n| q1 | Correct | You know the loop is what makes a system an agent. |\n| q2 | Wrong | You chose \"the model opens the booking system itself\". The model only writes the tool request, and the program runs the tool. |\n| q3 | Correct | You picked the step limit as the safeguard. |\n| q4 | Wrong | You answered 1 call. It is 4: 3 tool requests + 1 final answer. |\n| q5 | Partial | You said the result goes back to the model but not why. The model needs it to choose its next step or write the answer. |\n| q6 | Partial | You were right that the model picks tools from their descriptions. The claim that it remembers past choices across sessions on its own is wrong. |\n\nThe pattern behind q2 and q4 is the belief that the model runs the tools itself. It only writes requests, and the program runs them and calls the model again.\n\n**Next step:** Redraw your laser-cutter trace in two columns, model and program, and label who does each step.\n\nI also added a learning record (`learning-records/0003-program-runs-the-tools.md`), updated `NOTES.md`, and saved the review record in `review-records/0001-s1-grade.md`. The reviewer asked for two fixes in pass 1, and I made both. Pass 2 came back clean. The draft is still in `drafts/`.",
+  "ttft_ms": 1175,
+  "type": "result",
+  "duration_ms": 18632,
+  "uuid": "d189d8ac-fcab-4f96-88fd-f1af3ec621e2",
+  "ttft_stream_ms": 894,
+  "time_to_request_ms": 169,
+  "first_content_frame_ms": 894,
+  "queued_turn_count": 0,
+  "result_index": 2,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2027-01-02T08:54:26.984Z",
+  "written_at": "2026-12-06T15:19:55.518Z"
+}

@@ -98,9 +98,11 @@ I would keep the references finder because it improves source discovery and help
 - Kind: other
 - Files: tutor/.claude/agents/lesson-writer.md
 - Why: You found that the claims file flagged the missing caching caveat and the weakly supported token ratio and the writer still left both in, so the writer now lists every hedge, condition and unsupported item from the claims file before it writes, puts each beside its claim, says in one sentence that a figure left out because it changes (a window size, a price) varies and where to look it up, and re-checks the draft against its list before reporting where each qualification appears.
+
+
 ## Major review
 
-**Run:** bench/runs/c3-split/TODO
+**Run:** bench/runs/c3-split/20261206-054449-agent-architecture-m30-r1
 
 **Live tries:**
 

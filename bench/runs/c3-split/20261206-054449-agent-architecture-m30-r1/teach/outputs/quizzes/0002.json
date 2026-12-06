@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student asks the makerspace assistant about the 3D printer, then sends a second message: \"Book the 3 pm slot.\" The program calls the model with only that second message, and the assistant asks which machine is meant. Why?",
+      "options": [
+        {"id": "a", "text": "The model's training data is out of date on printers."},
+        {"id": "b", "text": "The window was too small to hold the first message."},
+        {"id": "c", "text": "The model keeps nothing between calls; the program must re-send."},
+        {"id": "d", "text": "The model remembers a chat only after the session has ended."}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An assistant answers one request in three model calls. Call 1 input is 1,000 tokens (system prompt, tool definitions and question). The model replies with a 50-token tool request, and the tool returns 1,500 tokens. Call 2 sends everything so far. The model replies with another 50-token tool request, and that tool returns 500 tokens. Call 3 sends everything so far and gets the final answer. How many input tokens are sent across the three calls in total? Ignore output tokens and any caching.",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The assistant must answer questions from twelve 100-page machine manuals, and each question concerns one machine and usually one page. Which design best keeps cost per request low while keeping the context focused?",
+      "options": [
+        {"id": "a", "text": "Keep an index in context and fetch the needed page with a tool."},
+        {"id": "b", "text": "Paste all twelve manuals into every request so nothing is missed."},
+        {"id": "c", "text": "Paste the three most popular manuals into every request instead."},
+        {"id": "d", "text": "Save all twelve manuals as notes and let the model recall them."}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one sentence: why must a student's training status be saved outside the context window if the assistant is to know it at their next visit?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The assistant ends a visit by saving a short note about the student to a file. Which statement about who does the saving is correct?",
+      "options": [
+        {"id": "a", "text": "The model writes the file itself, straight from its own output."},
+        {"id": "b", "text": "The model's weights are updated so it keeps the note itself."},
+        {"id": "c", "text": "The context window is kept open on the server until next visit."},
+        {"id": "d", "text": "The model asks for a save and the program carries it out."}
+      ]
+    }
+  ]
+}

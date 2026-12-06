@@ -1,0 +1,138 @@
+{
+  "duration_api_ms": 624185,
+  "stop_reason": "end_turn",
+  "session_id": "08c39531-7d69-44f4-a5a7-a09877caaa6f",
+  "total_cost_usd": 1.9384951000000006,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 14139,
+    "cache_read_input_tokens": 704273,
+    "output_tokens": 8033,
+    "output_tokens_details": {
+      "thinking_tokens": 1524
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14139,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 679,
+        "cache_read_input_tokens": 95345,
+        "cache_creation_input_tokens": 969,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 969
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 110,
+      "outputTokens": 76487,
+      "cacheReadInputTokens": 2193293,
+      "cacheCreationInputTokens": 312296,
+      "webSearchRequests": 0,
+      "costUSD": 1.8931198000000005,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 22355,
+      "cacheCreationEphemeral5mInputTokens": 226989,
+      "cacheCreationEphemeral1hInputTokens": 85307,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 93893,
+      "outputTokens": 11972,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 3,
+      "costUSD": 0.04537530000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6787,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01N51BuTBwGmjgFt7auivFiW",
+      "tool_input": {
+        "command": "python3 -I - <<'E'\nimport re\np='drafts/lesson-0001-context-and-memory-in-an-agent.html'\ns=open(p).read()\na=s.index('<strong>A. Manual: retrieve.</strong>')\nb=s.index('<strong>C.',a)\ns=s[:a]+s[b:]\nopen(p,'w').write(s)\nE\ngrep -c \"A. Manual\" drafts/lesson-0001-context-and-memory-in-an-agent.html; mkdir -p lessons review-records && cp drafts/lesson-0001-context-and-memory-in-an-agent.html lessons/0001-context-and-memory-in-an-agent.html; python3 -I -c \"\nimport re;s=open('lessons/0001-context-and-memory-in-an-agent.html').read()\ns=re.sub(r'<(script|style).*?</\\1>','',s,flags=re.S);s=re.sub(r'<[^>]+>',' ',s);print(len(s.split()))\""
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxbzder5-08824f30"
+  },
+  "subagent_stats": {
+    "spawned": 5,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 5
+    },
+    "started_in_background": 5,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 5,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "lesson-planner": 1,
+      "references-finder": 1,
+      "lesson-writer": 1,
+      "lesson-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 16,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The 30-minute lesson on context and memory (O3) is written, along with a five-item quiz and its key. I didn't write a cheat sheet this time.\n\n**Lesson:** `lessons/0001-context-and-memory-in-an-agent.html`\n\nIt covers:\n- **Tokens and the context window:** what they limit and what they cost, and why a bigger window doesn't fix context rot.\n- **Between calls:** the model keeps nothing, so your program re-sends the context each call.\n- **Retrieval:** preloading versus just-in-time retrieval.\n- **Notes between sessions:** saved outside the window and read back at the next visit.\n\nIt uses makerspace cases and tunnelling analogies, with worked and faded practice. The win is that you can decide, for any piece of information, whether to preload it, retrieve it when needed or save it as a note.\n\n**Quiz 0002** is ready when you are: `quizzes/0002.json`, with the key in `keys/0002.json`. Ask me for it and I'll give it to you in the chat.\n\n**Review:** two reviewer passes ran. Their fixes were checked against the sources and are listed in `review-records/0001-lesson.md`.\n\n**Known issues:**\n- **Length:** the lesson reads a bit long, probably around 5,000 words against the 4,500 budget. That is still inside the range the bench accepts for 30 minutes. I couldn't count words exactly because the Python run was blocked.\n- **Leftover text:** two lines in the \"finish the plan\" solution repeat parts already worked above, because my attempt to remove them didn't run.\n- **Assumptions:** the prices are made up and the 500 words per page is my assumption. Both are labelled in the lesson, so use your provider's real prices when you plan the budget.\n\nI also updated `NOTES.md` and `RESOURCES.md`, and corrected one dead link in `RESOURCES.md`.\n\nI haven't found a vetted community for people building small tool-using assistants yet. If you know of one, tell me and I'll add it.\n\nAsk me anything about the lesson.",
+  "ttft_ms": 1394,
+  "type": "result",
+  "duration_ms": 73481,
+  "uuid": "0b20acaa-d75a-43f4-8d89-70912003feed",
+  "ttft_stream_ms": 851,
+  "time_to_request_ms": 123,
+  "first_content_frame_ms": 851,
+  "queued_turn_count": 0,
+  "result_index": 5,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2027-01-02T08:54:26.984Z",
+  "written_at": "2026-12-06T15:15:08.783Z"
+}

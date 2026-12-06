@@ -1,0 +1,47 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The difference is who owns the control flow: in a workflow the developer's code fixes the steps and their order; in an agent the model decides the next step from what it has seen. The number of model calls (a), whether a model is present (b) and a claim that agents are the stronger design (d) do not separate the two.",
+      "distractors": {"a": "M7", "b": "M9", "d": "M8"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "The program's code sets the order of the steps, so this is a workflow, even though the model does two of the steps and tools are called. Using tools or a model, or a step count, does not make an agent. The model extracting values (c) feeds the fixed steps; it does not choose them.",
+      "distractors": {"a": "M7", "c": "M10", "d": "M7"}
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "The model picks which tool to call next and when to answer; the program only runs the tools and caps the loop. Who chooses the next step decides it, so this is an agent. A call limit (b) or a fixed tool list (c) is a guardrail, not a fixed sequence of steps.",
+      "distractors": {"b": "M7", "c": "M7"}
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "The steps are known ahead and the same each time, so fixed code does the job with fewer model calls, lower cost and no surprises; an agent's flexibility buys nothing here. A workflow still uses the model for steps like extraction or writing, so it does not remove model cost (c). Agents are not better by default (a, b).",
+      "distractors": {"a": "M8", "b": "M8", "c": "M9"}
+    },
+    {
+      "id": "q5",
+      "answer": 8,
+      "tolerance": 0.05,
+      "rationale": "The agent uses 7 - 3 = 4 extra calls per request. 4 x $0.004 = $0.016 extra per request, and 500 x $0.016 = $8.00. Check: workflow total 500 x 3 x 0.004 = $6; agent total 500 x 7 x 0.004 = $14; difference $8. An answer of 14 or 6 is one design's total, not the difference."
+    },
+    {
+      "id": "q6",
+      "answer": "The steps can't be known ahead; they depend on what each search returns.",
+      "accepted": [
+        "steps unknown in advance",
+        "the steps depend on what each search returns",
+        "the number of steps is unpredictable",
+        "the steps can't be known in advance",
+        "unpredictable steps"
+      ],
+      "rationale": "The need for an agent comes from steps, and their number, that cannot be known ahead, because each next step depends on the results so far, so the model must choose it. 'It is harder' or 'more powerful' without that reason is wrong or partial (M8)."
+    }
+  ]
+}
