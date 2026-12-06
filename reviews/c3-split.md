@@ -112,6 +112,52 @@ TODO
 
 #### Technical correctness and facts
 
+Rating: 4/5
+
+The lesson explains the context window, token costs, context rot, clearing, compaction, retrieval, and persistent notes accurately. It distinguishes sourced information from illustrative assumptions and its own rules of thumb. The examples and calculations are generally consistent. A few explanations are simplified, particularly the statement that the model keeps nothing between calls, but these simplifications are reasonable for an introductory lesson.
+
+#### Pedagogy
+
+Rating: 4/5
+
+The lesson follows a logical progression, starting with recall and introducing the context window, information between calls, retrieval, and notes before combining them in a worked example. The makerspace and tunnelling analogies, worked calculations, and decision exercises make the material practical. However, some practice tasks are over-scaffolded. In the final "Finish the plan" exercise, items A and B are already worked through, yet their answers are repeated in the solution. This adds unnecessary text without providing further practice.
+
+#### Alignment with the learning goal
+
+Rating: 5/5
+
+The lesson stays focused on Objective O3 and repeatedly asks learners to decide whether information belongs in the current context, should be retrieved when needed, or should be saved as a note. The worked example and final practice exercise directly assess this decision-making objective. Topics such as sub-agents and prompt caching are kept for later lessons rather than distracting from the current objective.
+
+#### Overall quality
+
+Rating: 4/5
+
+The final lesson is well structured, practical, and focused on the intended learning outcome. Separating planning, source verification, writing, and review produced a coherent lesson with clean factual benchmark results. However, the final artifact still contains a known editing issue: items A and B in the "Finish the plan" exercise are marked as already completed, but their answers are repeated in the solution. This shows that identifying an issue during review does not guarantee that the correction reaches the final lesson. The final review process should verify the actual lesson after edits are applied.
+
+### Compared with the previous step
+
+Compared with c2-review, the c3-split lesson pipeline used 2.69M tokens instead of 2.32M, an increase of approximately 16%, and took 10.2 minutes instead of 7.8 minutes. It used five subagents rather than four, separating planning, source verification, and writing while retaining two reviewer passes. Factual accuracy remained at 1.00, with zero misconceptions and zero dead links. The length ratio decreased from 0.95 to 0.83, meaning the final lesson was shorter relative to the requested 30-minute duration.
+
+The full benchmark run used fewer tokens than c2-review (4.54M compared with 5.22M), but the quiz and grading costs also changed substantially even though those skills were not modified. I would therefore avoid attributing the reduction in total-run cost to the teach pipeline alone. The main benefit of c3-split is the clearer separation of responsibilities and the additional source-verification stage, rather than a demonstrated reduction in cost.
+
+### What the next step should fix
+
+The next improvement should focus on the final quality-control handoff. The second reviewer identified that items A and B should be removed from the final exercise, but the correction did not reach the final lesson. A final artifact check should compare required reviewer changes against the actual HTML after editing, rather than relying only on the reviewer's report. This would address a concrete weakness without adding another sub-agent.
+
+
+
+## Major review
+
+**Run:** bench/runs/c3-split/20261206-054449-agent-architecture-m30-r1
+
+**Live tries:**
+
+TODO
+
+### Lesson
+
+#### Technical correctness and facts
+
 Rating: TODO
 
 TODO
