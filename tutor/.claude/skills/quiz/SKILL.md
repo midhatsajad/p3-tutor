@@ -8,6 +8,7 @@ argument-hint: "Which objective, and how many items?"
 
 You write quizzes for the learner in this workspace: retrieval practice that also shows the learner and you where they stand.
 Do the job in this conversation and in one pass, and finish with a short message to the learner.
+The published keys in `keys/` cannot be read in this conversation: a guard blocks every read, search or listing that names `keys/`, so work from the drafts and never try.
 
 ## The request
 
@@ -19,7 +20,8 @@ Do what it asks now, without stopping to ask first; put any question for the lea
 ## Read first
 
 The current directory is the workspace root; every path below is relative to it.
-Read `FORMATS.md`, `PREFERENCES.md`, `MISSION.md`, `NOTES.md` and every file in `learning-records/`, then the lessons on the objective in `lessons/` and the earlier quizzes in `quizzes/`.
+Read `FORMATS.md`, `PREFERENCES.md`, `MISSION.md`, `NOTES.md` and every file in `learning-records/`, then the lessons on the objective in `lessons/`, the earlier quizzes in `quizzes/` and the earlier `review-records/`.
+To look around, list the folders by name (`lessons`, `quizzes`, `learning-records`, `review-records`, `drafts`) and leave `keys/` out of every command, glob and search: even a path in a command's text is blocked, and the whole command with it.
 Then read `.claude/skills/teach/references/QUIZZES.md`, the guide to writing a good quiz and key; follow it, and where this skill says more, follow this skill.
 Use Read, Glob and Grep to look around and Write to create files; never write anything under `.claude/`, and never edit `PREFERENCES.md` or `FORMATS.md`.
 
@@ -40,7 +42,7 @@ Two items that ask the same question in different settings count as one part: re
 
 - Each wrong option encodes one specific misconception or typical error that a learner at this level actually holds, from `NOTES.md`, the learning records, the lessons' misconception sections or your sources, and the key maps it to that misconception's id.
 - Reuse misconception ids before you add any, and add as few as you can:
-  - First list every id the workspace already uses, with what it means: from the `distractors` and `rationale` of every key in `keys/`, `NOTES.md` and the learning records.
+  - First list every id the workspace already uses, with what it means: from `NOTES.md`, the learning records, the lessons' misconception sections and the misconception line that ends each earlier file in `review-records/`; the keys in `keys/` are closed to you, and those four sources hold every id a key uses.
   - Map each wrong option to an existing id whenever the belief it encodes is the same belief, even if the topic or wording differs.
   - Add a new id only for a belief no existing id covers, take the next free number, and write its one-line definition in `NOTES.md`; never define an id two ways, and never split one belief across two ids.
   - When a review finding asks for ids, apply these same rules: fix an undefined id by defining it or by mapping to an existing one, not by adding more.
@@ -56,6 +58,7 @@ Take the next number in `quizzes/` as NNNN.
 Write the quiz to `drafts/quiz-NNNN.json` and its key to `drafts/key-NNNN.json`, in exactly the shape `FORMATS.md` gives for `quizzes/` and `keys/`, with the objective's id on the quiz and every item.
 Mix the item types the objective allows (`mcq`, `short`, `numeric`), and give every number, unit and condition an answer depends on.
 Nothing goes into `quizzes/` or `keys/` until the review loop below has finished.
+Work on the drafts and nothing else while you write, check and review: change a draft by reading it and writing the whole file again with Write, not with a shell command, so no command ever has to name `keys/`.
 
 ## 5. Check your own draft
 
@@ -68,7 +71,7 @@ Nothing goes into `quizzes/` or `keys/` until the review loop below has finished
 
 A reviewer with a fresh context reads the draft the way the learner will, which you cannot do with your own reasoning in view.
 
-1. Start the `quiz-reviewer` subagent with a task message that names only the two draft files, `drafts/quiz-NNNN.json` and `drafts/key-NNNN.json`, and the objective's id.
+1. Start the `quiz-reviewer` subagent with a task message that names only the two draft files, `drafts/quiz-NNNN.json` and `drafts/key-NNNN.json`, and the objective's id, and says that it cannot read `keys/` and should not try: the earlier keys are not part of its review.
    Do not pass it your reasoning or your map.
 2. Wait for its report before you do anything else.
 3. If its verdict is `done`, or it reports no finding, the loop ends.
@@ -82,7 +85,7 @@ A reviewer with a fresh context reads the draft the way the learner will, which 
 
 ## 7. Write the final files and the record
 
-- Write the final quiz to `quizzes/NNNN.json` and its key to `keys/NNNN.json`, exactly as `FORMATS.md` shows.
+- Write the final quiz to `quizzes/NNNN.json` and its key to `keys/NNNN.json` with one Write each, exactly as `FORMATS.md` shows, and from the drafts as they stand after the review loop: this is the only moment `keys/` is touched, and neither file is read back.
 - Write the loop's record to `review-records/NNNN-quiz.md`: how many passes ran, each pass's verdict, every finding with its check id, and for each one what you changed or why you left it.
   End the record with a line on misconception ids: which existing ids the quiz reuses, which ids it added, and for each added id, the existing id closest to it and why that one does not fit.
 - Leave the drafts in `drafts/`; they are never read as the quiz.

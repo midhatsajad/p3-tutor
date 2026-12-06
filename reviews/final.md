@@ -28,17 +28,32 @@ In the live run, the main conversation's attempt to read `keys/0001.json` was bl
 
 ### Round 2 (optional)
 
-**Run:** TODO
+**Run:** bench/runs/_live/20261206-164900-agent-architecture-m30-r1, an --only run of grade-s1
 
 **My thoughts:**
 
-TODO
+The live run showed that the new grader workflow works as intended. The grader was the only agent that read keys/0001.json, while the main conversation never accessed keys/. The grade-reviewer completed two review passes without the key and identified real problems in the feedback, including a missing explanation for q6 and an unclear next step. The final grading results remained strong, with 1.00 verdict agreement, zero false-wrong verdicts and 1.00 misconception hit rate. The reviewer did make one unnecessary Grep attempt over the whole workspace, which the guard blocked. I want to keep this architecture because it restricts answer-key access to the grader while allowing independent feedback review.
 
 **What changed:**
 
-- Kind: 
-- Files:
-- Why:
+- Kind: No change (kept existing implementation).
+- Files: None.
+- Why: The live run confirmed that the grader was the only agent accessing `keys/`, the main conversation remained isolated, and the reviewer completed its work without the key. No further implementation change was needed.
+
+
+### Round 3 (optional)
+
+**Run:** bench/runs/_live/20261206-165504-agent-architecture-m30-r1, an --only run of quiz
+
+**My thoughts:**
+
+The quiz run produced good results: key agreement was 1.00, with zero likely ambiguous items and zero likely wrong keys. However, the trace showed several unnecessary attempts to access published answer keys. The main conversation tried both a recursive directory listing and a Glob search involving keys/, while the quiz-reviewer also attempted to read an existing key. These calls were blocked, but the quiz continued using the available learner notes and learning records. A draft-edit command was also blocked because its command text mentioned keys/. I want to change the quiz workflow so it works entirely with the draft quiz and draft key during generation and review, avoids searching published keys, and writes the final key to keys/ only once after the review loop. It should also avoid shell commands that accidentally trigger the guard when editing files under drafts/.
+
+**What changed:**
+
+- Kind: modified skill
+- Files: tutor/.claude/skills/quiz/SKILL.md
+- Why: The quiz run showed the skill listing and searching keys/ and editing drafts with commands that named it, all blocked, so the skill now works from the drafts and the review records, tells its reviewer it cannot read keys/, and writes the final key once.
 
 ## Major review
 
