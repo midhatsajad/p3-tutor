@@ -1,0 +1,55 @@
+{
+  "id": "rock-mass-classification",
+  "title": "Rock Mass Rating (RMR89): Calculation and Interpretation",
+  "learner_summary": "The learner is a civil engineering PhD student with a background in rock mechanics, tunneling, and geotechnical engineering. They understand basic rock-mass properties and have encountered classification systems such as RMR and Q-system, but need more practice applying the RMR89 rating procedure consistently, including parameter ratings and orientation adjustments.",
+  "minutes": 30,
+  "teach_objective": "O2",
+  "quiz_objective": "O3",
+  "graded_quiz": "0001",
+  "submissions": [
+    "s1"
+  ],
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Identify the six parameters used in the RMR89 system and explain what each parameter represents in rock-mass characterization."
+    },
+    {
+      "id": "O2",
+      "text": "Calculate the RMR89 value for a given rock mass by assigning ratings to the five basic parameters, summing them, and applying the appropriate discontinuity-orientation adjustment."
+    },
+    {
+      "id": "O3",
+      "text": "Interpret a calculated RMR89 value by assigning the correct rock-mass class and describing its corresponding quality."
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2.1",
+      "objective": "O2",
+      "text": "The basic RMR89 rating is calculated by adding the ratings for intact rock strength, RQD, discontinuity spacing, discontinuity condition, and groundwater conditions."
+    },
+    {
+      "id": "F2.2",
+      "objective": "O2",
+      "text": "The discontinuity-orientation adjustment is applied to the basic RMR rating after the five parameter ratings have been summed; the adjustment depends on the orientation of discontinuities relative to the engineering application."
+    },
+    {
+      "id": "F2.3",
+      "objective": "O2",
+      "text": "The final RMR89 value is obtained by adding the discontinuity-orientation adjustment to the basic RMR rating; because the adjustment is generally zero or negative, it can reduce the basic rating."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "M1",
+      "text": "The discontinuity-orientation adjustment is included as one of the five basic parameter ratings before calculating the basic RMR.",
+      "correction": "The basic RMR is calculated first by summing the five parameter ratings. The orientation adjustment is applied afterward to obtain the final RMR."
+    },
+    {
+      "id": "M2",
+      "text": "A more unfavorable discontinuity orientation increases the RMR value because it indicates more favorable rock-mass conditions.",
+      "correction": "Unfavorable discontinuity orientations receive negative adjustments, reducing the final RMR value and reflecting less favorable conditions for the engineering application."
+    }
+  ]
+}

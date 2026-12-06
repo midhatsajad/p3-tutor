@@ -1,0 +1,30 @@
+{
+  "quiz": "0001",
+  "learner": "Learner A",
+  "answers": [
+    {
+      "id": "q1",
+      "response": "a"
+    },
+    {
+      "id": "q2",
+      "response": "a"
+    },
+    {
+      "id": "q3",
+      "response": "Spacing is how far apart the joints are, while condition is what their surfaces are like, such as roughness and weathering."
+    },
+    {
+      "id": "q4",
+      "response": "UCS, RQD, joint spacing, joint condition, and groundwater."
+    },
+    {
+      "id": "q5",
+      "response": "Discontinuity orientation is one of the five basic parameters and is included in the basic RMR sum before the final rating is calculated."
+    },
+    {
+      "id": "q6",
+      "response": "It looks at water in the rock mass, such as whether the joints are dry, damp, wet, dripping, or flowing. I think it is mainly used to describe how much water is present."
+    }
+  ]
+}

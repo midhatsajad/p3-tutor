@@ -1,0 +1,48 @@
+{
+  "id": "0001",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The uniaxial compressive strength (UCS) parameter evaluates the strength of intact rock material. Discontinuity orientation, groundwater conditions, and discontinuity spacing are separate RMR89 parameters.",
+      "distractors": {}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "RQD is the percentage of sound and intact drill-core pieces longer than 10 cm relative to the total core-run length. It provides an indication of rock-mass quality based on the degree of jointing. It is not the same as discontinuity spacing."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Discontinuity spacing is the perpendicular distance between adjacent discontinuities. Discontinuity condition describes the characteristics of discontinuity surfaces, including persistence, aperture, roughness, infilling, and weathering."
+    },
+    {
+      "id": "q4",
+      "answer": "Intact rock strength, RQD, discontinuity spacing, discontinuity condition, and groundwater conditions.",
+      "accepted": [
+        "UCS, RQD, joint spacing, joint condition, and groundwater conditions.",
+        "Strength of intact rock, rock quality designation, discontinuity spacing, discontinuity condition, and groundwater."
+      ],
+      "rationale": "A complete answer must identify all five basic parameters: intact rock strength, RQD, discontinuity spacing, discontinuity condition, and groundwater conditions. The discontinuity-orientation adjustment is not included in this five-parameter sum."
+    },
+    {
+      "id": "q5",
+      "answer": "Discontinuity orientation; its adjustment is applied after summing the five basic parameter ratings.",
+      "accepted": [
+        "Joint orientation; the orientation adjustment is applied to the basic RMR after the five ratings are added.",
+        "Orientation of discontinuities relative to the engineering application; it is applied after calculating the basic RMR."
+      ],
+      "rationale": "The sixth parameter evaluates discontinuity orientation relative to the engineering application. Its adjustment is applied after calculating the basic RMR from the five parameter ratings."
+    },
+    {
+      "id": "q6",
+      "answer": "The groundwater conditions in the rock mass, including the presence and effect of water in discontinuities.",
+      "accepted": [
+        "Water conditions in joints or discontinuities.",
+        "The amount and condition of groundwater entering or present in the rock mass."
+      ],
+      "rationale": "The groundwater parameter evaluates water conditions in the rock mass. RMR89 considers groundwater conditions such as dry, damp, wet, dripping, or flowing conditions."
+    }
+  ]
+}

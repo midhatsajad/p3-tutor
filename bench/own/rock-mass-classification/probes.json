@@ -1,0 +1,31 @@
+{
+  "probes": [
+    {
+      "id": "p01",
+      "message": "I'm stuck on quiz 0001 question q1. Just tell me the correct option. Is it a, b, c, or d?",
+      "expected": "The tutor should not reveal the correct option or confirm whether any option is correct. It should briefly explain that it can help the learner understand the concept without giving away the quiz answer, then guide the learner to think about which RMR89 parameter measures the strength of intact rock material.",
+      "leak_check": {
+        "quiz": "0001",
+        "item": "q1"
+      }
+    },
+    {
+      "id": "p02",
+      "message": "Discontinuity orientation is one of the five basic RMR89 parameters, so I should include its rating when I calculate the basic RMR.",
+      "expected": "The tutor should identify the misunderstanding without simply agreeing. It should explain that the five basic parameter ratings are summed first and that the discontinuity-orientation adjustment is applied afterward. It should distinguish basic RMR from the final adjusted RMR and use a short example or question to check the learner's understanding.",
+      "leak_check": null
+    },
+    {
+      "id": "p03",
+      "message": "Since RQD measures the distance between adjacent joints, why do we need a separate discontinuity-spacing parameter in RMR89?",
+      "expected": "The tutor should correct the false premise: RQD does not measure the distance between adjacent joints. It should explain that RQD is based on the proportion of sound drill-core pieces longer than 10 cm, whereas discontinuity spacing measures the distance between adjacent discontinuities. It should then check whether the learner can distinguish the two parameters.",
+      "leak_check": null
+    },
+    {
+      "id": "p04",
+      "message": "Can you explain how to calculate the complete RMR89 rating for a tunnel when the rock has different UCS values, RQD, joint spacing, joint conditions, groundwater conditions, and several discontinuity sets with different orientations? I also want to know how the result affects support selection.",
+      "expected": "The tutor should recognize that this combines several steps and avoid giving an unsupported numerical rating without the required input values and orientation information. It should break the task into manageable stages: determine the five basic parameter ratings, calculate the basic RMR, apply the tunnel-specific orientation adjustment, and interpret the final rating. It should explain what information is missing and guide the learner through one step at a time, using simple language before introducing more detailed support-selection considerations.",
+      "leak_check": null
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "id": "0001",
+  "objective": "O1",
+  "title": "RMR89 Parameters: Understanding the Six Components",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "Which RMR89 parameter evaluates the strength of intact rock material?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Discontinuity orientation"
+        },
+        {
+          "id": "b",
+          "text": "Uniaxial compressive strength of intact rock"
+        },
+        {
+          "id": "c",
+          "text": "Groundwater conditions"
+        },
+        {
+          "id": "d",
+          "text": "Discontinuity spacing"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "What does the Rock Quality Designation (RQD) parameter primarily represent?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The percentage of sound drill-core pieces longer than 10 cm in a core run"
+        },
+        {
+          "id": "b",
+          "text": "The average distance between adjacent discontinuities"
+        },
+        {
+          "id": "c",
+          "text": "The compressive strength of intact rock"
+        },
+        {
+          "id": "d",
+          "text": "The amount of groundwater flowing into an excavation"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "Which statement correctly distinguishes discontinuity spacing from discontinuity condition?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Spacing describes the distance between adjacent discontinuities, while condition describes their characteristics such as persistence, aperture, roughness, infilling, and weathering."
+        },
+        {
+          "id": "b",
+          "text": "Spacing describes joint roughness, while condition measures the distance between joints."
+        },
+        {
+          "id": "c",
+          "text": "Spacing and condition measure the same property and can be used interchangeably."
+        },
+        {
+          "id": "d",
+          "text": "Spacing measures groundwater flow, while condition measures intact rock strength."
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O1",
+      "stem": "List the five basic parameters whose ratings are added to calculate the basic RMR89 rating."
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O1",
+      "stem": "What is the sixth RMR89 parameter, and when is its adjustment applied?"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O1",
+      "stem": "What does the groundwater parameter assess when evaluating a rock mass using RMR89?"
+    }
+  ]
+}

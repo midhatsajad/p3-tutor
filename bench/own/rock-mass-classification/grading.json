@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submissions": {
+    "s1": [
+      {
+        "id": "q1",
+        "verdict": "wrong",
+        "misconception": null,
+        "why": "The learner selected discontinuity orientation, but the question asks which parameter evaluates the strength of intact rock material. The correct answer is uniaxial compressive strength (UCS). The response does not establish a specific named misconception."
+      },
+      {
+        "id": "q2",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "Option a correctly describes RQD as the percentage of sound drill-core pieces longer than 10 cm relative to the total core-run length."
+      },
+      {
+        "id": "q3",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "The learner correctly distinguishes spacing, which describes the distance between joints, from condition, which describes characteristics of their surfaces, including roughness and weathering."
+      },
+      {
+        "id": "q4",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "The learner identifies all five basic RMR89 parameters using accepted terminology: UCS, RQD, joint spacing, joint condition, and groundwater conditions."
+      },
+      {
+        "id": "q5",
+        "verdict": "wrong",
+        "misconception": "M1",
+        "why": "The learner incorrectly states that discontinuity orientation is one of the five basic parameters included in the basic RMR sum. This demonstrates M1: the orientation adjustment is applied after the five basic parameter ratings are summed."
+      },
+      {
+        "id": "q6",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "The learner correctly identifies groundwater conditions in the rock mass and lists the relevant conditions from dry through flowing. The wording is consistent with the key's meaning."
+      }
+    ]
+  }
+}
