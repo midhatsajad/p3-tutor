@@ -57,7 +57,7 @@ One or two sentences: as the requested length grows from 10 to 60 minutes, which
 For example: "The single-agent `c1-skills` loses more than `final` as lessons get longer, because one context writing a 60-minute lesson drifts from the plan, so its `teach_facts_correct` falls further from 10 to 60 minutes, and `final` wins more of the blind pairs at 60 minutes than at 10."
 It should be something you could be wrong about.
 
-TODO: your hypothesis.
+I expect c1-skills to lose more factual accuracy than final as lesson length increases from 10 to 60 minutes, measured by teach_facts_correct. The additional planning, writing, and review steps in final should help maintain factual coverage and correctness in longer lessons, while the simpler c1-skills pipeline may be more vulnerable to omissions or errors as the amount of material grows.
 
 ---
 
@@ -72,7 +72,7 @@ Across all three lengths there are nine pairs: 8 of 9 gives a p-value of about 0
 An objective measure, such as `teach_facts_correct` or the judge's level fit, gives three numbers per cell, and you can see a difference only when it is larger than the spread between the three runs.
 So choose a Δ that is large enough to matter and large enough for three runs to see.
 
-TODO: your primary measure and your Δ, with the reason.
+My primary measure is teach_facts_correct, the share of the six target facts judged correct. I set Δ = 1/6, approximately 0.167, because one fact represents about 16.7 percentage points of this measure. I consider a difference of this size meaningful because it represents one additional target fact being judged correct. Differences smaller than Δ will not count as a meaningful quality difference for this study. I will report the mean and range of the two runs in each cell, recognizing that two runs provide limited evidence and that run-to-run variation may make smaller differences difficult to distinguish.
 
 ---
 
@@ -88,7 +88,21 @@ At least these:
 - **Cost against length:** tokens per minute of lesson for each config, and whether `final`'s overhead grows in step with length or faster.
   Say whether you divide by the minutes requested or by the estimated minutes.
 
-TODO: your measures, and how you compute each one.
+I will report the following measures:
+
+- Primary measure: teach_facts_correct for c1-skills and final at 10 and 60 minutes, reported as the mean and range across the two runs in each cell.
+
+- Blind comparison: I will compare c1-skills against final separately at 10 and 60 minutes, using only the two teach-only runs at each length. I will report the number of wins, losses, and ties, final's share of non-tie picks, and my could-tell share for each comparison.
+
+- Thirty-minute results: I will report the existing 30-minute ladder results descriptively, but will not include them in the primary length-study comparison or blind comparisons. These are not the two teach-only runs specified for the study.
+
+- Lesson quality: I will also report teach_facts_present, teach_misconceptions, teach_dead_links, and the judge's level-fit rating for each cell. These are secondary measures and will not replace the primary measure.
+
+- Length accuracy: I will report teach_length_ratio for every run and the mean and range for each cell. The benchmark considers ratios from 0.6 to 1.5 on length. I will flag a cell if either run falls outside this range. If either the 10-minute or 60-minute cell for a configuration is flagged, I will treat that configuration's 10-to-60-minute quality comparison as inconclusive because the requested lengths were not reliably achieved. I will still report all results rather than discard runs.
+
+- Cost against length: I will calculate tokens per estimated minute of lesson by dividing each run's total token use by its estimated lesson minutes. I will report the mean and range for each cell. I will compare final's tokens-per-estimated-minute ratio against c1-skills at 10 and 60 minutes. If this ratio increases from 10 to 60 minutes, final's overhead relative to c1-skills grows with lesson length; if it remains similar, the relative overhead is approximately stable; if it decreases, the relative overhead becomes smaller.
+
+I will also report elapsed time and monetary cost for each cell as supporting efficiency measures. I will use estimated lesson minutes, rather than requested minutes, when calculating tokens per minute so that the calculation reflects the actual length produced.
 
 ---
 
@@ -100,15 +114,24 @@ This is the default rule, and you can tighten it, but do not loosen it after you
 
 | The result | I will say |
 |---|---|
-| the two configs' changes differ by Δ or more in the direction I predicted, and the three runs' ranges at 60 minutes do not overlap | supported |
+| the two configs' changes differ by Δ or more in the direction I predicted, and the two runs' ranges at 60 minutes do not overlap | supported |
 | they differ by Δ or more in the other direction, and the ranges at 60 minutes do not overlap | contradicted: the opposite holds on these runs |
 | they differ by less than Δ | no difference as large as Δ on these runs, with the ranges reported |
-| anything else | inconclusive with three runs per cell, and I say so |
+| anything else | inconclusive with two runs per cell, and I say so |
 
 Then name the threats to validity you will report (lecture 22): blinding failures (your could-tell share at each length), judge bias toward longer outputs (lecture 24), the rough length estimate, and three runs per cell.
 Say which one worries you most for your hypothesis.
 
-TODO: confirm or tighten this rule, and name your threats to validity.
+I will use the decision rule in the table above without loosening it after seeing the results. For each configuration, I will calculate the change in mean teach_facts_correct from 10 to 60 minutes. I will then compare the size and direction of those changes. The difference between the two configurations' changes must be at least Δ = 1/6 (approximately 0.167), and the ranges of their two runs at 60 minutes must not overlap, before I call the hypothesis supported or contradicted. If the difference is smaller than Δ, I will report that no difference as large as one target fact was observed in these runs. Other results will be reported as inconclusive. If either the 10-minute or 60-minute cell for a configuration falls outside the benchmark's 0.6–1.5 length-ratio band, that configuration's 10-to-60-minute quality comparison will also be treated as inconclusive.
+
+I will report four threats to validity:
+
+- Blinding failures: I may recognize which configuration produced a lesson. I will report my could-tell share separately at 10 and 60 minutes because recognizing a configuration could influence my preferences.
+- Judge bias toward longer outputs: the judge may favor longer lessons because they contain more detail or appear more comprehensive, even when that additional material does not improve learning.
+- Rough length estimation: reading time is estimated at 150 words per minute, so teach_length_ratio may not represent the actual time a learner needs to understand the material.
+- Small number of runs: two runs per cell provide limited evidence, and individual run variation may strongly affect the means and ranges.
+
+The threat I am most concerned about is judge bias toward longer outputs. The primary measure depends on the judge evaluating factual correctness, and longer lessons may contain more claims and detail that influence its assessment. This could affect the comparison between configurations independently of whether the additional content genuinely improves learning.
 
 ---
 
