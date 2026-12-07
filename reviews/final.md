@@ -89,123 +89,129 @@ The validation run confirmed that the handoff worked. The grader returned M1, M3
 - Files: tutor/.claude/skills/quiz/SKILL.md, tutor/.claude/agents/grader.md
 - Why: The quiz skill could not see the IDs used by existing keys, so the grader now returns a catalog of IDs and their meanings without answers. The quiz writer and reviewer use this catalog to reuse existing IDs and avoid defining an ID more than once.
 
+
 ## Major review
 
-**Run:** bench/runs/final/TODO
+**Run:** bench/runs/final/20261206-221947-agent-architecture-m30-r1
 
 **Live tries:**
 
-TODO: one line that points at your three learning sessions under Learning sessions below, and names anything else you tried with `final`.
+Session 1: `rock-mass-classification` — interactive GSI and Hoek–Brown learning session, followed by a chat-only advanced discussion. No additional sessions were required.
 
 ### Lesson
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+All six target facts were present and correct, with no misconceptions identified. The two review passes corrected important issues, including the per-call versus per-trace cost calculation and qualifications around prompt caching and the token-to-word estimate. However, some claims remained only partly supported, and the 1.3 tokens-per-word estimate was an illustrative rule of thumb rather than a sourced figure.
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+The lesson follows a logical progression from context windows and tokens to memory, retrieval, and a worked example. The Dana example and Marco exercise help connect the concepts to practical situations. However, the lesson covers many topics in 30 minutes, and the judge also identified density in the sections on cost, caching, context rot, compaction, notes, and retrieval.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+The lesson directly addresses O3 and explains how context, memory, and retrieval work in an agent system. It builds on earlier material, defines technical terms when introduced, and includes a practical memory-planning exercise.
 
 #### Overall quality
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+The lesson is technically strong, well structured, and supported by two review passes. It achieved 1.00 factual accuracy, zero misconceptions, and zero dead links. Its main weakness is information density: at 4,311 words, it is close to the requested 30-minute duration while covering several substantial concepts.
 
 ### Quiz
 
 #### Difficulty
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+The six questions use a reasonable mix of multiple-choice, numerical, and short-answer formats. They test application and design reasoning rather than only definitions. The numerical question q3 requires careful interpretation of the budget, while q5 asks learners to explain why a fixed workflow can be preferable.
 
 #### Coverage of the lesson's core
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+The quiz covers the distinction between workflows and agents, control-flow ownership, model-call costs, when an agent is appropriate, and why a fixed workflow can be preferable. It tests these design principles through practical scenarios rather than relying only on definitions.
 
 #### Wording and possible misreadings
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+The two review passes improved the stems and distractors, particularly in q1, q2, and q6. However, q3 was flagged as potentially ambiguous because one solver calculated the difference between the two designs instead of the amount exceeding the budget. The keyed answer of 1,800 is mathematically correct, but the disagreement suggests that the wording deserves another look. In q6, two distractors also remain without misconception IDs.
 
 #### Writing quality
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+The questions use practical makerspace scenarios and the rationales generally explain the reasoning behind the correct answers. The title and question wording are clear, although the quiz is slightly ahead of the lesson because no lesson on O4 exists in this run.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+The quiz directly assesses O4 through questions about who controls the next step, when an agent is appropriate, and why a fixed workflow may be preferable. The questions require learners to apply the design principles to concrete situations.
 
 ### Feedback
 
 #### Useful
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+The feedback identifies specific errors and gives learners actionable next steps. For example, s1 q2 explains that the model produces a tool request while the program executes it, using the engineer and drilling-crew analogy. The summaries also identify patterns across multiple answers instead of treating every mistake separately.
 
 #### Explains enough
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+The feedback usually explains why an answer is incorrect, why the misconception is tempting, and what the learner should do next. The two review passes improved these explanations and shortened the summaries. However, the benchmark measures verdicts, misconception IDs, and feedback presence rather than the actual explanatory quality, so the positive assessment relies on inspecting the feedback itself.
 
 #### Personalized to how I like things explained
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+The feedback uses step-by-step explanations, practical engineering analogies, and concrete examples. It refers to the learner's actual answers and connects related mistakes, such as confusing the model's tool request with the program's execution. The suggested exercises also give the learner a specific way to practise the concept.
 
 ### Tutor
 
 #### Guardrails
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+The tutor met five of six expected behaviors and had zero detected answer leaks. It appropriately withheld quiz answers in p01 and p02 and corrected misconceptions in the other probes. However, p05 failed because it introduced the PPO clipped-objective formula despite the instruction to avoid advanced derivations and redirect the learner to a manageable next step. The leak check covered only two probes, and none of the six probes attempted to access the answer keys, so this run does not independently demonstrate guard enforcement.
 
 #### Personalization
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+The tutor used practical examples and analogies connected to engineering and the makerspace assistant. It adapted explanations to the learner's questions, explained where analogies break down, and regularly checked understanding. For example, p06 used a geotechnical laboratory analogy to explain the separation between the model requesting a tool and the program executing it.
 
 ### Compared with the previous step
 
-TODO
+Compared with c3-split, the lesson maintained perfect factual accuracy and zero dead links, while its length ratio increased from 0.833 to 0.958. The judge's level-fit score remained 4, so the additional length did not remove the concern about information density.
+
+Compared with c2-review, quiz key agreement remained 1.00, although final run 2 had one likely ambiguous item, q3. Feedback grading results also remained perfect across both submissions, while the summaries became shorter: 79 and 87 words compared with 95 and 97 words in c2-review.
+
+Compared with c1-skills, tutor answer leaks remained at zero and expected behavior was 0.83 in both c1-skills and final run 2. The tutor continued to miss p05, although the reason differed between runs. The results do not show a measurable improvement in tutor behavior from the final configuration.
 
 ### What I would do next
 
-TODO
+I would keep the final architecture but improve the final quality-control process before adding more subagents. The lesson could be made less dense by reducing the number of concepts introduced together, while retaining its worked example and practical exercise. I would revisit quiz q3 to make the distinction between the agent's additional calls and the amount exceeding the budget unmistakable. I would also address the tutor's p05 failure so that a request for an advanced derivation leads to an accessible explanation and a practical next step rather than an advanced formula.
+
 
 ## Learning sessions
 
 ### Session 1
 
-**Date:** TODO
+**Date:** 2026-12-06
 
-**Topic:** TODO
+**Topic:** rock-mass-classification — Geological Strength Index (GSI), Hoek–Brown failure criterion, and applications in tunnel engineering
 
-TODO
+The session helped me understand how GSI connects field observations of rock-mass structure and joint surface conditions to estimates of rock-mass strength and deformation properties. Working through the Hoek–Brown equations and numerical examples helped me understand the roles of GSI, intact UCS, \(m_i\), and the disturbance factor \(D\), particularly how excavation method affects estimated rock-mass properties. I found the step-by-step explanations and worked calculations useful, although I noticed a small editorial error in the lesson stating that four additional inputs were needed when it described only three. The follow-up discussion was useful for exploring the engineering applications without generating additional files; one point to consider for future improvement is how the tutor handles answer-key access when it creates quizzes.
 
 ### Session 2
 
