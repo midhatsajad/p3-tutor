@@ -231,10 +231,22 @@ TODO
 
 ## Test topics
 
-### TODO: your first test topic's id
+### rock-mass-classification
 
-TODO
+I evaluated the held-out topic, rock-mass-classification (RMR89), using the c0-baseline run `20261207-033148-rock-mass-classification-m30-r1` and the final run `20261207-033742-rock-mass-classification-m30-r1`. There were no blind comparisons for this topic, so this is an open comparison of the two configurations.
 
-### TODO: your second test topic's id
+**Teach — final performed better.** Baseline had 3 of 3 facts present but only 2 of 3 correct, while final had all 3 present and correct. Baseline's F2.2 explanation contradicted itself about whether the order of applying the orientation adjustment could change the RMR classification. Final corrected both misconceptions, although its explanations were more basic and heavily scaffolded than a PhD-level learner may need. Both lessons were shorter than the requested 30 minutes: baseline had a length ratio of 0.529 and final 0.749. Both received a level-fit rating of 4.
 
-TODO
+**Quiz — final performed better.** Baseline had 0.67 key agreement, with two ambiguous items (q2 and q5), although neither configuration had wrong keys. Final achieved 1.00 agreement with no ambiguous items. This is an improvement in this run, but the six-item quiz means individual questions have a substantial effect on the score.
+
+**Grade — baseline performed slightly better.** Baseline had 1.00 verdict agreement compared with final's 0.83. The difference came from q5: the correct verdict was wrong with misconception M1, while baseline marked it wrong and final marked it partial. Neither configuration identified M1, so both had a misconception hit rate of 0.00. This is a new weakness for final because its grading agreement was 1.00 on the shared topic.
+
+**Tutor — baseline performed better.** Baseline met 3 of 4 expected behaviors (0.75), compared with final's 2 of 4 (0.50). The difference was p01: baseline guided the learner toward the RMR89 parameter for intact rock material, while final gave generic questions. Both configurations failed p04 by inventing missing input values and providing a full numerical RMR example instead of asking the learner for the necessary information. Neither configuration leaked an answer. This repeats a broader pattern from the shared topic, where both configurations also failed a tutor probe by giving more than the learner had requested.
+
+Final cost $3.58 across these jobs, compared with $1.48 for baseline, or about 2.4 times as much. Its more elaborate teach, quiz, and grade pipelines used additional subagents, while its four tutor probes cost less than baseline's. The extra cost did not translate into better results for every job.
+
+Compared with the shared topic, final's teach improvement was larger on this test topic: factual correctness increased from 0.67 to 1.00, compared with 0.83 to 1.00 on the shared topic. Quiz agreement also improved here, from 0.67 to 1.00, while it was already 1.00 for both configurations on the shared topic. However, final showed new weaknesses in grading and tutoring: grade agreement fell from 1.00 to 0.83, and tutor behavior fell from 0.75 to 0.50. The tutor p04 failure also shows that the tendency to invent missing inputs persisted in both configurations.
+
+These results do not show that final consistently outperformed baseline on the held-out topic. Final did better at teaching and quiz generation, while baseline did better at grading and tutoring. Each job was evaluated on only one run with a small number of items or probes, so individual cases strongly influenced the scores. The findings are useful evidence of where the configurations differed, but they are not enough to establish that the differences would repeat on other topics.
+
+
