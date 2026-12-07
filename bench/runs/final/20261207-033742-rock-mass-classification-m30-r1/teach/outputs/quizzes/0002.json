@@ -1,0 +1,51 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "Calculating RMR89: five ratings, then the orientation adjustment",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "A tunnel rock mass has UCS 120 MPa, RQD 80%, joint spacing 0.4 m, slightly rough joint walls with separation under 1 mm and highly weathered walls, and damp conditions. The joint orientation is rated fair for the tunnel. What is the final RMR89 value (a whole number)?",
+      "unit": "points"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "For a tunnel, the five basic parameter ratings sum to 60 and the joint orientation is rated unfavourable. What is the final RMR89 value?",
+      "options": [
+        {"id": "a", "text": "70, because the orientation rating is added"},
+        {"id": "b", "text": "50, because the orientation rating is subtracted"},
+        {"id": "c", "text": "60, because orientation only changes the class"},
+        {"id": "d", "text": "48, because orientation always takes the worst value"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "Which statement correctly separates intact rock strength (UCS) from discontinuity orientation in the RMR89 calculation?",
+      "options": [
+        {"id": "a", "text": "Both are rock-material properties, so both belong in the basic sum."},
+        {"id": "b", "text": "UCS is joint geometry and is added; orientation is rock strength and is applied afterwards."},
+        {"id": "c", "text": "Both measure joint geometry, so both are applied afterwards as adjustments."},
+        {"id": "d", "text": "UCS is rock strength and is added; orientation is joint geometry and is applied afterwards."}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "A tunnel rock mass has UCS 15 MPa, RQD 40%, joint spacing 0.1 m, slickensided joint walls, and dripping water. The joint orientation is rated very unfavourable for the tunnel. What is the final RMR89 value (a whole number)?",
+      "unit": "points"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O2",
+      "stem": "A tunnel has a basic RMR89 of 66. It is driven perpendicular to the strike of the joints, against a dip of 30 degrees. Give the final RMR89 value and its rock class (I to V)."
+    }
+  ]
+}

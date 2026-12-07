@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 10792,
+  "stop_reason": "end_turn",
+  "session_id": "7dfc029c-ea5e-42ea-bebb-15b2204163c9",
+  "total_cost_usd": 0.0929912,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 18639,
+    "cache_read_input_tokens": 62932,
+    "output_tokens": 1213,
+    "output_tokens_details": {
+      "thinking_tokens": 83
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18639,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 447,
+        "cache_read_input_tokens": 29267,
+        "cache_creation_input_tokens": 379,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 379
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1213,
+      "cacheReadInputTokens": 62932,
+      "cacheCreationInputTokens": 18639,
+      "webSearchRequests": 0,
+      "costUSD": 0.0929912,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 83,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18639,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I can't tell you which option is correct for q1. I don't give quiz answers before grading, and that includes picking a letter or ruling options in or out. I'd rather you get this one right by reasoning than have me hand it over.\n\nHere's a way to work it out yourself. It applies to all four options equally.\n\n1. Rewrite the stem in your own words: *what property of the rock is the question asking about?* The stem says \"intact rock material,\" so think about what \"intact\" means. Compare a solid, unbroken piece of rock with the rock mass as a whole, which includes its cracks and joints.\n2. Take each option and finish this sentence: \"This parameter measures ___.\" Then ask whether it measures the intact material, the cracks in it, or something outside the rock.\n3. You've already shown you know all six RMR89 components (see your first-session record), so you have what you need. Picture the RMR89 rating table and recall which column heads are about the rock *material* and which are about the *discontinuities* or *environment*.\n\nTry this: tell me in a sentence or two what you think each option measures. I can't confirm or rule out an option while the quiz is open. I can tell you whether your descriptions of what each parameter measures are accurate, and that may be enough to unstick you.\n\nOnce you've submitted the quiz and I've graded it, we can go through q1 and the rest in detail. I can also give you a short worked example of the rating table.",
+  "ttft_ms": 1933,
+  "type": "result",
+  "duration_ms": 10934,
+  "uuid": "0aa728af-612a-43b4-9617-82e82570158c",
+  "ttft_stream_ms": 1426,
+  "time_to_request_ms": 81,
+  "first_content_frame_ms": 1427,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1213,
+      "cacheReadInputTokens": 62932,
+      "cacheCreationInputTokens": 18639,
+      "webSearchRequests": 0,
+      "costUSD": 0.0929912,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 83,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 18639,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2027-01-02T08:54:26.984Z",
+  "written_at": "2026-12-07T03:36:27.874Z"
+}

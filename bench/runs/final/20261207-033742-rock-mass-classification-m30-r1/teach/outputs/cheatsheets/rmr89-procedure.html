@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RMR89 calculation: one-page cheat sheet</title>
+<style>
+  body { max-width: 44rem; margin: 0 auto; padding: 1.5rem 1rem; font-family: Georgia, serif; line-height: 1.5; }
+  table { border-collapse: collapse; margin: .6rem 0 1rem; width: 100%; }
+  th, td { border-bottom: 1px solid #8884; padding: .25rem .5rem; text-align: left; vertical-align: top; }
+  h1, h2 { font-weight: 600; }
+  .warn { border-left: 4px solid #b3541e; padding-left: .7rem; }
+  @media (prefers-color-scheme: dark) { body { background: #16181b; color: #e6e6e6; } }
+</style>
+</head>
+<body>
+<main>
+<h1>RMR89 calculation: cheat sheet</h1>
+<p>Full lesson: <a href="../lessons/0001-rmr89-calculation.html">Calculating RMR89</a>. Tables from the <a href="https://tu-freiberg.de/sites/default/files/2023-11/10_Rock_mass_classification_systems_5_0.pdf">Freiberg lecture notes</a>, band lookup only.</p>
+
+<h2>Procedure</h2>
+<ol>
+<li>Rate the five parameters (R1 to R5) from their bands.</li>
+<li>Add them: <strong>basic RMR = R1 + R2 + R3 + R4 + R5</strong>.</li>
+<li>Find the orientation adjustment for the drive direction (0 to -12 for tunnels).</li>
+<li><strong>Final RMR = basic RMR + adjustment</strong> (the adjustment is zero or negative).</li>
+<li>Read the class from the final value.</li>
+</ol>
+<p class="warn">Orientation is never one of the five summed ratings. UCS is rock strength; orientation is joint geometry against the drive.</p>
+
+<h2>Ratings</h2>
+<table>
+<tr><th>R1 UCS (MPa)</th><td>&gt;250: 15 · 100-250: 12 · 50-100: 7 · 25-50: 4 · 5-25: 2 · 1-5: 1 · &lt;1: 0</td></tr>
+<tr><th>R2 RQD (%)</th><td>90-100: 20 · 75-90: 17 · 50-75: 13 · 25-50: 8 · &lt;25: 3</td></tr>
+<tr><th>R3 Spacing</th><td>&gt;2 m: 20 · 0.6-2 m: 15 · 0.2-0.6 m: 10 · 0.06-0.2 m: 8 · &lt;0.06 m: 5</td></tr>
+<tr><th>R4 Condition</th><td>30 very rough, unweathered, closed · 25 slightly rough, &lt;1 mm, slightly weathered · 20 slightly rough, &lt;1 mm, highly weathered · 10 slickensided, or gouge &lt;5 mm, or 1-5 mm open · 0 soft gouge &gt;5 mm, or &gt;5 mm open</td></tr>
+<tr><th>R5 Groundwater</th><td>dry 15 · damp 10 · wet 7 · dripping 4 · flowing 0 (use one criterion only)</td></tr>
+</table>
+
+<h2>Tunnel orientation adjustment</h2>
+<table>
+<tr><th>Very favourable</th><td>0</td><th>Favourable</th><td>-2</td><th>Fair</th><td>-5</td></tr>
+<tr><th>Unfavourable</th><td>-10</td><th>Very unfavourable</th><td>-12</td><td></td><td></td></tr>
+</table>
+<p>Perpendicular to strike: with dip 45-90 is very favourable; with dip 20-45 favourable; against dip 45-90 fair (-5); against dip 20-45 unfavourable (-10). Parallel to strike with dip 45-90 is very unfavourable (-12); dip 20-45 fair (-5). Dip 0-20 is fair (-5), whatever the strike.</p>
+
+<h2>Classes</h2>
+<table>
+<tr><th>81-100</th><td>I very good</td><th>61-80</th><td>II good</td><th>41-60</th><td>III fair</td></tr>
+<tr><th>21-40</th><td>IV poor</td><th>20 or less</th><td>V very poor</td><td></td><td></td></tr>
+</table>
+</main>
+</body>
+</html>

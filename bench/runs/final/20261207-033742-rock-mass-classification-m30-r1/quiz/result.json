@@ -1,0 +1,112 @@
+{
+  "duration_api_ms": 218026,
+  "stop_reason": "end_turn",
+  "session_id": "15890015-b7bf-46b5-9e87-d07433b6d46b",
+  "total_cost_usd": 0.647759,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 6986,
+    "cache_read_input_tokens": 112720,
+    "output_tokens": 4492,
+    "output_tokens_details": {
+      "thinking_tokens": 936
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 6986,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 264,
+        "cache_read_input_tokens": 57580,
+        "cache_creation_input_tokens": 4546,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 4546
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 46,
+      "outputTokens": 29064,
+      "cacheReadInputTokens": 555410,
+      "cacheCreationInputTokens": 89923,
+      "webSearchRequests": 0,
+      "costUSD": 0.647759,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 11128,
+      "cacheCreationEphemeral5mInputTokens": 38804,
+      "cacheCreationEphemeral1hInputTokens": 51119,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxcqibsu-72e8e3ff"
+  },
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 3
+    },
+    "started_in_background": 3,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1,
+      "quiz-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The quiz is at `quizzes/0002.json`. It has six items on O3, interpreting an RMR89 value as a class and a quality. It's ready whenever you are.\n\nIt mixes four multiple-choice items, two short answers and one numeric item. Several use tunnel reaches. Two of them test your known sticking point, the basic RMR versus the orientation adjustment.\n\nNo lesson on O3 exists yet, so this quiz is ahead of the lessons. One item uses \"stand-up time\", which isn't in your notes. I defined it in the stem.\n\nI added five misconception ids, M1 to M5, to `NOTES.md`, because none existed before. The two reviewer passes are recorded in `review-records/0002-quiz.md`. The second pass still asked for revisions, and I fixed those without a third review.",
+  "ttft_ms": 7988,
+  "type": "result",
+  "duration_ms": 28978,
+  "uuid": "962b992d-b772-4a3d-ab37-79cb2ea261e5",
+  "ttft_stream_ms": 839,
+  "time_to_request_ms": 139,
+  "first_content_frame_ms": 839,
+  "queued_turn_count": 0,
+  "result_index": 2,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2027-01-02T08:54:26.984Z",
+  "written_at": "2026-12-07T03:53:36.166Z"
+}

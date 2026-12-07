@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RMR89 calculation: cheat sheet</title>
+  <style>
+    body { max-width: 44rem; margin: 0 auto; padding: 2rem 1rem; font-family: Charter, Georgia, serif; line-height: 1.5; color: #1f1d1a; background: #fffdf8; }
+    @media (prefers-color-scheme: dark) { body { color: #e9e5dc; background: #171614; } }
+    h1 { font-size: 1.6rem; } h2 { font-size: 1.1rem; margin-top: 1.5rem; }
+    table { border-collapse: collapse; width: 100%; font: 0.88rem system-ui, sans-serif; }
+    th, td { text-align: left; padding: 0.3rem 0.5rem; border-bottom: 1px solid #c9c3b5; vertical-align: top; }
+    .small { font-size: 0.85rem; opacity: 0.8; }
+  </style>
+</head>
+<body>
+  <h1>RMR89 calculation on one page</h1>
+  <p><strong>Procedure:</strong> (1) rate five parameters; (2) add them = <em>basic RMR</em> (max 100); (3) add the orientation adjustment (zero or negative) = <em>final RMR</em>; (4) read the class from the final RMR.</p>
+  <h2>Ratings (Bieniawski, 1989)</h2>
+  <table>
+    <tr><th>Parameter</th><th>Ratings, best to worst</th></tr>
+    <tr><td>UCS (MPa)</td><td>&gt;250: 15 &middot; 100&ndash;250: 12 &middot; 50&ndash;100: 7 &middot; 25&ndash;50: 4 &middot; 5&ndash;25: 2 &middot; 1&ndash;5: 1 &middot; &lt;1: 0</td></tr>
+    <tr><td>RQD (%)</td><td>90&ndash;100: 20 &middot; 75&ndash;90: 17 &middot; 50&ndash;75: 13 &middot; 25&ndash;50: 8 &middot; &lt;25: 5</td></tr>
+    <tr><td>Spacing</td><td>&gt;2 m: 20 &middot; 0.6&ndash;2 m: 15 &middot; 200&ndash;600 mm: 10 &middot; 60&ndash;200 mm: 8 &middot; &lt;60 mm: 5</td></tr>
+    <tr><td>Condition (sum, max 30)</td><td>Persistence 6/4/2/1/0 &middot; separation 6/5/4/1/0 &middot; roughness 6/5/3/1/0 &middot; infilling 6/4/2/2/0 &middot; weathering 6/5/3/1/0</td></tr>
+    <tr><td>Groundwater</td><td>dry 15 &middot; damp 10 &middot; wet 7 &middot; dripping 4 &middot; flowing 0 (inflow per 10 m: none, &lt;10, 10&ndash;25, 25&ndash;125, &gt;125 L/min)</td></tr>
+  </table>
+  <h2>Orientation adjustment (after the sum)</h2>
+  <table>
+    <tr><th></th><th>Very fav.</th><th>Fav.</th><th>Fair</th><th>Unfav.</th><th>Very unfav.</th></tr>
+    <tr><td>Tunnels</td><td>0</td><td>&minus;2</td><td>&minus;5</td><td>&minus;10</td><td>&minus;12</td></tr>
+    <tr><td>Foundations</td><td>0</td><td>&minus;2</td><td>&minus;7</td><td>&minus;15</td><td>&minus;25</td></tr>
+    <tr><td>Slopes</td><td>0</td><td>&minus;5</td><td>&minus;25</td><td>&minus;50</td><td>&minus;60</td></tr>
+  </table>
+  <h2>Classes (final RMR)</h2>
+  <table>
+    <tr><td>81&ndash;100: I Very good</td><td>61&ndash;80: II Good</td><td>41&ndash;60: III Fair</td><td>21&ndash;40: IV Poor</td><td>&lt;21: V Very poor</td></tr>
+  </table>
+  <p class="small">Support guide applies to a 10 m wide horseshoe tunnel, drill and blast, vertical stress below 25 MPa. Source: <a href="https://rockmass.net/files/RMR_ratings.pdf">Input parameters to RMR1989 (from Bieniawski, 1989)</a>. Check the original book for design.</p>
+  <p class="small">Back to <a href="../lessons/0001-rmr89-calculation.html">the lesson</a>.</p>
+</body>
+</html>

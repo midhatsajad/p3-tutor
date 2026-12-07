@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O2">
+  <title>Calculating RMR89: five ratings, then one adjustment</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing {
+      font-family: var(--sans);
+    }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .check ol { padding-left: 1.3rem; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    .sortrow { border-top: 1px solid var(--rule); padding-top: 0.6rem; margin-top: 0.6rem; }
+    .sortrow .choices { grid-template-columns: 1fr 1fr; margin-top: 0.4rem; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) {
+      html { font-size: 17px; }
+      h1 { font-size: 1.75rem; }
+      main { padding-top: 2rem; }
+      .sortrow .choices { grid-template-columns: 1fr; }
+    }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 2 &middot; 30 minutes</div>
+    <h1>Calculating RMR89: five ratings, then one adjustment</h1>
+    <p class="lead">By the end of this lesson you can take a described tunnel rock mass, rate its five basic parameters, add them to a basic RMR, apply the orientation adjustment for your drive direction, and read the final RMR89 and its class.</p>
+    <div class="meta">
+      <span>Objective O2: calculate the RMR89 value for a given rock mass</span>
+      <span>About 30 minutes</span>
+      <span>Builds on your first session (the six parameters)</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>You can already name the six parameters, but you tend to fold orientation into the first sum. This lesson drills the order: rate five, add, then adjust. Every preliminary support decision later in your mission starts from this number.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#s1">Two steps, two kinds of number</a></li>
+      <li><a href="#s2">Rating the five parameters</a></li>
+      <li><a href="#s3">The orientation adjustment for a tunnel</a></li>
+      <li><a href="#s4">Apply after, then read the class</a></li>
+      <li><a href="#s5">A new case, two drives</a></li>
+      <li><a href="#summary">Summary and go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">2 min</span></h2>
+    <p>Picture a tunnel face log: core descriptions, joint mapping, a note about water. RMR89 turns that log into one number from 0 to 100 and one class from very good to very poor rock. The number is only trustworthy if the order of the arithmetic is right, so we practise that order.</p>
+    <p>The tables below are the RMR89 tables (Bieniawski, 1989) as reproduced in the <a href="https://tu-freiberg.de/sites/default/files/2023-11/10_Rock_mass_classification_systems_5_0.pdf">Freiberg lecture notes</a> and cross-checked against <a href="https://uomosul.edu.iq/en/petroleumengineering/wp-content/uploads/sites/8/2023/10/Lecture-12-RMR-System.pdf">University of Mosul slides</a>. We could not read the original book online. Earlier versions (1973 to 1976) weight the parameters differently, for example groundwater is 10 in 1976 and 15 in 1989 (<a href="https://academicweb.nd.edu/~cneal/uwa/RockMassChar.pdf">Milne</a>), so never mix tables from different versions.</p>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>From session one: name the five basic parameters, and name the sixth.</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>Five: UCS of the intact rock, RQD, discontinuity spacing, discontinuity condition, groundwater. Sixth: orientation of discontinuities relative to the structure. Today's twist is that the sixth does not go into the same sum as the other five.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s1">
+    <h2>1. Two steps, two kinds of number <span class="section-time">4 min</span></h2>
+    <p>RMR89 is a two-step calculation: rate and add five parameters, then apply orientation as a separate adjustment. The source formula says it directly: RMR = Σ (classification parameters) + discontinuity orientation adjustment (<a href="https://tu-freiberg.de/sites/default/files/2023-11/10_Rock_mass_classification_systems_5_0.pdf">Freiberg, Table 5</a>).</p>
+    <p>To keep the steps apart, this lesson names the first result. <dfn>Basic RMR</dfn> is the sum of the five parameter ratings, before any orientation adjustment. Some texts write it RMR<sub>basic</sub>; the adjusted value is the final RMR. Here it always means the five-parameter sum.</p>
+    <p><strong>Kind 1, rated points.</strong> Each of the five parameters gets points from a table, and a higher rating means better rock mass conditions. The maxima are 15 (UCS), 20 (RQD), 20 (spacing), 30 (condition) and 15 (groundwater), so the basic RMR tops out at 100.</p>
+    <p><strong>Kind 2, a penalty.</strong> The <dfn>orientation adjustment</dfn> says how favourable the joint orientation is for the tunnel. For tunnels it runs from 0 to -12 and is never positive. It was developed for tunnelling (Milne, section 2.2).</p>
+
+    <figure>
+      <svg viewBox="0 0 640 235" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">Five rated parameters are added to the basic RMR, then the orientation adjustment is added to give the final RMR</title>
+        <defs>
+          <marker id="arrow1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="10" y="10" width="115" height="56" rx="8"/>
+          <rect x="135" y="10" width="115" height="56" rx="8"/>
+          <rect x="260" y="10" width="115" height="56" rx="8"/>
+          <rect x="385" y="10" width="115" height="56" rx="8"/>
+          <rect x="510" y="10" width="115" height="56" rx="8"/>
+          <line x1="67" y1="66" x2="67" y2="84"/>
+          <line x1="192" y1="66" x2="192" y2="84"/>
+          <line x1="317" y1="66" x2="317" y2="84"/>
+          <line x1="442" y1="66" x2="442" y2="84"/>
+          <line x1="567" y1="66" x2="567" y2="84"/>
+          <line x1="67" y1="84" x2="567" y2="84"/>
+          <line x1="320" y1="84" x2="320" y2="98" marker-end="url(#arrow1)"/>
+          <rect x="170" y="100" width="300" height="44" rx="8"/>
+          <line x1="320" y1="144" x2="320" y2="170" marker-end="url(#arrow1)"/>
+          <rect x="170" y="172" width="300" height="44" rx="8" style="stroke: var(--accent)"/>
+          <rect x="495" y="166" width="140" height="56" rx="8" style="stroke: var(--warn)"/>
+          <line x1="495" y1="194" x2="474" y2="194" marker-end="url(#arrow1)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="67" y="33">UCS</text><text x="67" y="55">max 15</text>
+          <text x="192" y="33">RQD</text><text x="192" y="55">max 20</text>
+          <text x="317" y="33">Spacing</text><text x="317" y="55">max 20</text>
+          <text x="442" y="33">Condition</text><text x="442" y="55">max 30</text>
+          <text x="567" y="33">Water</text><text x="567" y="55">max 15</text>
+          <text x="320" y="128">Basic RMR (max 100)</text>
+          <text x="320" y="200" style="fill: var(--accent)">Final RMR</text>
+          <text x="565" y="189" style="fill: var(--warn)">Orientation</text>
+          <text x="565" y="211" style="fill: var(--warn)">0 to -12</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. Step one adds five positive ratings. Step two adds the orientation adjustment, which is zero or negative, to that sum.</figcaption>
+    </figure>
+
+    <p><strong>Why keep them apart?</strong> The five ratings describe the rock mass. Orientation describes how the joints sit relative to your drive direction (Freiberg Table 5(c) keys it to the strike relative to the tunnel axis and the drive direction). Reverse the drive and the adjustment can change while the five ratings stay the same.</p>
+    <p><em>Analogy (an illustration, not from the source).</em> The five ratings describe the rock mass itself, like a TBM's rated thrust. The orientation penalty depends on how you drive: the same machine performs differently depending on the heading you choose. <em>Applied case, previewed.</em> One granodiorite, driven from the north portal and from the south portal, gets one basic RMR and two different finals. You compute exactly this in section 4.</p>
+    <p><strong>UCS versus orientation.</strong> UCS is the compressive strength of the intact rock material, a lab property of a rock sample, rated 0 to 15. Orientation is geometry between the joints and the structure. It is rated 0 to -12, so it is never positive and never in the basic sum.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>"Orientation is the sixth rating, so I add it with the other five." It is tempting because the six are listed in one row and addition does not care about order. But the sixth is a penalty, not a score, and it depends on the drive. Add it into the sum and your basic RMR is no longer the rock's own number.</p>
+    </div>
+
+    <div class="check">
+      <span class="label">Sort it: which step does each belong to?</span>
+      <div class="sortrow" data-check>
+        <p>UCS of the intact rock</p>
+        <ul class="choices">
+          <li><button type="button" data-correct="true" data-why="UCS is a rock-material property, rated 0 to 15 and added.">Rated, then added up</button></li>
+          <li><button type="button" data-correct="false" data-why="UCS is not geometry. It is the strength of the intact rock and goes into the basic sum.">Applied after the sum</button></li>
+        </ul>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+      <div class="sortrow" data-check>
+        <p>Orientation of the joints to the drive</p>
+        <ul class="choices">
+          <li><button type="button" data-correct="false" data-why="It is geometry between joints and drive, so it is never rated positive.">Rated, then added up</button></li>
+          <li><button type="button" data-correct="true" data-why="Orientation is a penalty from 0 to -12, applied after the basic RMR.">Applied after the sum</button></li>
+        </ul>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+      <div class="sortrow" data-check>
+        <p>RQD</p>
+        <ul class="choices">
+          <li><button type="button" data-correct="false" data-why="RQD is part of the basic sum, rated up to 20.">Applied after the sum</button></li>
+          <li><button type="button" data-correct="true" data-why="RQD is one of the five rated parameters, up to 20 points.">Rated, then added up</button></li>
+        </ul>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+      <div class="sortrow" data-check>
+        <p>Groundwater</p>
+        <ul class="choices">
+          <li><button type="button" data-correct="true" data-why="Groundwater is rated up to 15 and added, using one criterion only.">Rated, then added up</button></li>
+          <li><button type="button" data-correct="false" data-why="Groundwater is one of the five rated parameters, not an adjustment.">Applied after the sum</button></li>
+        </ul>
+        <p class="feedback" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A granite has a UCS of 120 MPa. Which statement about UCS and orientation is right?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Geometry belongs to orientation. UCS describes the intact rock.">UCS describes joint geometry, scores up to 15, and is added.</button></li>
+        <li><button type="button" data-correct="true" data-why="UCS is a material property, added to the basic sum. Orientation is the one that subtracts.">UCS describes intact rock, scores up to 15, and is added.</button></li>
+        <li><button type="button" data-correct="false" data-why="Subtracting is orientation's job. UCS never goes below 0.">UCS describes intact rock, scores down to -12, and is subtracted.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>The same rock mass is now driven from the opposite portal. Which rating can change?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="The five rock ratings describe the rock mass, not the drive.">All six ratings, because the drive direction changes everything here.</button></li>
+        <li><button type="button" data-correct="false" data-why="UCS is a property of the intact rock, so reversing the drive does not change it.">Only the UCS rating, because it depends on the rock.</button></li>
+        <li><button type="button" data-correct="true" data-why="Orientation compares joints with the drive, so reversing the drive can change it.">Only the orientation adjustment, because it depends on the drive.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2>2. Rating the five parameters <span class="section-time">6 min</span></h2>
+    <p>Rating is a lookup. For each parameter, find the band that contains your value and read the rating. Fill in one box per parameter before you add anything. The ratings below are the RMR89 table from the Freiberg notes (Table 5a), identical to the Mosul slides.</p>
+    <table>
+      <thead><tr><th>Parameter (max)</th><th>Band: rating</th></tr></thead>
+      <tbody>
+        <tr><td>UCS, MPa (15)</td><td>&gt;250: 15 &middot; 100-250: 12 &middot; 50-100: 7 &middot; 25-50: 4 &middot; 5-25: 2 &middot; 1-5: 1 &middot; &lt;1: 0</td></tr>
+        <tr><td>RQD, % (20)</td><td>90-100: 20 &middot; 75-90: 17 &middot; 50-75: 13 &middot; 25-50: 8 &middot; &lt;25: 3</td></tr>
+        <tr><td>Spacing (20)</td><td>&gt;2 m: 20 &middot; 0.6-2 m: 15 &middot; 0.2-0.6 m: 10 &middot; 0.06-0.2 m: 8 &middot; &lt;0.06 m: 5</td></tr>
+        <tr><td>Condition (30)</td><td>
+          30: not continuous, very rough, no separation, unweathered walls<br>
+          25: slightly rough, separation &lt;1 mm, slightly weathered walls<br>
+          20: slightly rough, separation &lt;1 mm, highly weathered walls<br>
+          10: slickensided, or gouge &lt;5 mm thick, or separation 1-5 mm, continuous<br>
+          0: soft gouge &gt;5 mm thick, or separation &gt;5 mm, continuous</td></tr>
+      </tbody>
+    </table>
+    <table>
+      <thead><tr><th>Groundwater rating (15)</th><th>Inflow per 10 m tunnel (L/min)</th><th>Water pressure / major principal stress</th><th>General condition</th></tr></thead>
+      <tbody>
+        <tr><td>15</td><td>none</td><td>0</td><td>completely dry</td></tr>
+        <tr><td>10</td><td>&lt;10</td><td>&lt;0.1</td><td>damp</td></tr>
+        <tr><td>7</td><td>10-25</td><td>0.1-0.2</td><td>wet</td></tr>
+        <tr><td>4</td><td>25-125</td><td>0.2-0.5</td><td>dripping</td></tr>
+        <tr><td>0</td><td>&gt;125</td><td>&gt;0.5</td><td>flowing</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Groundwater trap.</strong> The three right-hand columns are alternatives, not three ratings. Use the one criterion your case gives you, read one rating, and never add them.</p>
+    <p><strong>Three honest caveats.</strong> First, this lesson reads one rating per band. That is a simplification: the original method also has continuous charts that allow values between bands (<a href="https://academicweb.nd.edu/~cneal/uwa/RockMassChar.pdf">Milne, Figure 2</a>). Second, bands share their end values (UCS 100, RQD 75, spacing 0.6 m) and the sources do not say which band takes an exact boundary value, so a boundary value is a judgement call. Our cases sit inside bands. Third, the Freiberg text for the 25-point condition row appears to contain a typo, so we use the Mosul wording, "slightly rough".</p>
+
+    <div class="box worked">
+      <span class="label">Worked example: metro tunnel in sandstone (illustrative numbers)</span>
+      <p>Core log: UCS 35 MPa, RQD 80%, joint spacing 0.5 m, slickensided joint walls, damp.</p>
+      <ol>
+        <li>UCS 35 MPa lies in 25-50, so R1 = 4.</li>
+        <li>RQD 80% lies in 75-90, so R2 = 17.</li>
+        <li>Spacing 0.5 m lies in 0.2-0.6 m, so R3 = 10.</li>
+        <li>Slickensided walls are in the 10 row, so R4 = 10.</li>
+        <li>Damp is the general-condition row for rating 10, so R5 = 10.</li>
+        <li>Running total: 4 + 17 = 21, then 21 + 10 = 31, then 31 + 10 = 41, then 41 + 10 = 51. Basic RMR = 51.</li>
+      </ol>
+    </div>
+
+    <div class="check">
+      <span class="label">Your turn: hydropower access tunnel in schist (illustrative numbers)</span>
+      <p><strong>Approach.</strong> Rate each parameter from its band in the tables, one at a time, then add. The task: UCS 60 MPa, RQD 68%, spacing 0.15 m, slightly rough walls with separation under 1 mm and highly weathered, inflow 30 L/min per 10 m. Use the inflow column only for water.</p>
+      <ol>
+        <li><strong>R1 (done).</strong> 60 MPa lies in 50-100, so R1 = 7.</li>
+        <li><strong>R2 (set up).</strong> 68% lies in the 50-75% band. R2 = rating of the 50-75 band = ___</li>
+        <li><strong>R3.</strong> Spacing 0.15 m: R3 = rating of the band containing 0.15 m = ___</li>
+        <li><strong>R4.</strong> Condition: R4 = rating of the row that matches the description = ___</li>
+        <li><strong>R5.</strong> Groundwater: R5 = rating of the inflow band containing 30 L/min = ___</li>
+        <li><strong>Basic RMR.</strong> basic RMR = R1 + R2 + R3 + R4 + R5 = 7 + ___ + ___ + ___ + ___ = ___</li>
+      </ol>
+      <details>
+        <summary>Hint 1</summary>
+        <p>For spacing and inflow, find the band by checking which two numbers your value falls between.</p>
+      </details>
+      <details>
+        <summary>Hint 2</summary>
+        <p>For condition, two rows share the description "slightly rough, separation under 1 mm". The weathering of the walls tells you which one.</p>
+      </details>
+      <details>
+        <summary>Show the solution</summary>
+        <p>R2 = 13 (50-75%). R3 = 8 (0.15 m is in 0.06-0.2 m). R4 = 20 (highly weathered walls). R5 = 4 (30 is in 25-125). Basic RMR = 7 + 13 + 8 + 20 + 4 = 52.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2>3. The orientation adjustment for a tunnel <span class="section-time">5 min</span></h2>
+    <p>Two terms first. <dfn>Strike</dfn> is the compass direction of the horizontal line in a joint plane. <dfn>Dip</dfn> is the steepest angle of the plane below horizontal, from 0 to 90 degrees. Driving <dfn>with the dip</dfn> means advancing in the direction the planes dip downward, and driving <dfn>against the dip</dfn> is the reverse (Figure 2).</p>
+
+    <figure>
+      <svg viewBox="0 0 640 410" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">Plan view of joint strike across a tunnel axis, and a section along the axis showing dip and drive direction</title>
+        <defs>
+          <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="40" y="70" width="560" height="40" rx="4"/>
+          <line x1="200" y1="45" x2="200" y2="135" style="stroke: var(--accent)"/>
+          <line x1="320" y1="45" x2="320" y2="135" style="stroke: var(--accent)"/>
+          <line x1="440" y1="45" x2="440" y2="135" style="stroke: var(--accent)"/>
+          <line x1="60" y1="90" x2="140" y2="90" marker-end="url(#arrow2)"/>
+          <rect x="40" y="270" width="560" height="40" rx="4"/>
+          <line x1="180" y1="230" x2="260" y2="350" style="stroke: var(--accent)"/>
+          <line x1="300" y1="230" x2="380" y2="350" style="stroke: var(--accent)"/>
+          <line x1="420" y1="230" x2="500" y2="350" style="stroke: var(--accent)"/>
+          <line x1="260" y1="350" x2="180" y2="350" stroke-dasharray="5 4"/>
+          <line x1="60" y1="290" x2="140" y2="290" marker-end="url(#arrow2)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18">
+          <text x="20" y="28">A. Plan view (from above)</text>
+          <text x="320" y="165" text-anchor="middle">Joint strike is perpendicular to the axis</text>
+          <text x="40" y="62">drive</text>
+          <text x="20" y="205">B. Section along the axis</text>
+          <text x="40" y="262">drive</text>
+          <text x="172" y="372" text-anchor="end">dip angle</text>
+          <text x="320" y="398" text-anchor="middle">Drive to the right = with dip. Drive to the left = against dip.</text>
+        </g>
+      </svg>
+      <figcaption>Figure 2. In plan, the joint traces cross the tunnel at right angles. In section, the planes dip downward to the right. Advancing to the right is driving with the dip. This is our own sketch of the table's terms.</figcaption>
+    </figure>
+
+    <p>Now the lookup (<a href="https://tu-freiberg.de/sites/default/files/2023-11/10_Rock_mass_classification_systems_5_0.pdf">Freiberg, Table 5(c) and (d)</a>; same in the Mosul slides). Read down: strike relative to the axis, then drive direction, then dip band.</p>
+    <table>
+      <thead><tr><th>Strike to axis</th><th>Drive</th><th>Dip</th><th>Assessment</th><th>Rating</th></tr></thead>
+      <tbody>
+        <tr><td>Perpendicular</td><td>with dip</td><td>45-90</td><td>very favourable</td><td>0</td></tr>
+        <tr><td>Perpendicular</td><td>with dip</td><td>20-45</td><td>favourable</td><td>-2</td></tr>
+        <tr><td>Perpendicular</td><td>against dip</td><td>45-90</td><td>fair</td><td>-5</td></tr>
+        <tr><td>Perpendicular</td><td>against dip</td><td>20-45</td><td>unfavourable</td><td>-10</td></tr>
+        <tr><td>Parallel</td><td>either</td><td>45-90</td><td>very unfavourable</td><td>-12</td></tr>
+        <tr><td>Parallel</td><td>either</td><td>20-45</td><td>fair</td><td>-5</td></tr>
+        <tr><td>Any</td><td>either</td><td>0-20</td><td>fair</td><td>-5</td></tr>
+      </tbody>
+    </table>
+    <p>Three things to notice. The penalty depends on strike and drive and dip together, not on dip alone. The dip bands share their end values (20 and 45), and the sources do not say which band takes an exact 20 or 45 degrees, so use measured dips clear of the edges. And these numbers are for tunnels and mines only; foundations and slopes have their own rows, which we leave out.</p>
+    <p><em>Analogy (an illustration):</em> splitting wood along the grain is easy, across it is hard, and which way you hit it matters as much as the wood. <em>Applied case:</em> a road tunnel in bedded rock whose bedding strikes across the axis. Driven from the portal where the beds dip down along the drive, and the dip is steep (45 to 90 degrees), the table rates it very favourable, 0. Driven from the other portal against the dip, the same beds are a worse set-up.</p>
+
+    <div class="check">
+      <span class="label">Your turn: three joint sets (illustrative cases)</span>
+      <p><strong>Approach.</strong> For each case, name the strike relation, then the drive, then the dip band, then read the rating from the table above.</p>
+      <ol>
+        <li><strong>Case 1 (done).</strong> Strike perpendicular, drive with dip, dip 60 degrees. 60 is in 45-90, so the row is "perpendicular, with dip, 45-90": very favourable, rating 0.</li>
+        <li><strong>Case 2 (set up).</strong> Strike perpendicular, drive against dip, dip 30 degrees, which is in 20-45. Row = "perpendicular, against dip, 20-45". Rating = rating of that row = ___</li>
+        <li><strong>Case 3.</strong> Strike parallel to the axis, dip 60 degrees. Row = "parallel, 45-90" (the drive does not matter). Rating = rating of that row = ___</li>
+      </ol>
+      <details>
+        <summary>Hint 1</summary>
+        <p>For case 2, put your finger on "against dip" in the Drive column, then move to the dip band.</p>
+      </details>
+      <details>
+        <summary>Hint 2</summary>
+        <p>For case 3, only two parallel rows exist. Pick the one whose dip band contains 60 degrees.</p>
+      </details>
+      <details>
+        <summary>Show the solution</summary>
+        <p>Case 2: unfavourable, -10. Case 3: very unfavourable, -12.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2>4. Apply after, then read the class <span class="section-time">6 min</span></h2>
+    <p>Now the full order. Final RMR = basic RMR + orientation adjustment, where the adjustment is zero or negative. The class is read from the <em>final</em> value (<a href="https://tu-freiberg.de/sites/default/files/2023-11/10_Rock_mass_classification_systems_5_0.pdf">Freiberg, Table 5(e)</a>).</p>
+    <table>
+      <thead><tr><th>Final RMR</th><th>Class</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>81-100</td><td>I</td><td>very good rock</td></tr>
+        <tr><td>61-80</td><td>II</td><td>good rock</td></tr>
+        <tr><td>41-60</td><td>III</td><td>fair rock</td></tr>
+        <tr><td>21-40</td><td>IV</td><td>poor rock</td></tr>
+        <tr><td>20 or less</td><td>V</td><td>very poor rock</td></tr>
+      </tbody>
+    </table>
+    <aside class="note">Freiberg prints the last row as "&lt;20" and Mosul as "&lt;21". For whole-number values both mean 20 or less, so we write that.</aside>
+
+    <div class="box worked">
+      <span class="label">Worked example: road tunnel in granodiorite (illustrative numbers)</span>
+      <p>UCS 80 MPa, RQD 82%, spacing 0.4 m, slightly rough walls with separation under 1 mm and slightly weathered, dripping water. Bedding strikes perpendicular to the axis, dip 60 degrees, driven against the dip.</p>
+      <ol>
+        <li>UCS 80 MPa is in 50-100: R1 = 7.</li>
+        <li>RQD 82% is in 75-90: R2 = 17.</li>
+        <li>Spacing 0.4 m is in 0.2-0.6 m: R3 = 10.</li>
+        <li>Slightly rough, slightly weathered: R4 = 25.</li>
+        <li>Dripping: R5 = 4.</li>
+        <li>Basic RMR: 7 + 17 = 24, then 24 + 10 = 34, then 34 + 25 = 59, then 59 + 4 = 63. Report this as the basic RMR, not as the answer.</li>
+        <li>Orientation: perpendicular, against dip, dip 60 (in 45-90): fair, -5.</li>
+        <li>Final RMR = 63 + (-5) = 58. Since 58 is in 41-60, the class is III, fair rock.</li>
+      </ol>
+      <p><strong>Contrast.</strong> Drive the same tunnel with the dip: adjustment 0, final 63, class II. The same rock mass gives a different final value, and here a different class, because 58 and 63 fall either side of the 60/61 boundary. A small penalty can change the class.</p>
+    </div>
+
+    <div class="box misconception">
+      <span class="label">Two wrong versions of this calculation</span>
+      <p>Wrong version 1: "Basic RMR = 63 - 5 = 58". That mixes orientation into the basic sum, so the basic value is wrong and the final value cannot be checked. Wrong version 2: "very unfavourable, so add 12". The tunnel table's rating is -12, never +12; "-12" and "12" sound alike, but one means a penalty and the other a reward.</p>
+    </div>
+    <p>One pointer: the class feeds support selection, which depends on depth, size, shape and excavation method (Freiberg, Table 6). That is the next lesson, so we stop at the class here.</p>
+
+    <div class="check">
+      <span class="label">Your turn: find the error (illustrative numbers)</span>
+      <p><strong>Approach.</strong> Check the colleague's number against the two-step order, then redo it. A colleague logs a limestone drift: UCS 40 MPa, RQD 55%, spacing 0.3 m, slightly rough and highly weathered walls with separation under 1 mm, damp. Joints strike parallel to the axis, dip 60 degrees. Colleague's work: 4 + 13 + 10 + 20 + 10 + 12 = 69, class II.</p>
+      <ol>
+        <li><strong>(a) What is wrong (done).</strong> The colleague added orientation as +12 inside the sum. Orientation is a penalty, never positive, and belongs after the basic RMR. For "parallel, dip 60" the table rating is -12.</li>
+        <li><strong>(b) Correct basic sum (set up).</strong> The first four ratings (4, 13, 10, 20) are right. Damp: R5 = rating of the damp row = ___. basic RMR = 4 + 13 + 10 + 20 + R5 = ___</li>
+        <li><strong>(c) Final value and class.</strong> final RMR = basic RMR + adjustment = ___ + (___) = ___. Class = the row of the class table containing the final value = ___</li>
+      </ol>
+      <details>
+        <summary>Hint 1</summary>
+        <p>The adjustment for step (c) is the table rating for strike parallel, dip band 45-90. It keeps its minus sign.</p>
+      </details>
+      <details>
+        <summary>Hint 2</summary>
+        <p>Add the basic RMR and the negative adjustment first, then check which class range contains the result.</p>
+      </details>
+      <details>
+        <summary>Show the solution</summary>
+        <p>R5 = 10 (damp). Basic RMR = 4 + 13 + 10 + 20 + 10 = 57. Final = 57 + (-12) = 45, class III (41-60), not class II.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s5">
+    <h2>5. A new case, two drives <span class="section-time">5 min</span></h2>
+    <p>Now all the steps together, with less help. A rail tunnel in gneiss: UCS 150 MPa, RQD 92%, spacing 1.2 m, slightly rough walls with separation under 1 mm and slightly weathered, wet. Joints strike perpendicular to the axis with a dip of 30 degrees. (Illustrative numbers.)</p>
+
+    <div class="check">
+      <span class="label">Task A: calculate both finals</span>
+      <p><strong>Approach.</strong> Rate the five parameters once, since the rock does not change, then apply the adjustment twice, once for each drive direction.</p>
+      <ol>
+        <li><strong>R1 (done).</strong> 150 MPa is in 100-250, so R1 = 12.</li>
+        <li><strong>R2 (set up).</strong> RQD 92% is in the 90-100% band. R2 = rating of that band = ___</li>
+        <li><strong>R3 to R5.</strong> R3 = rating for spacing 1.2 m = ___. R4 = rating for the described walls = ___. R5 = rating for "wet" = ___</li>
+        <li><strong>Basic RMR.</strong> basic RMR = R1 + R2 + R3 + R4 + R5 = 12 + ___ + ___ + ___ + ___ = ___</li>
+        <li><strong>Adjustments.</strong> Dip 30 is in 20-45, strike perpendicular. With dip: adjustment = rating of "perpendicular, with dip, 20-45" = ___. Against dip: adjustment = rating of "perpendicular, against dip, 20-45" = ___</li>
+        <li><strong>Finals.</strong> final RMR = basic RMR + adjustment = ___ + (___) = ___ with the dip, and ___ + (___) = ___ against the dip.</li>
+      </ol>
+      <details>
+        <summary>Hint 1</summary>
+        <p>Spacing 1.2 m lies between 0.6 and 2 m, and "wet" is a general-condition row of the groundwater table.</p>
+      </details>
+      <details>
+        <summary>Hint 2</summary>
+        <p>Both adjustments come from the 20-45 dip band. They differ only in the drive column.</p>
+      </details>
+      <details>
+        <summary>Show the full solution</summary>
+        <p>R2 = 20, R3 = 15, R4 = 25, R5 = 7. Basic RMR = 12 + 20 + 15 + 25 + 7 = 79. With dip: favourable, -2, final 79 - 2 = 77. Against dip: unfavourable, -10, final 79 - 10 = 69.</p>
+      </details>
+    </div>
+
+    <div class="check">
+      <span class="label">Task B: a decision</span>
+      <p>Does the drive direction change the rock class in this tunnel? Decide, and justify it in one sentence using the class table.</p>
+      <details>
+        <summary>Show a model answer</summary>
+        <p>No. Both finals, 77 and 69, are in 61-80, so both are class II (good rock). The drive still moves the number by 8 points, and 69 sits closer to the 61 edge.</p>
+      </details>
+    </div>
+
+    <div class="check">
+      <span class="label">Task C: when would it matter? (stretch)</span>
+      <p><strong>Approach.</strong> Keep the same joint set (-2 with the dip, -10 against it) but let the basic RMR vary. Find the basic values for which driving with the dip gives class II and driving against it gives class III.</p>
+      <ol>
+        <li><strong>With the dip (done).</strong> Class II needs a final of at least 61. Final = basic - 2, so basic - 2 &ge; 61.</li>
+        <li><strong>Against the dip (set up).</strong> Class III needs a final of at most 60. Final = basic - 10, so basic - 10 &le; 60, which gives basic &le; ___</li>
+        <li><strong>Combine.</strong> From step 1, basic &ge; 61 + 2 = ___. The basic values that satisfy both: from ___ to ___</li>
+      </ol>
+      <details>
+        <summary>Hint 1</summary>
+        <p>Move the adjustment to the other side of each inequality: it changes sign when you do.</p>
+      </details>
+      <details>
+        <summary>Hint 2</summary>
+        <p>Step 2 gives an upper limit on the basic RMR, step 3 gives a lower limit. Use whole numbers.</p>
+      </details>
+      <details>
+        <summary>Show the solution</summary>
+        <p>Step 2: basic &le; 60 + 10 = 70. Step 3: basic &ge; 63. So a basic RMR from 63 to 70 gives class II with the dip and class III against it. For example, 66 gives 64 with the dip and 56 against it. Our gneiss, at 79, is above that range, so its class does not change.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary and go further <span class="section-time">2 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>Rate five parameters (UCS up to 15, RQD 20, spacing 20, condition 30, groundwater 15) and add them: the basic RMR, at most 100.</li>
+        <li>Use one groundwater criterion only; this lesson reads one rating per band and treats band edges as a judgement call.</li>
+        <li>Orientation is a separate penalty, 0 to -12 for tunnels, taken from strike, drive direction and dip. It is never positive.</li>
+        <li>Final RMR = basic RMR + adjustment; read the class from the final value (81-100 I, 61-80 II, 41-60 III, 21-40 IV, 20 or less V).</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> why is orientation applied after the five-parameter sum, and what does the 0 to -12 range tell you about it (its best case costs nothing; it can only subtract)?</p>
+    </div>
+
+    <p><strong>Read or watch next:</strong> <a href="https://tu-freiberg.de/sites/default/files/2023-11/10_Rock_mass_classification_systems_5_0.pdf">Rock mass classification systems, TU Bergakademie Freiberg</a>, the primary source for every table here, including the support guidelines in its Table 6 that the next lesson uses.</p>
+    <ul class="go-further">
+      <li><a href="https://uomosul.edu.iq/en/petroleumengineering/wp-content/uploads/sites/8/2023/10/Lecture-12-RMR-System.pdf">Lecture 12, RMR System, University of Mosul</a>: the same tables on slides, useful as a cross-check.</li>
+      <li><a href="https://academicweb.nd.edu/~cneal/uwa/RockMassChar.pdf">Rock Mass Characterization for Underground Hard Rock Mines, Milne and colleagues</a>: the history of the weightings, the continuous charts and the mining variant.</li>
+    </ul>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>Next up: tunnel support from RMR class. A short quiz on this lesson can be ready whenever you ask for it.</p>
+  </footer>
+
+</main>
+<script>
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

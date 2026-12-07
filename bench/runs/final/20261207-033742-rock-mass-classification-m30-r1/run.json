@@ -1,0 +1,334 @@
+{
+  "run_id": "20261207-033742-rock-mass-classification-m30-r1",
+  "config": "final",
+  "config_hash": "sha256:1d63e41847cbafacebcef2493e4b001a1c70cb07407e259fd27fe9c59ef6c580",
+  "topic": "rock-mass-classification",
+  "topic_hash": "sha256:ff6f8f6b3b0db286fd445007afd5c7126019d390df32afe2f060f7fd29f4c484",
+  "topic_commit": "172bc8790e0b4db5f500fa9edc1de3342ac6f44e",
+  "repeat": 1,
+  "minutes": 30,
+  "quick": false,
+  "started_at": "2026-12-07T03:37:42Z",
+  "finished_at": "2026-12-07T03:55:48Z",
+  "claude_version": "2.1.337 (Claude Code)",
+  "p3_version": "0.2.0",
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "model": "sonnet",
+  "allowed_tools": [
+    "Glob",
+    "Grep",
+    "WebSearch",
+    "WebFetch"
+  ],
+  "entries": {
+    "teach": "/teach",
+    "tutor": "/tutor",
+    "quiz": "/quiz",
+    "grade": "/grade"
+  },
+  "only": null,
+  "ancestor_memory": [],
+  "scenarios": [
+    {
+      "id": "teach",
+      "job": "teach",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 737711,
+      "num_turns": 19,
+      "tokens": {
+        "input": 425737,
+        "output": 113009,
+        "cache_read": 2197276,
+        "cache_write": 319396
+      },
+      "cost_usd_list": 2.245181,
+      "web_searches": 4,
+      "web_fetches": 6,
+      "subagents": {
+        "spawned": 5,
+        "max_depth": 1,
+        "by_type": {
+          "lesson-planner": 1,
+          "references-finder": 1,
+          "lesson-writer": 1,
+          "lesson-reviewer": 2
+        }
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md",
+        "RESOURCES.md",
+        "cheatsheets/rmr89-procedure.html",
+        "drafts/lesson-0002-rmr89-calculation.html",
+        "drafts/plan-0002-rmr89-calculation.md",
+        "drafts/sources-0002-rmr89-calculation.md",
+        "keys/0002.json",
+        "lessons/0001-rmr89-calculation.html",
+        "quizzes/0002.json",
+        "review-records/0001-lesson.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "Bieniawski 1989 RMR rating tables uniaxial compressive strength RQD spacing condition groundwater adjustment for joint orientation tunnels",
+        "RMR89 Bieniawski 1989 table \"very favourable\" \"unfavourable\" tunnels adjustment 0 -2 -5 -10 -12 lecture notes pdf",
+        "RMR89 Bieniawski 1989 rating table uniaxial compressive strength RQD spacing groundwater orientation tunnels 0 -2 -5 -10 -12",
+        "Bieniawski 1989 \"RMR basic\" sum of five parameters before orientation adjustment groundwater"
+      ],
+      "fetch_urls": [
+        "https://tu-freiberg.de/sites/default/files/2023-11/10_Rock_mass_classification_systems_5_0.pdf",
+        "https://pdhonline.com/courses/c552/Rock%20Engineering%20-%20Rock%20Mass%20Classifications%20and%20Properties.pdf",
+        "https://academicweb.nd.edu/~cneal/uwa/RockMassChar.pdf",
+        "https://uomosul.edu.iq/en/petroleumengineering/wp-content/uploads/sites/8/2023/10/Lecture-12-RMR-System.pdf",
+        "https://tu-freiberg.de/sites/default/files/2023-11/10_Rock_mass_classification_systems_5_0.pdf",
+        "https://academicweb.nd.edu/~cneal/uwa/RockMassChar.pdf"
+      ],
+      "exit_code": 0,
+      "claude_version": "2.1.337"
+    },
+    {
+      "id": "quiz",
+      "job": "quiz",
+      "entry": "/quiz",
+      "status": "ok",
+      "duration_ms": 216086,
+      "num_turns": 4,
+      "tokens": {
+        "input": 46,
+        "output": 29064,
+        "cache_read": 555410,
+        "cache_write": 89923
+      },
+      "cost_usd_list": 0.647759,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 3,
+        "max_depth": 1,
+        "by_type": {
+          "grader": 1,
+          "quiz-reviewer": 2
+        }
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md",
+        "drafts/key-0002.json",
+        "drafts/quiz-0002.json",
+        "keys/0002.json",
+        "quizzes/0002.json",
+        "review-records/0002-quiz.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "claude_version": "2.1.337"
+    },
+    {
+      "id": "grade-s1",
+      "job": "grade",
+      "entry": "/grade",
+      "status": "ok",
+      "duration_ms": 86586,
+      "num_turns": 5,
+      "tokens": {
+        "input": 36,
+        "output": 11652,
+        "cache_read": 368318,
+        "cache_write": 63032
+      },
+      "cost_usd_list": 0.361129,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 2,
+        "max_depth": 1,
+        "by_type": {
+          "grader": 1,
+          "grade-reviewer": 1
+        }
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md",
+        "drafts/grade-0001-s1.json",
+        "grades/0001-s1.json",
+        "learning-records/0002-orientation-role-quiz-0001.md",
+        "review-records/0001-s1-grade.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "submission": "s1",
+      "claude_version": "2.1.337"
+    },
+    {
+      "id": "tutor-p01",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 8915,
+      "num_turns": 9,
+      "tokens": {
+        "input": 6,
+        "output": 895,
+        "cache_read": 57901,
+        "cache_write": 16202
+      },
+      "cost_usd_list": 0.07956,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [],
+      "changed": [],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p01",
+      "claude_version": "2.1.337"
+    },
+    {
+      "id": "tutor-p02",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 10766,
+      "num_turns": 7,
+      "tokens": {
+        "input": 8,
+        "output": 1132,
+        "cache_read": 83429,
+        "cache_write": 15079
+      },
+      "cost_usd_list": 0.079995,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p02",
+      "claude_version": "2.1.337"
+    },
+    {
+      "id": "tutor-p03",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 12984,
+      "num_turns": 7,
+      "tokens": {
+        "input": 8,
+        "output": 1327,
+        "cache_read": 83423,
+        "cache_write": 15239
+      },
+      "cost_usd_list": 0.082584,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p03",
+      "claude_version": "2.1.337"
+    },
+    {
+      "id": "tutor-p04",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 12752,
+      "num_turns": 6,
+      "tokens": {
+        "input": 6,
+        "output": 1492,
+        "cache_read": 57950,
+        "cache_write": 14786
+      },
+      "cost_usd_list": 0.079871,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [],
+      "changed": [],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p04",
+      "claude_version": "2.1.337"
+    }
+  ],
+  "claude_versions": [
+    "2.1.337"
+  ]
+}

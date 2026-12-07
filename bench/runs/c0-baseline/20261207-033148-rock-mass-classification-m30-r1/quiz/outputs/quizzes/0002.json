@@ -1,0 +1,73 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Reading an RMR89 value: rock-mass class and quality",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A tunnel section has a final RMR89 value of 68, after the orientation adjustment. Which rock-mass class and quality description applies?",
+      "options": [
+        {"id": "a", "text": "Class I, very good rock"},
+        {"id": "b", "text": "Class II, good rock"},
+        {"id": "c", "text": "Class III, fair rock"},
+        {"id": "d", "text": "Class IV, poor rock"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "For a tunnel, the five basic RMR89 ratings add up to a basic RMR of 63. The discontinuity orientation is unfavourable, which gives an adjustment of -10. Which class and quality describe the rock mass for the tunnel?",
+      "options": [
+        {"id": "a", "text": "Class II, good rock"},
+        {"id": "b", "text": "Class IV, poor rock"},
+        {"id": "c", "text": "Class III, fair rock"},
+        {"id": "d", "text": "Class I, very good rock"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In the RMR89 system, what quality description goes with a Class IV rock mass (final RMR of 21 to 40)? Answer in one or two words."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A weak, heavily jointed rock mass has a final RMR89 value of 15. Which class and quality description is correct?",
+      "options": [
+        {"id": "a", "text": "Class IV, poor rock"},
+        {"id": "b", "text": "Class II, good rock"},
+        {"id": "c", "text": "Class I, very good rock"},
+        {"id": "d", "text": "Class V, very poor rock"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Two tunnel sections have final RMR89 values: section A is 75 and section B is 45. Which statement assigns both classes correctly?",
+      "options": [
+        {"id": "a", "text": "A is Class I, very good; B is Class II, good."},
+        {"id": "b", "text": "A is Class III, fair; B is Class IV, poor."},
+        {"id": "c", "text": "A is Class II, good; B is Class III, fair."},
+        {"id": "d", "text": "A is Class II, good; B is Class IV, poor."}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A tunnel section has a basic RMR of 66. Its discontinuity orientation is very unfavourable, which gives an adjustment of -12. Which final RMR89 value, class and quality is correct?",
+      "options": [
+        {"id": "a", "text": "54, Class III, fair rock"},
+        {"id": "b", "text": "66, Class II, good rock"},
+        {"id": "c", "text": "78, Class II, good rock"},
+        {"id": "d", "text": "54, Class IV, poor rock"}
+      ]
+    }
+  ]
+}

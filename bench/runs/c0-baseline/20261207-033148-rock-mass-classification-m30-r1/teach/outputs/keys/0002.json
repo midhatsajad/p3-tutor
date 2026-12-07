@@ -1,0 +1,39 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": 17,
+      "tolerance": 0.5,
+      "rationale": "UCS 30 MPa (25-50) = 4; RQD 40% (25-50) = 8; spacing 100 mm (60-200) = 8; condition = 5; inflow 30 L/min per 10 m (25-125) = 4. Basic RMR = 29. Tunnel, Very unfavourable = -12, so final RMR = 17. An answer of 29 omits the orientation adjustment (M1); 41 adds it as a positive number (M2)."
+    },
+    {
+      "id": "q2",
+      "answer": "d",
+      "rationale": "Final RMR = 66 - 10 = 56, which lies in 41-60: class III, Fair. Class II is the class of the basic RMR of 66.",
+      "distractors": {"a": "M1", "b": "M2"}
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "The five basic ratings are summed first to give the basic RMR, then the orientation adjustment (zero or negative) is applied to give the final RMR. Treating orientation as a sixth rating in the sum shows M1; adding it as a bonus shows M2.",
+      "distractors": {"a": "M1", "d": "M2"}
+    },
+    {
+      "id": "q4",
+      "answer": 20,
+      "tolerance": 0.5,
+      "rationale": "UCS 0.8 MPa (<1) = 0; RQD 20% (<25) = 5; spacing 50 mm (<60) = 5; condition = 10; flowing water = 0. Basic RMR = 20."
+    },
+    {
+      "id": "q5",
+      "answer": "The basic RMR is the same, but the orientation adjustment depends on the application: foundations have larger penalties than tunnels.",
+      "accepted": [
+        "The orientation adjustment differs between tunnels and foundations, while the basic RMR stays the same.",
+        "Orientation is applied after the sum and its adjustment values depend on the application, so the final RMR differs.",
+        "Because orientation adjustment is application-specific (tunnel vs foundation values)."
+      ],
+      "rationale": "The five basic ratings describe the rock mass, so they are the same. The orientation adjustment is chosen for the application (tunnels 0 to -12, foundations 0 to -25), so the final RMR differs. An answer that says the five basic ratings change shows M1, mixing orientation into the rock mass description."
+    }
+  ]
+}

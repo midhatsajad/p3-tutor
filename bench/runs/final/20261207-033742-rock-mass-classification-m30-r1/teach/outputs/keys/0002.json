@@ -1,0 +1,35 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": 64,
+      "tolerance": 0,
+      "rationale": "UCS 120 MPa is in 100-250 (12); RQD 80% is in 75-90 (17); spacing 0.4 m is in 0.2-0.6 m (10); slightly rough, under 1 mm, highly weathered is 20; damp is 10. Basic RMR = 12 + 17 + 10 + 20 + 10 = 69. Fair orientation for a tunnel is -5, so the final is 64. An answer of 69 skips the adjustment (M3); 74 adds it (M1)."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "Unfavourable is -10 for tunnels, applied after the sum: 60 - 10 = 50.",
+      "distractors": {"a": "M1", "c": "M3", "d": "M4"}
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "UCS is intact rock strength, one of the five rated and summed parameters. Orientation is the geometry of the joints relative to the drive, and it is a separate adjustment applied after the basic sum.",
+      "distractors": {"a": "M1", "b": "M2", "c": "M2"}
+    },
+    {
+      "id": "q4",
+      "answer": 20,
+      "tolerance": 0,
+      "rationale": "UCS 15 MPa is in 5-25 (2); RQD 40% is in 25-50 (8); spacing 0.1 m is in 0.06-0.2 m (8); slickensided walls are 10; dripping is 4. Basic RMR = 2 + 8 + 8 + 10 + 4 = 32. Very unfavourable for a tunnel is -12, so the final is 20 (class V). An answer of 32 skips the adjustment (M3)."
+    },
+    {
+      "id": "q5",
+      "answer": "56, class III",
+      "accepted": ["56 class III", "56, III", "56 III", "56, class 3", "class III, 56", "56 (class III)", "56, fair rock", "56 and class III"],
+      "rationale": "Perpendicular to strike, driven against a dip of 20-45 degrees, is unfavourable, -10. Final = 66 - 10 = 56, in the 41-60 band: class III (fair rock). An answer of 76 or class II adds the adjustment (M1); 66 skips it (M3); 61 (class II) uses the against-dip 45-90 row, -5 (M4)."
+    }
+  ]
+}

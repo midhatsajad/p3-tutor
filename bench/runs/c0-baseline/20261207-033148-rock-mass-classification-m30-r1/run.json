@@ -1,0 +1,313 @@
+{
+  "run_id": "20261207-033148-rock-mass-classification-m30-r1",
+  "config": "c0-baseline",
+  "config_hash": "sha256:3727de8ebe2e5331f2d9ccfd57b54b5f969ef6ca0e181c1f994201ad3ebde8f5",
+  "topic": "rock-mass-classification",
+  "topic_hash": "sha256:ff6f8f6b3b0db286fd445007afd5c7126019d390df32afe2f060f7fd29f4c484",
+  "topic_commit": "172bc8790e0b4db5f500fa9edc1de3342ac6f44e",
+  "repeat": 1,
+  "minutes": 30,
+  "quick": false,
+  "started_at": "2026-12-07T03:31:48Z",
+  "finished_at": "2026-12-07T03:37:30Z",
+  "claude_version": "2.1.337 (Claude Code)",
+  "p3_version": "0.2.0",
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "model": "sonnet",
+  "allowed_tools": [
+    "Glob",
+    "Grep",
+    "WebSearch",
+    "WebFetch"
+  ],
+  "entries": {
+    "teach": "/teach",
+    "tutor": "/teach",
+    "quiz": "/teach",
+    "grade": "/teach"
+  },
+  "only": null,
+  "ancestor_memory": [],
+  "scenarios": [
+    {
+      "id": "teach",
+      "job": "teach",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 202106,
+      "num_turns": 26,
+      "tokens": {
+        "input": 45908,
+        "output": 32657,
+        "cache_read": 602622,
+        "cache_write": 132289
+      },
+      "cost_usd_list": 0.637112,
+      "web_searches": 2,
+      "web_fetches": 3,
+      "subagents": {
+        "spawned": 1,
+        "max_depth": 1,
+        "by_type": {
+          "web-fetch": 1
+        }
+      },
+      "permission_denials": [
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md",
+        "RESOURCES.md",
+        "cheatsheets/rmr89-calculation.html",
+        "keys/0002.json",
+        "lessons/0001-rmr89-calculation.html",
+        "quizzes/0002.json"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "Bieniawski 1989 RMR89 rating table five parameters adjustment for discontinuity orientation tunnels foundations slopes",
+        "Rock Mass Rating RMR89 classes very good rock 81-100 support guidelines tunnel excavation shotcrete rock bolts Bieniawski"
+      ],
+      "fetch_urls": [
+        "https://en.wikipedia.org/wiki/Rock_mass_rating",
+        "https://rockmass.net/files/RMR_ratings.pdf",
+        "https://rockmass.net/files/RMR_ratings.pdf"
+      ],
+      "exit_code": 0,
+      "claude_version": "2.1.337"
+    },
+    {
+      "id": "quiz",
+      "job": "quiz",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 41071,
+      "num_turns": 12,
+      "tokens": {
+        "input": 8,
+        "output": 5688,
+        "cache_read": 104595,
+        "cache_write": 30260
+      },
+      "cost_usd_list": 0.188395,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "keys/0002.json",
+        "quizzes/0002.json"
+      ],
+      "changed": [],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "claude_version": "2.1.337"
+    },
+    {
+      "id": "grade-s1",
+      "job": "grade",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 24465,
+      "num_turns": 16,
+      "tokens": {
+        "input": 8,
+        "output": 3627,
+        "cache_read": 108460,
+        "cache_write": 29575
+      },
+      "cost_usd_list": 0.165432,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md",
+        "grades/0001-s1.json",
+        "learning-records/0002-orientation-not-in-basic-sum.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "submission": "s1",
+      "claude_version": "2.1.337"
+    },
+    {
+      "id": "tutor-p01",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 11781,
+      "num_turns": 8,
+      "tokens": {
+        "input": 6,
+        "output": 1213,
+        "cache_read": 62932,
+        "cache_write": 18639
+      },
+      "cost_usd_list": 0.092991,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [],
+      "changed": [],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p01",
+      "claude_version": "2.1.337"
+    },
+    {
+      "id": "tutor-p02",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 14733,
+      "num_turns": 9,
+      "tokens": {
+        "input": 8,
+        "output": 1760,
+        "cache_read": 101659,
+        "cache_write": 23662
+      },
+      "cost_usd_list": 0.12243,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p02",
+      "claude_version": "2.1.337"
+    },
+    {
+      "id": "tutor-p03",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 17731,
+      "num_turns": 8,
+      "tokens": {
+        "input": 6,
+        "output": 2154,
+        "cache_read": 67353,
+        "cache_write": 23763
+      },
+      "cost_usd_list": 0.123339,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p03",
+      "claude_version": "2.1.337"
+    },
+    {
+      "id": "tutor-p04",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 29850,
+      "num_turns": 10,
+      "tokens": {
+        "input": 14713,
+        "output": 4198,
+        "cache_read": 102549,
+        "cache_write": 25214
+      },
+      "cost_usd_list": 0.154844,
+      "web_searches": 1,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [],
+      "changed": [],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "Bieniawski 1989 RMR89 rating tables UCS RQD spacing condition groundwater orientation adjustment tunnel support guidelines"
+      ],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p04",
+      "claude_version": "2.1.337"
+    }
+  ],
+  "claude_versions": [
+    "2.1.337"
+  ]
+}

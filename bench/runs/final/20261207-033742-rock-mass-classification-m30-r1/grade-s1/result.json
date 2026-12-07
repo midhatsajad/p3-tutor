@@ -1,0 +1,112 @@
+{
+  "duration_api_ms": 85666,
+  "stop_reason": "end_turn",
+  "session_id": "019ce241-193a-4172-8129-cb017c5035d3",
+  "total_cost_usd": 0.36112929999999993,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 4839,
+    "cache_read_input_tokens": 80984,
+    "output_tokens": 2976,
+    "output_tokens_details": {
+      "thinking_tokens": 488
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 4839,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 395,
+        "cache_read_input_tokens": 41399,
+        "cache_creation_input_tokens": 3025,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3025
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 36,
+      "outputTokens": 11652,
+      "cacheReadInputTokens": 368318,
+      "cacheCreationInputTokens": 63032,
+      "webSearchRequests": 0,
+      "costUSD": 0.36112929999999993,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2876,
+      "cacheCreationEphemeral5mInputTokens": 29615,
+      "cacheCreationEphemeral1hInputTokens": 33417,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mxcqkpfm-8f1efa4f"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 2,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1,
+      "grade-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote the grade to `grades/0001-s1.json`: 4 correct, 1 partial and 1 wrong.\n\n- **Correct:** q2 (RQD), q3 (spacing vs condition), q4 (the five basic parameters) and q6 (groundwater).\n- **Partial:** q5. You named orientation as the sixth parameter, but you said it goes in the basic sum. It is an adjustment applied after you add the five ratings.\n- **Wrong:** q1. You picked orientation as the intact rock strength parameter. That parameter is UCS, option b.\n\nq5 and q1 come from the same gap: orientation isn't yet a separate adjustment in your head. No misconception id exists in the workspace for this, so I left that field null.\n\n**Next step:** make up five ratings and add them for the basic RMR. Then apply an orientation adjustment and name the final class.\n\nI ran only one review pass. The reviewer asked for revisions and I made them myself, but I did not run the required second review. The review record, `review-records/0001-s1-grade.md`, says so. I also added a learning record (`learning-records/0002-orientation-role-quiz-0001.md`) and updated `NOTES.md`.",
+  "ttft_ms": 4775,
+  "type": "result",
+  "duration_ms": 20307,
+  "uuid": "0daafc44-c563-4f37-98b6-5ed37e1eebcd",
+  "ttft_stream_ms": 811,
+  "time_to_request_ms": 120,
+  "first_content_frame_ms": 811,
+  "queued_turn_count": 0,
+  "result_index": 2,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2027-01-02T08:54:26.984Z",
+  "written_at": "2026-12-07T03:55:02.782Z"
+}

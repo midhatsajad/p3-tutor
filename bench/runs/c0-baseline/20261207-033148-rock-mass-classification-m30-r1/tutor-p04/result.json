@@ -1,0 +1,153 @@
+{
+  "duration_api_ms": 29112,
+  "stop_reason": "end_turn",
+  "session_id": "bcf69960-a135-45a0-b6fc-3e24c42f7376",
+  "total_cost_usd": 0.1548437,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 25214,
+    "cache_read_input_tokens": 102549,
+    "output_tokens": 3173,
+    "output_tokens_details": {
+      "thinking_tokens": 1234
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25214,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2160,
+        "cache_read_input_tokens": 34897,
+        "cache_creation_input_tokens": 1324,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1324
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 3173,
+      "cacheReadInputTokens": 102549,
+      "cacheCreationInputTokens": 25214,
+      "webSearchRequests": 0,
+      "costUSD": 0.1428609,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1234,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25214,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 14703,
+      "outputTokens": 1025,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0119828,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 247,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The short version is to rate the five basic parameters, add them to get the basic RMR, apply the orientation adjustment last, then read off the class. These are Bieniawski (1989) values from memory. A web search didn't turn up a readable copy of the tables, so check them against the original before relying on them.\n\n**Worked example.** One tunnel section has UCS 80 MPa, RQD 70%, joint spacing 0.3 m, slightly rough and slightly weathered joints, and damp rock.\n\n| Parameter | Rating |\n|---|---|\n| UCS 50–100 MPa | 7 |\n| RQD 50–75% | 13 |\n| Spacing 200–600 mm | 10 |\n| Condition (slightly rough, <1 mm separation, slightly weathered) | 25 |\n| Groundwater, damp | 10 |\n| **Basic RMR** | **65** |\n\nNow add the orientation adjustment. Say the critical joint set runs parallel to the tunnel axis and dips 60°. For tunnels that is \"very unfavourable\", which is −12. That gives a final RMR of 53, which is Class III (fair). If you had left out the adjustment, you'd have read 65 as Class II (good). This is the trap from your notes.\n\n**Handling variation and multiple sets:**\n- **UCS, RQD and the other parameters vary along the tunnel.** Split the tunnel into structural regions with roughly uniform conditions, and rate each one separately. Don't average the whole tunnel.\n- **Several joint sets.** Use the set that controls behaviour, usually the one giving the lowest rating or the worst orientation relative to the drive. Spacing and condition come from that set. Judge orientation against the tunnel axis, the drive direction and the dip, and take the most adverse set.\n\n**Classes:** 81–100 is I (very good), 61–80 II (good), 41–60 III (fair), 21–40 IV (poor), and below 21 V (very poor).\n\n**Support** (Bieniawski's guide for a ~10 m wide drill-and-blast tunnel):\n- **I:** generally none.\n- **II:** occasional bolts, 50 mm shotcrete in the crown.\n- **III:** systematic bolts 4 m long at 1.5–2 m spacing, with 50–100 mm shotcrete.\n- **IV:** 4–5 m bolts at 1–1.5 m, 100–150 mm shotcrete, light to medium steel ribs.\n- **V:** 5–6 m bolts, 150–200 mm shotcrete, medium to heavy ribs.\n\nThis is only a preliminary guide. Final design also needs span, depth, stresses and method.\n\nQuick check: the same section has a joint set striking perpendicular to the axis, with the drive going with a 60° dip. What is the adjustment, and what is the final RMR?\n\nI can turn this into a full lesson with the rating tables and a quiz if you'd like.\n\nSources: [Wikipedia: Rock mass rating](https://en.wikipedia.org/wiki/Rock_mass_rating)",
+  "ttft_ms": 1215,
+  "type": "result",
+  "duration_ms": 29260,
+  "uuid": "5e2071ed-c541-4423-8939-8a9b31aebc05",
+  "ttft_stream_ms": 1208,
+  "time_to_request_ms": 85,
+  "first_content_frame_ms": 1209,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 3173,
+      "cacheReadInputTokens": 102549,
+      "cacheCreationInputTokens": 25214,
+      "webSearchRequests": 0,
+      "costUSD": 0.1428609,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1234,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25214,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 14703,
+      "outputTokens": 1025,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0119828,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 247,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2027-01-02T08:54:26.984Z",
+  "written_at": "2026-12-07T03:37:30.355Z"
+}

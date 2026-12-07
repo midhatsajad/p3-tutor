@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "RMR89 Class II covers 61 to 80 and is described as good rock, so 72 is Class II. Class I or Class III shows shifted class ranges (M4); Class II with the wrong descriptor shows misremembered descriptors (M4).",
+      "distractors": {"a": "M4", "c": "M4", "d": "M4"}
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "Final RMR = basic 63 + adjustment (-12) = 51, which is Class III (41 to 60), fair rock; the class comes from the final value. Reading 63 ignores the adjustment (M1); adding 12 is a sign error (M3); subtracting twice is a double-counting slip with no id.",
+      "distractors": {"a": "M1", "b": "M3"}
+    },
+    {
+      "id": "q3",
+      "answer": "Class III, fair rock",
+      "accepted": ["class 3, fair rock", "III, fair", "class III fair", "class 3 fair", "Class III (fair)", "Class III - fair rock", "class III, fair", "Class 3 - fair", "fair rock, class III", "III fair rock", "Class III, fair"],
+      "rationale": "Class III spans 41 to 60 and is described as fair rock, so 41 is Class III. An answer of Class IV, poor shows shifted ranges (M4)."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "Higher RMR89 means better rock and so a longer stand-up time: 75 (Class II, good) beats 45 (Class III, fair). Choosing B because of its higher class number shows reversed class numbering (M2); because fair rock is more ductile shows M5; swapping the classes of the two values shows shifted ranges (M4).",
+      "distractors": {"b": "M2", "c": "M5", "d": "M4"}
+    },
+    {
+      "id": "q5",
+      "answer": 1,
+      "tolerance": 0.1,
+      "rationale": "Basic 64 is Class II (61 to 80), but the final RMR is 64 - 5 = 59, which is Class III (41 to 60): one class lower. An answer of 0 means the class was read from the basic RMR (M1)."
+    },
+    {
+      "id": "q6",
+      "answer": "79, Class II, good rock",
+      "accepted": ["79, class 2, good rock", "79 class II good", "RMR 79, Class II, good rock", "79; Class II; good", "final RMR 79, class II, good", "79, Class II (good)", "79 - Class II - good rock"],
+      "rationale": "Basic RMR = 12 + 17 + 20 + 25 + 10 = 84. Final RMR = 84 - 5 = 79, which is Class II (61 to 80), good rock. Reading the class from 84 gives Class I, very good (M1); 89 shows the sign error (M3)."
+    }
+  ]
+}

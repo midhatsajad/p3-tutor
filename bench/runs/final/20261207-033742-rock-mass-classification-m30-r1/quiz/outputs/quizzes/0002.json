@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Reading an RMR89 value: class and rock-mass quality",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A tunnel reach has a final RMR89 value of 72, already including the discontinuity-orientation adjustment. Which rock-mass class and quality description applies?",
+      "options": [
+        {"id": "a", "text": "Class I, very good rock"},
+        {"id": "b", "text": "Class II, good rock"},
+        {"id": "c", "text": "Class III, fair rock"},
+        {"id": "d", "text": "Class II, very good rock"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "For a tunnel reach, the sum of the five basic parameter ratings (basic RMR89) is 63. The discontinuity-orientation adjustment for the tunnel drive is -12 (very unfavourable). Which class and reasoning is correct?",
+      "options": [
+        {"id": "a", "text": "Class II, good rock: the class is read from the basic RMR of 63"},
+        {"id": "b", "text": "Class II, good rock: the 12 is added to the basic RMR, giving 75"},
+        {"id": "c", "text": "Class III, fair rock: the class is read from the final RMR of 51"},
+        {"id": "d", "text": "Class IV, poor rock: the 12 is subtracted twice, giving a value of 39"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A rock mass has a final RMR89 value of 41. State its class number and its quality description."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Reach A has a final RMR89 of 75 and reach B has a final RMR89 of 45. Stand-up time is how long an unsupported tunnel span stays stable. Which reach is expected to have the longer stand-up time, and why?",
+      "options": [
+        {"id": "a", "text": "Reach A, because a higher RMR89 means better rock"},
+        {"id": "b", "text": "Reach B, because a higher class number means better rock"},
+        {"id": "c", "text": "Reach B, because fair rock is more ductile and so holds load longer"},
+        {"id": "d", "text": "Reach B, because 45 lies in Class II and 75 lies in Class III"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A reach has a basic RMR89 of 64 and an orientation adjustment of -5. By how many rock-mass classes does the class of the final RMR89 differ from the class the basic RMR89 alone would give (for example, Class I and Class III differ by 2)?",
+      "unit": "classes"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O3",
+      "stem": "The five basic RMR89 parameter ratings for a reach are: intact strength 12, RQD 17, spacing 20, discontinuity condition 25, groundwater 10. The orientation adjustment is -5. State the final RMR89, the class number and the quality description."
+    }
+  ]
+}

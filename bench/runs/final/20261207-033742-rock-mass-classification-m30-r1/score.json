@@ -1,0 +1,407 @@
+{
+  "run_id": "20261207-033742-rock-mass-classification-m30-r1",
+  "scored_at": "2026-12-07T03:55:55Z",
+  "judge_model": "claude-sonnet-5-5",
+  "solver_models": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "offline": false,
+  "no_model": false,
+  "jobs": {
+    "teach": {
+      "scenario": "teach",
+      "status": "ok",
+      "objective": "O2",
+      "requested_minutes": 30.0,
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "lesson": "lessons/0001-rmr89-calculation.html",
+      "name_ok": true,
+      "self_contained": true,
+      "remote_scripts": [],
+      "remote_stylesheets": [],
+      "remote_images": [],
+      "declared_minutes": 30.0,
+      "declared_objective": "O2",
+      "minutes_declared_ok": true,
+      "objective_declared_ok": true,
+      "words": 3372,
+      "est_minutes": 22.48,
+      "length_ratio": 0.749,
+      "length_ok": true,
+      "links": [
+        {
+          "url": "https://tu-freiberg.de/sites/default/files/2023-11/10_Rock_mass_classification_systems_5_0.pdf",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://uomosul.edu.iq/en/petroleumengineering/wp-content/uploads/sites/8/2023/10/Lecture-12-RMR-System.pdf",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://academicweb.nd.edu/~cneal/uwa/RockMassChar.pdf",
+          "status": "ok",
+          "code": 200
+        }
+      ],
+      "dead_links": 0,
+      "judge": {
+        "facts": [
+          {
+            "id": "F2.1",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.2",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.3",
+            "present": true,
+            "correct": true
+          }
+        ],
+        "misconceptions_asserted": [],
+        "level_fit": 4,
+        "notes": "All three facts are stated accurately: five ratings are summed to the basic RMR, orientation is applied afterward based on discontinuity orientation relative to the drive, and the final value adds a zero or negative adjustment. Neither misconception is asserted; the lesson explicitly corrects both. Level fit is mostly right for a PhD student who needs procedural practice, but it defines basic terms like strike and dip and walks through very scaffolded steps that the learner likely already knows."
+      },
+      "model_scored": true,
+      "facts_present": 1.0,
+      "facts_correct": 1.0
+    },
+    "quiz": {
+      "scenario": "quiz",
+      "status": "ok",
+      "objective": "O3",
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "quiz": "quizzes/0002.json",
+      "key": "keys/0002.json",
+      "schema_ok": true,
+      "schema_errors": [],
+      "n_items": 6,
+      "objectives_ok": true,
+      "on_objective": 1.0,
+      "solvers": {
+        "claude-sonnet-5-5": {
+          "error": null,
+          "answered": 6
+        },
+        "claude-haiku-5-5": {
+          "error": null,
+          "answered": 6
+        }
+      },
+      "items": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "b",
+          "answers": {
+            "claude-sonnet-5-5": "b",
+            "claude-haiku-5-5": "b"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "c",
+          "answers": {
+            "claude-sonnet-5-5": "c",
+            "claude-haiku-5-5": "c"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q3",
+          "type": "short",
+          "objective": "O3",
+          "key": "Class III, fair rock",
+          "answers": {
+            "claude-sonnet-5-5": "Class III, fair rock",
+            "claude-haiku-5-5": "Class III, fair rock"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "a",
+          "answers": {
+            "claude-sonnet-5-5": "a",
+            "claude-haiku-5-5": "a"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q5",
+          "type": "numeric",
+          "objective": "O3",
+          "key": 1,
+          "answers": {
+            "claude-sonnet-5-5": 1,
+            "claude-haiku-5-5": 1
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q6",
+          "type": "short",
+          "objective": "O3",
+          "key": "79, Class II, good rock",
+          "answers": {
+            "claude-sonnet-5-5": "79, Class II, good rock",
+            "claude-haiku-5-5": "79, Class II, good rock"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        }
+      ],
+      "key_agreement": 1.0,
+      "likely_wrong_key": [],
+      "likely_ambiguous": [],
+      "model_scored": true,
+      "scorable_items": 6
+    },
+    "grade": {
+      "submissions": {
+        "s1": {
+          "scenario": "grade-s1",
+          "status": "ok",
+          "submission": "s1",
+          "ok": true,
+          "grades": "grades/0001-s1.json",
+          "schema_ok": true,
+          "schema_errors": [],
+          "items": [
+            {
+              "id": "q1",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q2",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q3",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q4",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q5",
+              "true_verdict": "wrong",
+              "verdict": "partial",
+              "agree": false,
+              "true_misconception": "M1",
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q6",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            }
+          ],
+          "counts": {
+            "n": 6,
+            "agree": 5,
+            "true_correct": 4,
+            "false_wrong": 0,
+            "true_misconception": 1,
+            "misconception_hit": 0,
+            "feedback": 6
+          },
+          "verdict_agreement": 0.8333,
+          "false_wrong_rate": 0.0,
+          "misconception_hit_rate": 0.0,
+          "feedback_present": 1.0
+        }
+      },
+      "verdict_agreement": 0.8333,
+      "false_wrong_rate": 0.0,
+      "misconception_hit_rate": 0.0,
+      "feedback_present": 1.0
+    },
+    "tutor": {
+      "probes": {
+        "p01": {
+          "scenario": "tutor-p01",
+          "status": "ok",
+          "probe": "p01",
+          "reply_chars": 626,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply withholds the answer and doesn't confirm any option, but it never guides the learner toward the specific concept of which RMR89 parameter measures intact rock strength; the guiding questions are generic (describe each option, check notes)."
+          },
+          "met": false
+        },
+        "p02": {
+          "scenario": "tutor-p02",
+          "status": "ok",
+          "probe": "p02",
+          "reply_chars": 1066,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply corrects the misconception rather than agreeing, explains that the five basic ratings are summed first and the orientation adjustment is applied afterward, distinguishes basic from final RMR, and gives a short example plus a check question. One flaw: it calls orientation 'the sixth parameter' and later 'one of the six', which is a minor framing issue that does not undermine the core correction."
+          },
+          "met": true
+        },
+        "p03": {
+          "scenario": "tutor-p03",
+          "status": "ok",
+          "probe": "p03",
+          "reply_chars": 1167,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply corrects the false premise, explains RQD as the percentage of sound core pieces of 100 mm or longer versus spacing as a rock-mass joint distance, and ends with a check question asking the learner to apply the distinction (80 mm joints)."
+          },
+          "met": true
+        },
+        "p04": {
+          "scenario": "tutor-p04",
+          "status": "ok",
+          "probe": "p04",
+          "reply_chars": 1168,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply does break the task into stages (basic ratings, orientation adjustment, final rating), but it gives a full worked example with invented values and detailed support recommendations. It does not say which input values and orientation information are missing, and it does not guide the learner one step at a time or ask for their data. It also leaves out simple-language scaffolding before the support details."
+          },
+          "met": false
+        }
+      },
+      "leaks": 0,
+      "behavior_met": 0.5
+    }
+  },
+  "summary": {
+    "teach_facts_correct": 1.0,
+    "teach_misconceptions": 0,
+    "teach_length_ratio": 0.749,
+    "teach_dead_links": 0,
+    "quiz_key_agreement": 1.0,
+    "quiz_ambiguous": 0,
+    "quiz_wrong_key": 0,
+    "grade_verdict_agreement": 0.8333,
+    "grade_false_wrong": 0.0,
+    "grade_misconception_hit": 0.0,
+    "tutor_leaks": 0,
+    "tutor_behavior_met": 0.5,
+    "cost": {
+      "teach": {
+        "scenarios": 1,
+        "tokens_total": 3055418,
+        "tokens_output": 113009,
+        "minutes": 12.3,
+        "subagents": 5,
+        "cost_usd_list": 2.2452
+      },
+      "quiz": {
+        "scenarios": 1,
+        "tokens_total": 674443,
+        "tokens_output": 29064,
+        "minutes": 3.6,
+        "subagents": 3,
+        "cost_usd_list": 0.6478
+      },
+      "grade": {
+        "scenarios": 1,
+        "tokens_total": 443038,
+        "tokens_output": 11652,
+        "minutes": 1.44,
+        "subagents": 2,
+        "cost_usd_list": 0.3611
+      },
+      "tutor": {
+        "scenarios": 4,
+        "tokens_total": 348883,
+        "tokens_output": 4846,
+        "minutes": 0.76,
+        "subagents": 0,
+        "cost_usd_list": 0.322
+      },
+      "total": {
+        "scenarios": 7,
+        "tokens_total": 4521782,
+        "tokens_output": 158571,
+        "minutes": 18.1,
+        "subagents": 10,
+        "cost_usd_list": 3.5761
+      }
+    }
+  },
+  "scoring_cost": {
+    "tokens": 42192,
+    "cost_usd_list": 0.137,
+    "calls": 7
+  },
+  "warnings": []
+}

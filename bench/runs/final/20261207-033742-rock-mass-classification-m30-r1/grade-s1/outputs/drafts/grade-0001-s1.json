@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "You picked discontinuity orientation, which describes how joints are aligned relative to the excavation. Intact rock strength is rated by UCS, option b. Both are easy to blur, but UCS is the material and orientation is the structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: RQD is the percentage of sound core pieces longer than 10 cm in a core run. It reflects jointing but is not the same as spacing."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. Spacing is the distance between joints, and condition covers surface characteristics. Your roughness and weathering examples fit; persistence, aperture and infilling belong there too."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, all five are there, and orientation is rightly left out of this sum. Keeping that separation is the key to the basic RMR."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You named orientation correctly, but it is not in the basic sum. Add the five ratings first, then apply the orientation adjustment to that total. It works like a geotechnical correction factor: you compute the ground's base rating, then adjust it for how joints dip relative to the tunnel drive."
+    },
+    {
+      "id": "q6",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: groundwater rates the water conditions in the rock mass and its joints, from dry through flowing, matching the RMR89 descriptions."
+    }
+  ],
+  "summary": "You have the five basic parameters down, and you separate spacing from condition and know what RQD and groundwater measure. The pattern to fix is where orientation sits: in q5 you put it inside the basic sum, and in q1 it was chosen for intact rock strength. Next step: write the six parameters as two lines, five added into basic RMR, then orientation adjusting it into the final RMR."
+}

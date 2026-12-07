@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 11855,
+  "stop_reason": "end_turn",
+  "session_id": "7fb6d8e7-0145-4fc1-a2cf-6f9d4d2d7379",
+  "total_cost_usd": 0.079871,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 14786,
+    "cache_read_input_tokens": 57950,
+    "output_tokens": 1492,
+    "output_tokens_details": {
+      "thinking_tokens": 561
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14786,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1033,
+        "cache_read_input_tokens": 25414,
+        "cache_creation_input_tokens": 379,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 379
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1492,
+      "cacheReadInputTokens": 57950,
+      "cacheCreationInputTokens": 14786,
+      "webSearchRequests": 0,
+      "costUSD": 0.079871,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 561,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14786,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Rate each uniform zone of rock separately, then add the five basic ratings and apply one orientation adjustment at the end. Don't average the UCS, RQD and other inputs across zones.\n\n1. Basic RMR = UCS (0–15) + RQD (0–20) + spacing (0–20) + joint condition (0–30) + groundwater (0–15). For several joint sets, use the most critical set for spacing and condition.\n2. Orientation adjustment: judge each set against the tunnel axis and drive direction. Apply the worst case, from 0 (very favourable) to −12 (very unfavourable).\n3. Final RMR = basic − adjustment. The class runs from I (81–100) to V (<21).\n\nExample: UCS 7 + RQD 13 + spacing 10 + condition 20 + water 10 = 60. An unfavourable set (−10) gives a final RMR of 50, which is Class III, fair rock, instead of 60 at the top of Class III.\n\nSupport follows the final class. For a 10 m drill-and-blast tunnel, Class III suggests roughly 4 m bolts at 1.5–2 m spacing, mesh in the crown and 50–100 mm shotcrete. Class IV needs heavier bolting, 100–150 mm shotcrete and light-to-medium steel ribs. These are only preliminary guidelines.\n\nI can write a lesson with a full worked multi-zone example. Would you like that?",
+  "ttft_ms": 1517,
+  "type": "result",
+  "duration_ms": 12017,
+  "uuid": "0efbb79c-88fd-410a-944a-71ef8beeead4",
+  "ttft_stream_ms": 1001,
+  "time_to_request_ms": 67,
+  "first_content_frame_ms": 1001,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1492,
+      "cacheReadInputTokens": 57950,
+      "cacheCreationInputTokens": 14786,
+      "webSearchRequests": 0,
+      "costUSD": 0.079871,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 561,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 14786,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2027-01-02T08:54:26.984Z",
+  "written_at": "2026-12-07T03:55:48.361Z"
+}

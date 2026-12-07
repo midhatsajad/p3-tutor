@@ -1,0 +1,51 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "Calculating RMR89: ratings, sum and orientation adjustment",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "A tunnel rock mass has: UCS 30 MPa; RQD 40%; spacing 100 mm; discontinuity condition rating 5 (already summed from its sub-ratings); inflow of 30 litres/min per 10 m of tunnel. The joint orientation is Very unfavourable for tunnels. Using Bieniawski's 1989 RMR tables, what is the final RMR (a whole number)?",
+      "unit": "RMR points"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "For a tunnel, the five basic ratings sum to 66 and the orientation is Unfavourable (adjustment of -10). Which rock mass class applies to the final RMR?",
+      "options": [
+        {"id": "a", "text": "Class II, Good rock"},
+        {"id": "b", "text": "Class I, Very good rock"},
+        {"id": "c", "text": "Class IV, Poor rock"},
+        {"id": "d", "text": "Class III, Fair rock"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "Which description gives the correct order of the RMR89 calculation?",
+      "options": [
+        {"id": "a", "text": "Add six ratings including orientation, then read the class"},
+        {"id": "b", "text": "Add the five basic ratings, then apply orientation adjustment"},
+        {"id": "c", "text": "Apply orientation adjustment first, then add five ratings"},
+        {"id": "d", "text": "Add the five ratings, then add orientation as bonus"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "A weak rock mass has: UCS 0.8 MPa; RQD 20%; spacing 50 mm; discontinuity condition rating 10 (already summed); flowing water. What is the basic RMR, before any orientation adjustment (a whole number)?",
+      "unit": "RMR points"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O2",
+      "stem": "The same rock mass has a basic RMR of 70. Why can its final RMR differ between a tunnel and a foundation built in it?"
+    }
+  ]
+}

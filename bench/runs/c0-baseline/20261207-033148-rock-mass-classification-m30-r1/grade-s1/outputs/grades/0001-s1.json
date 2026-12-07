@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "You picked discontinuity orientation, but that parameter is about how the joints are oriented relative to the excavation, not how strong the rock is. Intact rock strength is measured by the uniaxial compressive strength (UCS) of the rock material (answer b). A quick test: if the parameter is about the rock itself with no joints, it is UCS; if it is about joint direction and dip, it is orientation."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. RQD is the percentage of core run made up of sound pieces longer than 10 cm. Remember it reflects jointing indirectly and is not the same as joint spacing."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, and your wording is clear: spacing is the distance between joints, and condition is about the joint surfaces (roughness, weathering, and also persistence, aperture and infilling). Spacing is one rating; condition is a separate rating with its own sub-features."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: UCS, RQD, joint spacing, joint condition and groundwater are the five that add up to the basic RMR. Notice that orientation is not on your list. That is exactly the distinction to hold onto."
+    },
+    {
+      "id": "q5",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "You named the right parameter, discontinuity orientation, but placed it wrongly. It is not one of the five basic parameters, and it is not in the basic sum. You add the five ratings to get the basic RMR, then apply the orientation adjustment (a negative value from favourable to very unfavourable) to get the final RMR. This also contradicts your own q4 answer, which correctly listed only five parameters without orientation. Example: basic RMR 65 with a fair orientation adjustment of -5 gives a final RMR of 60."
+    },
+    {
+      "id": "q6",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: it assesses water in the rock mass, from completely dry through damp, wet and dripping to flowing. Good that you tied it to the joints. In the full RMR89 tables it is rated by inflow per 10 m of tunnel, the ratio of joint water pressure to major principal stress, or the general description."
+    }
+  ],
+  "summary": "You have the five basic parameters down (q4), and you can tell spacing from condition, RQD and groundwater. Two things to fix. First, the UCS parameter: it is the strength of the intact rock, not orientation (q1). Second, and most important, orientation is not in the basic sum. Add the five ratings to get the basic RMR, then apply the orientation adjustment to get the final RMR (q5). Next step: work one example by hand. Pick five ratings, sum them, then subtract an orientation adjustment, and label each number 'basic' or 'final'."
+}

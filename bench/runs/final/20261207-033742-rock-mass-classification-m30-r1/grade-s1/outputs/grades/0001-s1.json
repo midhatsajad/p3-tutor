@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "You picked orientation, which describes how joints dip relative to the tunnel. Intact rock strength is UCS, option b: it measures the material itself, while orientation is about structure and is a separate adjustment, not a strength measure."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: RQD is the percentage of sound core pieces longer than 10 cm in a core run. It reflects jointing, but it is not the same as spacing."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. Spacing is the distance between joints, and condition covers surface characteristics. Your roughness and weathering examples fit; persistence, aperture and infilling belong there too."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: UCS, RQD, spacing, condition and groundwater, with orientation rightly left out. Hold onto this list; it is what your q5 answer should have matched."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You named orientation, but put it in the basic sum, which contradicts your own q4 list (that one was right). It is tempting because it is the sixth item in the list. It rates joints against this specific tunnel's drive, not the rock mass itself, so it adjusts the total after the five are added."
+    },
+    {
+      "id": "q6",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: groundwater rates the water conditions in the rock mass and its joints, from dry through flowing, matching the RMR89 descriptions."
+    }
+  ],
+  "summary": "You have the five basic parameters down, and you separate spacing from condition and know what RQD and groundwater measure. The pattern to fix is the role of orientation: q5 put it inside the basic sum, and q1 mistook it for the intact-rock-strength parameter, so both come from not yet seeing it as a separate adjustment. Next step: make up five ratings, add them for the basic RMR, apply an orientation adjustment, and name the final class."
+}

@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "RMR89 classes: I = 81-100 very good, II = 61-80 good, III = 41-60 fair, IV = 21-40 poor, V = below 21 very poor. 68 falls in 61-80, so Class II, good rock (Bieniawski 1989).",
+      "distractors": {"a": "M2", "c": "M2"}
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "Final RMR = basic RMR + adjustment = 63 - 10 = 53, which is Class III, fair rock. Reading the class from the basic RMR of 63 gives Class II (M1).",
+      "distractors": {"a": "M1"}
+    },
+    {
+      "id": "q3",
+      "answer": "poor rock",
+      "accepted": ["poor", "poor rock mass", "Class IV is poor rock", "poor quality"],
+      "rationale": "Class IV (RMR 21-40) is poor rock. Class V (below 21) is very poor, and Class III (41-60) is fair."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "A final RMR below 21 is Class V, very poor rock. Class numbers rise as quality falls, so Class I (very good, 81-100) is the opposite end of the scale.",
+      "distractors": {"c": "M2"}
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "75 lies in 61-80 (Class II, good) and 45 lies in 41-60 (Class III, fair). Option d puts 45 in Class IV, which starts at 40 and below.",
+      "distractors": {"a": "M2", "b": "M2", "d": "M4"}
+    },
+    {
+      "id": "q6",
+      "answer": "a",
+      "rationale": "The adjustment is added as a negative number: 66 - 12 = 54, which is Class III, fair rock. Using 66 unadjusted gives Class II (M1); adding 12 to get 78 gives Class II (M3); 54 is not Class IV, which is 21-40.",
+      "distractors": {"b": "M1", "c": "M3", "d": "M4"}
+    }
+  ]
+}

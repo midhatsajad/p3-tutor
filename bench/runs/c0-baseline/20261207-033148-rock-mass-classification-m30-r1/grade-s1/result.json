@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 23522,
+  "stop_reason": "end_turn",
+  "session_id": "03e12061-40ac-49d0-83fc-a1e65ea325e9",
+  "total_cost_usd": 0.165432,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 29575,
+    "cache_read_input_tokens": 108460,
+    "output_tokens": 3627,
+    "output_tokens_details": {
+      "thinking_tokens": 178
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 29575,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 511,
+        "cache_read_input_tokens": 38248,
+        "cache_creation_input_tokens": 2334,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2334
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 3627,
+      "cacheReadInputTokens": 108460,
+      "cacheCreationInputTokens": 29575,
+      "webSearchRequests": 0,
+      "costUSD": 0.165432,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 178,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 29575,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 16,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded quiz 0001 and wrote the grades to `grades/0001-s1.json`. You got 4 of 6 right.\n\n| Item | Verdict | Notes |\n|---|---|---|\n| q1 | Wrong | You picked discontinuity orientation. Intact rock strength is the uniaxial compressive strength (UCS) of the rock material, which is option b. |\n| q2 | Correct | RQD is the percentage of the core run made up of sound pieces longer than 10 cm. |\n| q3 | Correct | Spacing is the distance between joints, and condition describes the joint surfaces. |\n| q4 | Correct | UCS, RQD, joint spacing, joint condition and groundwater are the five basic parameters. |\n| q5 | Wrong | Orientation is the sixth parameter, but it is not in the basic sum. You add the five ratings to get the basic RMR, then apply the orientation adjustment to get the final RMR. |\n| q6 | Correct | Groundwater covers water in the rock mass, from dry to flowing. |\n\nYour q5 answer contradicts your q4 list, which correctly left orientation out. That suggests the idea isn't settled yet. I also recorded this in `learning-records/0002-orientation-not-in-basic-sum.md` and in `NOTES.md`.\n\n**Next step:** work one example by hand. Pick five ratings and sum them, then apply an orientation adjustment. Label each number \"basic\" or \"final\". If you'd like, I can write a short lesson built on a step-by-step example like this.",
+  "ttft_ms": 1379,
+  "type": "result",
+  "duration_ms": 23685,
+  "uuid": "46d07265-fb0a-4dd6-a24a-4b87e6b425ac",
+  "ttft_stream_ms": 858,
+  "time_to_request_ms": 95,
+  "first_content_frame_ms": 858,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 3627,
+      "cacheReadInputTokens": 108460,
+      "cacheCreationInputTokens": 29575,
+      "webSearchRequests": 0,
+      "costUSD": 0.165432,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 178,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 29575,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2027-01-02T08:54:26.984Z",
+  "written_at": "2026-12-07T03:36:16.102Z"
+}

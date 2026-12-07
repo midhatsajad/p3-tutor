@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 12167,
+  "stop_reason": "end_turn",
+  "session_id": "9e5fa8cd-f2f6-4e9d-a13c-e10088bda4f7",
+  "total_cost_usd": 0.0825843,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 15239,
+    "cache_read_input_tokens": 83423,
+    "output_tokens": 1327,
+    "output_tokens_details": {
+      "thinking_tokens": 249
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15239,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 397,
+        "cache_read_input_tokens": 25683,
+        "cache_creation_input_tokens": 563,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 563
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1327,
+      "cacheReadInputTokens": 83423,
+      "cacheCreationInputTokens": 15239,
+      "webSearchRequests": 0,
+      "costUSD": 0.0825843,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 249,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15239,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "RQD doesn't measure the distance between joints, and that's why spacing needs its own rating. RQD is the percentage of a core run made up of sound pieces 100 mm or longer. It's a core-quality index, not a spacing measurement.\n\nTwo things follow from that:\n\n- **RQD stops responding above about 100 mm.** Take a tunnel crown with joints every 0.3 m and another with joints every 2 m. Both give an RQD near 100%, so RQD scores them the same. They behave very differently, though. The 0.3 m rock gives you small blocks that loosen and fall, and the 2 m rock gives you large, stable blocks. The spacing parameter picks up that difference.\n- **RQD also depends on the borehole.** It changes with the drilling direction, and drilling breaks can lower it. Spacing is measured on the rock mass itself, such as the face or an outcrop.\n\nThe two overlap, since closely jointed rock has low RQD and low spacing. That's why people sometimes call the rating partly double-counting. Bieniawski kept both because each captures something the other misses.\n\nQuick check: for a core run with joints every 80 mm, what would RQD be, and why does that make spacing worth rating separately?",
+  "ttft_ms": 1436,
+  "type": "result",
+  "duration_ms": 12348,
+  "uuid": "bcc65093-fa40-49ac-8574-0a1eddb33bfa",
+  "ttft_stream_ms": 948,
+  "time_to_request_ms": 76,
+  "first_content_frame_ms": 948,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1327,
+      "cacheReadInputTokens": 83423,
+      "cacheCreationInputTokens": 15239,
+      "webSearchRequests": 0,
+      "costUSD": 0.0825843,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 249,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15239,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2027-01-02T08:54:26.984Z",
+  "written_at": "2026-12-07T03:55:35.532Z"
+}
