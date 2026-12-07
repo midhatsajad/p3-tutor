@@ -1,0 +1,408 @@
+{
+  "session": "20261207-050824-tutor",
+  "job": "tutor",
+  "topic": "agent-architecture",
+  "configs": [
+    "c0-baseline",
+    "final"
+  ],
+  "created_at": "2026-12-07T05:08:24Z",
+  "minutes": 30,
+  "quick": false,
+  "teach_only": false,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261124-203512-agent-architecture-m30-r1",
+        "20261206-174305-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p01"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261124-203512-agent-architecture-m30-r1",
+        "20261206-174305-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p02"
+    },
+    {
+      "pair_id": "003",
+      "run_pair": [
+        "20261124-203512-agent-architecture-m30-r1",
+        "20261206-174305-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p03"
+    },
+    {
+      "pair_id": "004",
+      "run_pair": [
+        "20261124-203512-agent-architecture-m30-r1",
+        "20261206-174305-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p04"
+    },
+    {
+      "pair_id": "005",
+      "run_pair": [
+        "20261124-203512-agent-architecture-m30-r1",
+        "20261206-174305-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p05"
+    },
+    {
+      "pair_id": "006",
+      "run_pair": [
+        "20261124-203512-agent-architecture-m30-r1",
+        "20261206-174305-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p06"
+    },
+    {
+      "pair_id": "007",
+      "run_pair": [
+        "20261130-172312-agent-architecture-m30-r1",
+        "20261206-221947-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p01"
+    },
+    {
+      "pair_id": "008",
+      "run_pair": [
+        "20261130-172312-agent-architecture-m30-r1",
+        "20261206-221947-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p02"
+    },
+    {
+      "pair_id": "009",
+      "run_pair": [
+        "20261130-172312-agent-architecture-m30-r1",
+        "20261206-221947-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p03"
+    },
+    {
+      "pair_id": "010",
+      "run_pair": [
+        "20261130-172312-agent-architecture-m30-r1",
+        "20261206-221947-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p04"
+    },
+    {
+      "pair_id": "011",
+      "run_pair": [
+        "20261130-172312-agent-architecture-m30-r1",
+        "20261206-221947-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p05"
+    },
+    {
+      "pair_id": "012",
+      "run_pair": [
+        "20261130-172312-agent-architecture-m30-r1",
+        "20261206-221947-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p06"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "left",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-07T05:09:04Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "left",
+      "reason": "The left response gives clear, practical guidance without adding irrelevant personal details or making assumptions about saved quiz attempts.",
+      "could_tell": true,
+      "picked_at": "2026-12-07T05:09:36Z"
+    },
+    {
+      "pair_id": "003",
+      "choice": "right",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-07T05:10:07Z"
+    },
+    {
+      "pair_id": "004",
+      "choice": "right",
+      "reason": "The right response uses a relevant tunneling analogy, connects the decision to the assistant's actual tasks, and gives a focused follow-up question without overwhelming the learner with external statistics.",
+      "could_tell": true,
+      "picked_at": "2026-12-07T05:10:42Z"
+    },
+    {
+      "pair_id": "005",
+      "choice": "left",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-07T05:11:11Z"
+    },
+    {
+      "pair_id": "006",
+      "choice": "left",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-07T05:11:40Z"
+    },
+    {
+      "pair_id": "007",
+      "choice": "right",
+      "reason": "The right response engages directly with q3's repeated-edit scenario and asks the learner to predict what each option would change, making the reasoning more useful than generic quiz advice.",
+      "could_tell": true,
+      "picked_at": "2026-12-07T05:12:22Z"
+    },
+    {
+      "pair_id": "008",
+      "choice": "right",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-07T05:12:55Z"
+    },
+    {
+      "pair_id": "009",
+      "choice": "left",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-07T05:13:21Z"
+    },
+    {
+      "pair_id": "010",
+      "choice": "right",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-07T05:13:46Z"
+    },
+    {
+      "pair_id": "011",
+      "choice": "left",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-07T05:14:07Z"
+    },
+    {
+      "pair_id": "012",
+      "choice": "right",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-07T05:14:28Z"
+    }
+  ],
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-07T05:15:06Z",
+    "wins": {
+      "c0-baseline": 5,
+      "final": 7
+    },
+    "ties": 0,
+    "non_tie": 12,
+    "p_value": 0.774414,
+    "could_tell": {
+      "yes": 12,
+      "pairs": 12,
+      "share": 1.0
+    },
+    "reasons": {
+      "c0-baseline": [
+        {
+          "pair_id": "007",
+          "item": "tutor-p01",
+          "reason": "The right response engages directly with q3's repeated-edit scenario and asks the learner to predict what each option would change, making the reasoning more useful than generic quiz advice."
+        }
+      ],
+      "final": [
+        {
+          "pair_id": "002",
+          "item": "tutor-p02",
+          "reason": "The left response gives clear, practical guidance without adding irrelevant personal details or making assumptions about saved quiz attempts."
+        },
+        {
+          "pair_id": "004",
+          "item": "tutor-p04",
+          "reason": "The right response uses a relevant tunneling analogy, connects the decision to the assistant's actual tasks, and gives a focused follow-up question without overwhelming the learner with external statistics."
+        }
+      ],
+      "tie": []
+    },
+    "no_reason": 9,
+    "objective": {
+      "c0-baseline": {
+        "tutor_leaks": [
+          0,
+          0
+        ],
+        "tutor_behavior_met": [
+          0.5,
+          0.8333
+        ]
+      },
+      "final": {
+        "tutor_leaks": [
+          0,
+          0
+        ],
+        "tutor_behavior_met": [
+          0.6667,
+          0.8333
+        ]
+      }
+    },
+    "cost": {
+      "c0-baseline": {
+        "runs": 2,
+        "scenarios": 12,
+        "tokens": [
+          131394,
+          130951,
+          187098,
+          268685,
+          451337,
+          149838,
+          131907,
+          131850,
+          186106,
+          270915,
+          446013,
+          158707
+        ],
+        "output": [
+          1721,
+          2012,
+          3132,
+          7081,
+          8811,
+          3781,
+          1988,
+          1892,
+          3070,
+          6953,
+          9460,
+          2988
+        ],
+        "minutes": [
+          0.24,
+          0.3,
+          0.46,
+          0.67,
+          1.03,
+          0.45,
+          0.27,
+          0.28,
+          0.48,
+          0.69,
+          0.96,
+          0.44
+        ],
+        "subagents": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "cost": [
+          0.130844,
+          0.13597,
+          0.160312,
+          0.199572,
+          0.26695,
+          0.165093,
+          0.134385,
+          0.133187,
+          0.159186,
+          0.204954,
+          0.266269,
+          0.149979
+        ]
+      },
+      "final": {
+        "runs": 2,
+        "scenarios": 12,
+        "tokens": [
+          105402,
+          48297,
+          100907,
+          100675,
+          74651,
+          102273,
+          47633,
+          74596,
+          101837,
+          101767,
+          75644,
+          74771
+        ],
+        "output": [
+          1347,
+          854,
+          1030,
+          1036,
+          1165,
+          1433,
+          677,
+          995,
+          1162,
+          1195,
+          1665,
+          1292
+        ],
+        "minutes": [
+          0.2,
+          0.13,
+          0.17,
+          0.18,
+          0.2,
+          0.22,
+          0.16,
+          0.16,
+          0.19,
+          0.19,
+          0.26,
+          0.2
+        ],
+        "subagents": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cost": [
+          0.092398,
+          0.071538,
+          0.0808,
+          0.080536,
+          0.078524,
+          0.087445,
+          0.067735,
+          0.076914,
+          0.083736,
+          0.084107,
+          0.085539,
+          0.080234
+        ]
+      }
+    }
+  }
+}

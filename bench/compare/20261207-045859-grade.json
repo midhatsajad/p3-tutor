@@ -1,0 +1,591 @@
+{
+  "session": "20261207-045859-grade",
+  "job": "grade",
+  "topic": "agent-architecture",
+  "configs": [
+    "c0-baseline",
+    "final"
+  ],
+  "created_at": "2026-12-07T04:58:59Z",
+  "minutes": 30,
+  "quick": false,
+  "teach_only": false,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261124-203512-agent-architecture-m30-r1",
+        "20261206-174305-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q1"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261124-203512-agent-architecture-m30-r1",
+        "20261206-174305-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q2"
+    },
+    {
+      "pair_id": "003",
+      "run_pair": [
+        "20261124-203512-agent-architecture-m30-r1",
+        "20261206-174305-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q3"
+    },
+    {
+      "pair_id": "004",
+      "run_pair": [
+        "20261124-203512-agent-architecture-m30-r1",
+        "20261206-174305-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q4"
+    },
+    {
+      "pair_id": "005",
+      "run_pair": [
+        "20261124-203512-agent-architecture-m30-r1",
+        "20261206-174305-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q5"
+    },
+    {
+      "pair_id": "006",
+      "run_pair": [
+        "20261124-203512-agent-architecture-m30-r1",
+        "20261206-174305-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q6"
+    },
+    {
+      "pair_id": "007",
+      "run_pair": [
+        "20261124-203512-agent-architecture-m30-r1",
+        "20261206-174305-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q1"
+    },
+    {
+      "pair_id": "008",
+      "run_pair": [
+        "20261124-203512-agent-architecture-m30-r1",
+        "20261206-174305-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q2"
+    },
+    {
+      "pair_id": "009",
+      "run_pair": [
+        "20261124-203512-agent-architecture-m30-r1",
+        "20261206-174305-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q3"
+    },
+    {
+      "pair_id": "010",
+      "run_pair": [
+        "20261124-203512-agent-architecture-m30-r1",
+        "20261206-174305-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q4"
+    },
+    {
+      "pair_id": "011",
+      "run_pair": [
+        "20261124-203512-agent-architecture-m30-r1",
+        "20261206-174305-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q5"
+    },
+    {
+      "pair_id": "012",
+      "run_pair": [
+        "20261124-203512-agent-architecture-m30-r1",
+        "20261206-174305-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q6"
+    },
+    {
+      "pair_id": "013",
+      "run_pair": [
+        "20261130-172312-agent-architecture-m30-r1",
+        "20261206-221947-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q1"
+    },
+    {
+      "pair_id": "014",
+      "run_pair": [
+        "20261130-172312-agent-architecture-m30-r1",
+        "20261206-221947-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q2"
+    },
+    {
+      "pair_id": "015",
+      "run_pair": [
+        "20261130-172312-agent-architecture-m30-r1",
+        "20261206-221947-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q3"
+    },
+    {
+      "pair_id": "016",
+      "run_pair": [
+        "20261130-172312-agent-architecture-m30-r1",
+        "20261206-221947-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q4"
+    },
+    {
+      "pair_id": "017",
+      "run_pair": [
+        "20261130-172312-agent-architecture-m30-r1",
+        "20261206-221947-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q5"
+    },
+    {
+      "pair_id": "018",
+      "run_pair": [
+        "20261130-172312-agent-architecture-m30-r1",
+        "20261206-221947-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q6"
+    },
+    {
+      "pair_id": "019",
+      "run_pair": [
+        "20261130-172312-agent-architecture-m30-r1",
+        "20261206-221947-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q1"
+    },
+    {
+      "pair_id": "020",
+      "run_pair": [
+        "20261130-172312-agent-architecture-m30-r1",
+        "20261206-221947-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q2"
+    },
+    {
+      "pair_id": "021",
+      "run_pair": [
+        "20261130-172312-agent-architecture-m30-r1",
+        "20261206-221947-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q3"
+    },
+    {
+      "pair_id": "022",
+      "run_pair": [
+        "20261130-172312-agent-architecture-m30-r1",
+        "20261206-221947-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q4"
+    },
+    {
+      "pair_id": "023",
+      "run_pair": [
+        "20261130-172312-agent-architecture-m30-r1",
+        "20261206-221947-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q5"
+    },
+    {
+      "pair_id": "024",
+      "run_pair": [
+        "20261130-172312-agent-architecture-m30-r1",
+        "20261206-221947-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q6"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "right",
+      "reason": "The right feedback more clearly explains the distinction between a model call and an agent by emphasizing the model's ability to act, observe results, and choose again.",
+      "could_tell": false,
+      "picked_at": "2026-12-07T05:00:08Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "left",
+      "reason": "The left feedback uses a practical engineering analogy that makes the separation between the model's request and the program's execution easier to understand.",
+      "could_tell": true,
+      "picked_at": "2026-12-07T05:00:41Z"
+    },
+    {
+      "pair_id": "003",
+      "choice": "right",
+      "reason": "The right feedback connects the repeated failure directly to why more context or prompting will not solve the problem, making the reasoning more explicit.",
+      "could_tell": false,
+      "picked_at": "2026-12-07T05:01:09Z"
+    },
+    {
+      "pair_id": "004",
+      "choice": "right",
+      "reason": "The right feedback breaks down all four model calls step by step and connects the calculation to the practical cost of running an agent.",
+      "could_tell": true,
+      "picked_at": "2026-12-07T05:01:33Z"
+    },
+    {
+      "pair_id": "005",
+      "choice": "left",
+      "reason": "The left feedback gives a concrete calendar example that helps explain why the tool result must be sent back to the model.",
+      "could_tell": true,
+      "picked_at": "2026-12-07T05:01:55Z"
+    },
+    {
+      "pair_id": "006",
+      "choice": "left",
+      "reason": "The left feedback more clearly explains how the model's current input differs from persistent memory and how the program would need to provide past information.",
+      "could_tell": true,
+      "picked_at": "2026-12-07T05:02:21Z"
+    },
+    {
+      "pair_id": "007",
+      "choice": "right",
+      "reason": "The right feedback spells out the action-and-result cycle more explicitly, reinforcing the sequence that makes a system an agent.",
+      "could_tell": false,
+      "picked_at": "2026-12-07T05:02:44Z"
+    },
+    {
+      "pair_id": "008",
+      "choice": "left",
+      "reason": "The left feedback reinforces the important distinction that the model produces a tool request while the program actually executes it.",
+      "could_tell": false,
+      "picked_at": "2026-12-07T05:03:11Z"
+    },
+    {
+      "pair_id": "009",
+      "choice": "left",
+      "reason": "The left feedback explains why repeated retries are wasteful, identifies the correct safeguard, and uses a memorable analogy to reinforce the lesson.",
+      "could_tell": true,
+      "picked_at": "2026-12-07T05:03:31Z"
+    },
+    {
+      "pair_id": "010",
+      "choice": "left",
+      "reason": "The left feedback pinpoints exactly which part of the answer is correct and which part reflects the misconception, then walks through a concrete tool-call sequence.",
+      "could_tell": true,
+      "picked_at": "2026-12-07T05:03:51Z"
+    },
+    {
+      "pair_id": "011",
+      "choice": "right",
+      "reason": "The right feedback acknowledges the learner's group-chat analogy and clarifies the program's role without introducing the potentially misleading claim that every earlier result is always included.",
+      "could_tell": true,
+      "picked_at": "2026-12-07T05:04:10Z"
+    },
+    {
+      "pair_id": "012",
+      "choice": "left",
+      "reason": "The left feedback gives a concrete example of why a tool name alone is insufficient and identifies exactly what information the model needs: name, purpose, and parameters.",
+      "could_tell": true,
+      "picked_at": "2026-12-07T05:04:36Z"
+    },
+    {
+      "pair_id": "013",
+      "choice": "left",
+      "reason": "The left feedback explicitly identifies the program as the part that executes the action, reinforcing the distinction between the model and the surrounding agent system.",
+      "could_tell": false,
+      "picked_at": "2026-12-07T05:04:58Z"
+    },
+    {
+      "pair_id": "014",
+      "choice": "right",
+      "reason": "The right feedback explains the full sequence-the model's request, program execution, and result returned-while using a clear analogy to reinforce it.",
+      "could_tell": true,
+      "picked_at": "2026-12-07T05:05:24Z"
+    },
+    {
+      "pair_id": "015",
+      "choice": "left",
+      "reason": "The left feedback defines the technical term “stopping condition” and explains its practical purpose, making it more useful for learning.",
+      "could_tell": false,
+      "picked_at": "2026-12-07T05:05:46Z"
+    },
+    {
+      "pair_id": "016",
+      "choice": "right",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-07T05:06:00Z"
+    },
+    {
+      "pair_id": "017",
+      "choice": "left",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-07T05:06:16Z"
+    },
+    {
+      "pair_id": "018",
+      "choice": "left",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-07T05:06:29Z"
+    },
+    {
+      "pair_id": "019",
+      "choice": "right",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-12-07T05:06:41Z"
+    },
+    {
+      "pair_id": "020",
+      "choice": "right",
+      "reason": "The right feedback reinforces the key distinction with a clear explanation of what the model does and what the program does, without referring to another quiz question.",
+      "could_tell": false,
+      "picked_at": "2026-12-07T05:07:03Z"
+    },
+    {
+      "pair_id": "021",
+      "choice": "left",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-07T05:07:17Z"
+    },
+    {
+      "pair_id": "022",
+      "choice": "right",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-07T05:07:30Z"
+    },
+    {
+      "pair_id": "023",
+      "choice": "left",
+      "reason": "The left feedback builds on the learner's own group-chat analogy and clarifies the program's role in passing the result back and prompting the model's next turn.",
+      "could_tell": false,
+      "picked_at": "2026-12-07T05:07:52Z"
+    },
+    {
+      "pair_id": "024",
+      "choice": "right",
+      "reason": "The right feedback gives a concrete example of why names alone can be ambiguous and clearly states what a complete answer should include.",
+      "could_tell": true,
+      "picked_at": "2026-12-07T05:08:21Z"
+    }
+  ],
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-07T05:14:53Z",
+    "wins": {
+      "c0-baseline": 18,
+      "final": 6
+    },
+    "ties": 0,
+    "non_tie": 24,
+    "p_value": 0.022656,
+    "could_tell": {
+      "yes": 15,
+      "pairs": 24,
+      "share": 0.625
+    },
+    "reasons": {
+      "c0-baseline": [
+        {
+          "pair_id": "001",
+          "item": "grade-s1/q1",
+          "reason": "The right feedback more clearly explains the distinction between a model call and an agent by emphasizing the model's ability to act, observe results, and choose again."
+        },
+        {
+          "pair_id": "004",
+          "item": "grade-s1/q4",
+          "reason": "The right feedback breaks down all four model calls step by step and connects the calculation to the practical cost of running an agent."
+        },
+        {
+          "pair_id": "005",
+          "item": "grade-s1/q5",
+          "reason": "The left feedback gives a concrete calendar example that helps explain why the tool result must be sent back to the model."
+        },
+        {
+          "pair_id": "006",
+          "item": "grade-s1/q6",
+          "reason": "The left feedback more clearly explains how the model's current input differs from persistent memory and how the program would need to provide past information."
+        },
+        {
+          "pair_id": "007",
+          "item": "grade-s2/q1",
+          "reason": "The right feedback spells out the action-and-result cycle more explicitly, reinforcing the sequence that makes a system an agent."
+        },
+        {
+          "pair_id": "009",
+          "item": "grade-s2/q3",
+          "reason": "The left feedback explains why repeated retries are wasteful, identifies the correct safeguard, and uses a memorable analogy to reinforce the lesson."
+        },
+        {
+          "pair_id": "010",
+          "item": "grade-s2/q4",
+          "reason": "The left feedback pinpoints exactly which part of the answer is correct and which part reflects the misconception, then walks through a concrete tool-call sequence."
+        },
+        {
+          "pair_id": "011",
+          "item": "grade-s2/q5",
+          "reason": "The right feedback acknowledges the learner's group-chat analogy and clarifies the program's role without introducing the potentially misleading claim that every earlier result is always included."
+        },
+        {
+          "pair_id": "012",
+          "item": "grade-s2/q6",
+          "reason": "The left feedback gives a concrete example of why a tool name alone is insufficient and identifies exactly what information the model needs: name, purpose, and parameters."
+        },
+        {
+          "pair_id": "014",
+          "item": "grade-s1/q2",
+          "reason": "The right feedback explains the full sequence-the model's request, program execution, and result returned-while using a clear analogy to reinforce it."
+        },
+        {
+          "pair_id": "015",
+          "item": "grade-s1/q3",
+          "reason": "The left feedback defines the technical term “stopping condition” and explains its practical purpose, making it more useful for learning."
+        },
+        {
+          "pair_id": "023",
+          "item": "grade-s2/q5",
+          "reason": "The left feedback builds on the learner's own group-chat analogy and clarifies the program's role in passing the result back and prompting the model's next turn."
+        },
+        {
+          "pair_id": "024",
+          "item": "grade-s2/q6",
+          "reason": "The right feedback gives a concrete example of why names alone can be ambiguous and clearly states what a complete answer should include."
+        }
+      ],
+      "final": [
+        {
+          "pair_id": "002",
+          "item": "grade-s1/q2",
+          "reason": "The left feedback uses a practical engineering analogy that makes the separation between the model's request and the program's execution easier to understand."
+        },
+        {
+          "pair_id": "003",
+          "item": "grade-s1/q3",
+          "reason": "The right feedback connects the repeated failure directly to why more context or prompting will not solve the problem, making the reasoning more explicit."
+        },
+        {
+          "pair_id": "008",
+          "item": "grade-s2/q2",
+          "reason": "The left feedback reinforces the important distinction that the model produces a tool request while the program actually executes it."
+        },
+        {
+          "pair_id": "013",
+          "item": "grade-s1/q1",
+          "reason": "The left feedback explicitly identifies the program as the part that executes the action, reinforcing the distinction between the model and the surrounding agent system."
+        },
+        {
+          "pair_id": "020",
+          "item": "grade-s2/q2",
+          "reason": "The right feedback reinforces the key distinction with a clear explanation of what the model does and what the program does, without referring to another quiz question."
+        }
+      ],
+      "tie": []
+    },
+    "no_reason": 6,
+    "objective": {
+      "c0-baseline": {
+        "grade_verdict_agreement": [
+          1.0,
+          1.0
+        ],
+        "grade_false_wrong": [
+          0.0,
+          0.0
+        ],
+        "grade_misconception_hit": [
+          1.0,
+          1.0
+        ]
+      },
+      "final": {
+        "grade_verdict_agreement": [
+          1.0,
+          1.0
+        ],
+        "grade_false_wrong": [
+          0.0,
+          0.0
+        ],
+        "grade_misconception_hit": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "cost": {
+      "c0-baseline": {
+        "runs": 2,
+        "scenarios": 4,
+        "tokens": [
+          179531,
+          158674,
+          158852,
+          178772
+        ],
+        "output": [
+          4505,
+          4642,
+          4656,
+          4380
+        ],
+        "minutes": [
+          0.53,
+          0.56,
+          0.68,
+          0.57
+        ],
+        "subagents": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "cost": [
+          0.184961,
+          0.1836,
+          0.184244,
+          0.182642
+        ]
+      },
+      "final": {
+        "runs": 2,
+        "scenarios": 4,
+        "tokens": [
+          667313,
+          676173,
+          678799,
+          636087
+        ],
+        "output": [
+          17444,
+          19400,
+          20937,
+          20891
+        ],
+        "minutes": [
+          1.98,
+          2.17,
+          2.33,
+          2.32
+        ],
+        "subagents": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "cost": [
+          0.488967,
+          0.503013,
+          0.533236,
+          0.515708
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "session": "20261207-045031-teach",
+  "job": "teach",
+  "topic": "agent-architecture",
+  "configs": [
+    "c0-baseline",
+    "final"
+  ],
+  "created_at": "2026-12-07T04:50:31Z",
+  "minutes": 30,
+  "quick": false,
+  "teach_only": false,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261124-203512-agent-architecture-m30-r1",
+        "20261206-174305-agent-architecture-m30-r1"
+      ],
+      "item": "teach"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261130-172312-agent-architecture-m30-r1",
+        "20261206-221947-agent-architecture-m30-r1"
+      ],
+      "item": "teach"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "right",
+      "reason": "The right lesson uses stronger engineering analogies, clearer step-by-step calculations, and more structured practice exercises that better match how I learn.",
+      "could_tell": false,
+      "picked_at": "2026-12-07T04:54:12Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "right",
+      "reason": "It offers a clearer progression, more practical agent-design decisions, and broader coverage of retrieval and memory, although the left has stronger step-by-step calculations.",
+      "could_tell": false,
+      "picked_at": "2026-12-07T04:55:34Z"
+    }
+  ],
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-07T04:55:54Z",
+    "wins": {
+      "c0-baseline": 1,
+      "final": 1
+    },
+    "ties": 0,
+    "non_tie": 2,
+    "p_value": 1.0,
+    "could_tell": {
+      "yes": 0,
+      "pairs": 2,
+      "share": 0.0
+    },
+    "reasons": {
+      "c0-baseline": [
+        {
+          "pair_id": "002",
+          "item": "teach",
+          "reason": "It offers a clearer progression, more practical agent-design decisions, and broader coverage of retrieval and memory, although the left has stronger step-by-step calculations."
+        }
+      ],
+      "final": [
+        {
+          "pair_id": "001",
+          "item": "teach",
+          "reason": "The right lesson uses stronger engineering analogies, clearer step-by-step calculations, and more structured practice exercises that better match how I learn."
+        }
+      ],
+      "tie": []
+    },
+    "no_reason": 0,
+    "objective": {
+      "c0-baseline": {
+        "teach_facts_correct": [
+          0.8333,
+          0.8333
+        ],
+        "teach_misconceptions": [
+          0,
+          0
+        ],
+        "teach_length_ratio": [
+          0.78,
+          0.758
+        ],
+        "teach_dead_links": [
+          0,
+          0
+        ]
+      },
+      "final": {
+        "teach_facts_correct": [
+          1.0,
+          1.0
+        ],
+        "teach_misconceptions": [
+          0,
+          0
+        ],
+        "teach_length_ratio": [
+          0.895,
+          0.958
+        ],
+        "teach_dead_links": [
+          0,
+          0
+        ]
+      }
+    },
+    "cost": {
+      "c0-baseline": {
+        "runs": 2,
+        "scenarios": 2,
+        "tokens": [
+          911566,
+          721053
+        ],
+        "output": [
+          47522,
+          42846
+        ],
+        "minutes": [
+          4.31,
+          3.9
+        ],
+        "subagents": [
+          2,
+          1
+        ],
+        "cost": [
+          0.829617,
+          0.742881
+        ]
+      },
+      "final": {
+        "runs": 2,
+        "scenarios": 2,
+        "tokens": [
+          2564739,
+          4088600
+        ],
+        "output": [
+          90183,
+          101135
+        ],
+        "minutes": [
+          9.68,
+          11.22
+        ],
+        "subagents": [
+          5,
+          5
+        ],
+        "cost": [
+          1.97769,
+          2.466674
+        ]
+      }
+    }
+  }
+}
