@@ -116,3 +116,13 @@ An example of a finished entry:
 - With and without: reviews/final.md, Round 1 (without) and Round 2 (with)
 - Review: TODO
 - Kept in final: Yes
+
+
+### study-plan
+
+- Kind: skill
+- Step added: final-study-plan
+- Purpose: TODO
+- With and without: TODO
+- Review: TODO
+- Kept in final: TODO
