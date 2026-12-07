@@ -1,0 +1,32 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "With no stored history, the model sees only what each call includes, so the program must send the earlier result again."
+    },
+    {
+      "id": "q2",
+      "answer": 3200,
+      "tolerance": 0,
+      "rationale": "Call 2 has 1,200 + 100 + 700 = 2,000 input tokens; with call 1's 1,200 the total is 3,200. An answer of 2,000 counts only call 2."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "It is small, learned in one session, needed later and held nowhere else, so it is saved as a note for that student and loaded again."
+    },
+    {
+      "id": "q4",
+      "answer": "retrieval",
+      "accepted": ["retrieval-augmented generation", "retrieval augmented generation", "RAG", "retrieving", "just-in-time retrieval"],
+      "rationale": "Searching a large source and adding only the relevant part to the context is retrieval."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "Window size limits how much one call can hold; it does not save or load anything from an earlier session."
+    }
+  ]
+}

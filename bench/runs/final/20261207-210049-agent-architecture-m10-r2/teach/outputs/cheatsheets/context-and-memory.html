@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <style>
+    :root { --bg:#fffdf8; --text:#1f1d1a; --rule:#e4dfd4; --accent:#9a4517; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#171614; --text:#e9e5dc; --rule:#36332e; --accent:#eaa77a; } }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:Charter, Georgia, serif; line-height:1.5; }
+    main { max-width:40rem; margin:0 auto; padding:2rem 1.25rem; }
+    a { color:var(--accent); }
+    table { width:100%; border-collapse:collapse; margin:1rem 0; }
+    th, td { text-align:left; vertical-align:top; padding:0.4rem 0.5rem; border-bottom:1px solid var(--rule); }
+    @media print { :root { --bg:#fff; --text:#000; --rule:#ccc; --accent:#000; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Context and memory</h1>
+  <p><strong>Rule:</strong> the model works from its training plus what is in this call's context. Saved is not seen.</p>
+  <table>
+    <thead><tr><th>Place</th><th>Use it for</th><th>Watch out</th></tr></thead>
+    <tbody>
+      <tr><td>In context now</td><td>What this call needs</td><td>Takes room and is paid for as input on every call it is in</td></tr>
+      <tr><td>Saved note</td><td>Chosen facts needed in later sessions</td><td>Can go stale; record source and date; must be loaded</td></tr>
+      <tr><td>Retrieved</td><td>The relevant part of a source, or fresh changing data</td><td>Depends on finding the right part</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Ask:</strong> Needed on this call? Must it outlast this session? Is it a small part of something large?</p>
+  <p><strong>Input cost of a question:</strong> add up the input of every call, not just the last. Output is billed separately.</p>
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 0001</a>. Source: <a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>; <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a>.</p>
+</main>
+</body>
+</html>

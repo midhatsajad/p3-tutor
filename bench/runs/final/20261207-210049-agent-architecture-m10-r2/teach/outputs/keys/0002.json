@@ -1,0 +1,35 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Stored text affects an answer only once it is in the model's input. Option a shows M7, option b shows M9.",
+      "distractors": {"a": "M7", "b": "M9"}
+    },
+    {
+      "id": "q2",
+      "answer": 5100,
+      "tolerance": 0,
+      "rationale": "First call 2,000 + 100 = 2,100; second call 2,100 + 900 = 3,000; total 5,100. An answer of 3,000 counts only the last call and misses that earlier text is sent and paid for again."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Only information that is stored and then loaded into context reaches a new session. Option b shows M3, option d shows M9; a larger window does not carry anything across sessions.",
+      "distractors": {"b": "M3", "d": "M9"}
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "Everything sent takes room and is paid for on each call, and accuracy can degrade as context grows, so retrieve the relevant pages. Options a and b show M8, option c shows M7.",
+      "distractors": {"a": "M8", "b": "M8", "c": "M7"}
+    },
+    {
+      "id": "q5",
+      "answer": "Check the booking calendar again, because availability may have changed since the note was saved.",
+      "accepted": ["check the calendar again because the note may be out of date", "look up the calendar again since the slot may have been booked", "recheck the calendar because the note may be stale"],
+      "rationale": "A note is only true as of when it was written; the calendar is the authoritative, changing source. Full credit needs both the fresh check and the reason."
+    }
+  ]
+}

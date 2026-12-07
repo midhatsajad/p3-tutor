@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your team copies every machine manual into a folder on its server. The program never puts any text from that folder into the model's input. How do the model's answers change?",
+      "options": [
+        {"id": "a", "text": "They improve, as the model has learned them"},
+        {"id": "b", "text": "They improve, as saved files are always seen"},
+        {"id": "c", "text": "Nothing changes, as no text reaches the model"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Answering one question takes two model calls. The first call's input is 2,000 tokens of instructions and tool descriptions plus a 100-token question. The second call's input is all of that again plus a 900-token manual page. Counting only these input tokens, how many are sent in total across the two calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student says they need instructions in large print. Your team wants the assistant to act on this in the student's new sessions next month. Which design does that?",
+      "options": [
+        {"id": "a", "text": "Have the program save and reload a note"},
+        {"id": "b", "text": "Trust the model to remember the student later"},
+        {"id": "c", "text": "Pick a model with a much larger window"},
+        {"id": "d", "text": "Save it to a file, with no loading"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A teammate finds a model whose context window can hold all your manuals at once and proposes sending all of them on every call. Your budget is small. What is the best reply?",
+      "options": [
+        {"id": "a", "text": "Agree, since anything that fits costs nothing extra"},
+        {"id": "b", "text": "Agree, since more text always means better answers"},
+        {"id": "c", "text": "Disagree, since the model has already learned them"},
+        {"id": "d", "text": "Disagree, and fetch only the pages each needs"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "On Tuesday the assistant saved the note \"3D printer is free Friday at 2 pm\". On Thursday a student asks to book that slot. In one sentence, what should the assistant do before relying on the note, and why?"
+    }
+  ]
+}

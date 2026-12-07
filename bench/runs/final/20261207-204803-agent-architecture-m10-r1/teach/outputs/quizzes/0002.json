@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your program calls a model through an API that stores no history. In step 1 of a loop a tool returns a machine's opening hours. How can the model use those hours in step 3?",
+      "options": [
+        {"id": "a", "text": "The model holds them inside itself until the loop ends"},
+        {"id": "b", "text": "The program includes them in the input for step 3"},
+        {"id": "c", "text": "The model updates its training when the tool first returns"},
+        {"id": "d", "text": "The tool sends them to the model again without help"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Call 1 has 1,200 input tokens. The model replies with a 100-token tool request, and the tool returns a 700-token result. Call 2 resends call 1's input and adds the request and the result, with nothing else. How many input tokens do calls 1 and 2 use in total?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "During a chat, a student says they always want measurements in millimetres, including on future visits. No other system records this. What should the assistant's design do with it?",
+      "options": [
+        {"id": "a", "text": "Leave it in that chat and expect the model to recall"},
+        {"id": "b", "text": "Add it to the instructions sent for every single student"},
+        {"id": "c", "text": "Look it up in the booking calendar on each visit"},
+        {"id": "d", "text": "Save it as a note and load it next visit"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student asks one question about a 300-page CNC router manual. Your program searches the manual and puts only the two relevant pages into the model's input. In one word, what is this technique called?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your team switches to a model with a far larger context window, but the program still saves nothing between sessions. A student returns the next day. What does the model receive about yesterday's chat?",
+      "options": [
+        {"id": "a", "text": "Nothing, because no part of that chat was kept"},
+        {"id": "b", "text": "Everything, because the larger window still holds that chat"},
+        {"id": "c", "text": "A summary, because larger windows compress old chats alone"},
+        {"id": "d", "text": "Recent turns, because the newest text stays inside windows"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: context and memory</title>
+<style>
+  body { max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; font-family: Charter, Georgia, serif; line-height: 1.5; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 0.4rem; border-bottom: 1px solid #ccc; }
+  @media (prefers-color-scheme: dark) { body { background: #171614; color: #e9e5dc; } a { color: #eaa77a; } }
+</style>
+</head>
+<body>
+<h1>Context and memory</h1>
+<ul>
+  <li><strong>Token:</strong> the chunk of text that limits and prices are counted in.</li>
+  <li><strong>Context window:</strong> the most tokens one model call can work with, reply included.</li>
+  <li><strong>Between calls:</strong> by default the model keeps nothing; the program resends history.</li>
+  <li><strong>Memory:</strong> information stored outside the model and put back into the context.</li>
+</ul>
+<h2>Where should it live? (rule of thumb)</h2>
+<table>
+  <tr><th>If it is...</th><th>Home</th></tr>
+  <tr><td>Small, needed on nearly every call</td><td>In context on every call</td></tr>
+  <tr><td>Learned in one session, needed later</td><td>Saved note</td></tr>
+  <tr><td>Large, only partly relevant</td><td>Retrieved when needed</td></tr>
+  <tr><td>Held in an official system, where a stale copy would matter</td><td>Fresh tool lookup</td></tr>
+  <tr><td>Not needed again</td><td>Not kept</td></tr>
+</table>
+<h2>Input cost</h2>
+<p>cost = input tokens &times; price per million &divide; 1,000,000. Add up every call, including resent history. Output is billed separately.</p>
+<p><a href="../lessons/0001-context-and-memory.html">Lesson 0001</a></p>
+</body>
+</html>

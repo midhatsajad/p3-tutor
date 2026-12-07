@@ -1,0 +1,145 @@
+{
+  "run_id": "20261207-210049-agent-architecture-m10-r2",
+  "config": "final",
+  "config_hash": "sha256:1d63e41847cbafacebcef2493e4b001a1c70cb07407e259fd27fe9c59ef6c580",
+  "topic": "agent-architecture",
+  "topic_hash": "sha256:15e7410b31c44309b8c89066f95db4318ca9706ed790aeeb431d4f1a89552410",
+  "topic_commit": "2e300872bcbf5bbeb97ca4d97ef1528fd1d13c0f",
+  "repeat": 2,
+  "minutes": 10,
+  "quick": false,
+  "started_at": "2026-12-07T21:00:49Z",
+  "finished_at": "2026-12-07T21:12:14Z",
+  "claude_version": "2.1.337 (Claude Code)",
+  "p3_version": "0.2.0",
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "model": "sonnet",
+  "allowed_tools": [
+    "Glob",
+    "Grep",
+    "WebSearch",
+    "WebFetch"
+  ],
+  "entries": {
+    "teach": "/teach",
+    "tutor": "/tutor",
+    "quiz": "/quiz",
+    "grade": "/grade"
+  },
+  "only": [
+    "teach"
+  ],
+  "ancestor_memory": [],
+  "scenarios": [
+    {
+      "id": "teach",
+      "job": "teach",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 684787,
+      "num_turns": 58,
+      "tokens": {
+        "input": 255463,
+        "output": 124107,
+        "cache_read": 1879650,
+        "cache_write": 515269
+      },
+      "cost_usd_list": 2.633249,
+      "web_searches": 8,
+      "web_fetches": 39,
+      "subagents": {
+        "spawned": 7,
+        "max_depth": 1,
+        "by_type": {
+          "web-fetch": 1,
+          "lesson-planner": 1,
+          "references-finder": 1,
+          "lesson-writer": 1,
+          "lesson-reviewer": 2,
+          "grader": 1
+        }
+      },
+      "permission_denials": [
+        "Read",
+        "Grep",
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md",
+        "RESOURCES.md",
+        "cheatsheets/context-and-memory.html",
+        "drafts/lesson-0001-context-and-memory.html",
+        "drafts/plan-0001-context-and-memory.md",
+        "drafts/sources-0001-context-and-memory.md",
+        "keys/0002.json",
+        "lessons/0001-context-and-memory.html",
+        "quizzes/0002.json",
+        "review-records/0001-lesson.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "Anthropic effective context engineering for AI agents context window compaction note-taking memory just-in-time retrieval",
+        "Claude API docs context windows tokens previous turns stateless conversation history input tokens billed",
+        "LangGraph memory overview short-term long-term memory agents documentation",
+        "Claude Platform docs Messages API is stateless send full conversational history each request",
+        "Claude Platform docs glossary tokens, pricing input tokens, RAG retrieval augmented generation",
+        "OpenAI conversation state docs each request independent stateless previous input tokens billed",
+        "retrieval augmented generation does not change model weights, retrieves relevant documents and adds to prompt, knowledge not retrained",
+        "agent memory best practice stale information verify against source of truth fetch frequently changing data with tool instead of saving to memory"
+      ],
+      "fetch_urls": [
+        "https://anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+        "https://anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+        "https://docs.langchain.com/oss/python/concepts/memory",
+        "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+        "https://platform.claude.com/docs/en/about-claude/glossary",
+        "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
+        "https://platform.claude.com/docs/en/about-claude/pricing",
+        "https://developers.openai.com/api/docs/guides/conversation-state",
+        "https://www.ibm.com/think/topics/rag-vs-fine-tuning",
+        "https://anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "https://www.cloudflare.com/learning/ai/retrieval-augmented-generation-rag",
+        "https://rogerstringer.com/guides/agent-memory-field-guide",
+        "https://code.claude.com/docs/en/memory",
+        "https://www.ibm.com/think/topics/retrieval-augmented-generation",
+        "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+        "https://platform.claude.com/docs/en/about-claude/glossary",
+        "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+        "https://developers.openai.com/api/docs/guides/conversation-state",
+        "https://platform.claude.com/docs/en/about-claude/pricing",
+        "https://code.claude.com/docs/en/memory",
+        "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
+        "https://anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "https://docs.langchain.com/oss/python/concepts/memory",
+        "https://www.ibm.com/think/topics/rag-vs-fine-tuning",
+        "https://rogerstringer.com/guides/agent-memory-field-guide",
+        "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+        "https://platform.claude.com/docs/en/about-claude/glossary",
+        "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+        "https://developers.openai.com/api/docs/guides/conversation-state",
+        "https://platform.claude.com/docs/en/about-claude/pricing",
+        "https://code.claude.com/docs/en/memory",
+        "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
+        "https://anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "https://docs.langchain.com/oss/python/concepts/memory",
+        "https://www.ibm.com/think/topics/rag-vs-fine-tuning",
+        "https://rogerstringer.com/guides/agent-memory-field-guide"
+      ],
+      "exit_code": 0,
+      "claude_version": "2.1.337"
+    }
+  ],
+  "claude_versions": [
+    "2.1.337"
+  ]
+}
