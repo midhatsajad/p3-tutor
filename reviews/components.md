@@ -25,7 +25,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c1-skills.md, Round 1 (without) and Round 2 (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: Yes
 
 ### tutor
 
@@ -34,7 +34,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c1-skills.md, Round 4 (without) and Round 5 (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: Yes
 
 ### quiz
 
@@ -43,7 +43,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c1-skills.md, Round 6 (without) and Round 7 (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: Yes
 
 ### grade
 
@@ -52,7 +52,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c1-skills.md, Round 7 (without) and Round 8 (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: Yes
 
 ### quiz-reviewer
 
@@ -61,7 +61,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c2-review.md, Round 1 (without) and Round 2 (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: Yes
 
 ### grade-reviewer
 
@@ -70,7 +70,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c2-review.md, Round 2 (without, its run's grade-s1) and Round 5 (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: Yes
 
 ### lesson-reviewer
 
@@ -79,7 +79,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c2-review.md, Round 1's run, the c1-skills full run (without) and the c2-review full run (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: Yes
 
 ### lesson-planner
 
@@ -88,7 +88,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c3-split.md, Round 1 (without, its run is the quick run on the c2-review tutor) and Round 2 (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: Yes
 
 ### lesson-writer
 
@@ -97,7 +97,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c3-split.md, Round 2 (without, its run has the planner but no writer) and Round 3 (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: Yes
 
 ### references-finder
 
@@ -106,7 +106,7 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/c3-split.md, Round 3 (without, its run has the planner and writer but no references finder) and the c3-split full run (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: Yes
 
 ### grader
 
@@ -115,4 +115,4 @@ An example of a finished entry:
 - Purpose: TODO
 - With and without: reviews/final.md, Round 1 (without) and Round 2 (with)
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: Yes
