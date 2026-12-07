@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student tells your assistant, \"I am working on a robot arm.\" The program saves nothing. On Thursday the student starts a new session and asks, \"What am I working on?\" The model has not been retrained and has no other source about this student. What does the model have to go on?",
+      "options": [
+        {"id": "a", "text": "Monday's chat, which the model stored itself"},
+        {"id": "b", "text": "Monday's fact, now part of its training"},
+        {"id": "c", "text": "Nothing from Monday, only Thursday's new input"},
+        {"id": "d", "text": "Monday's chat, still inside its context window"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An agent makes three model calls, and each call resends everything from the call before. Call 1 has 900 input tokens. Before call 2, 600 tokens are added. Before call 3, another 400 tokens are added. How many input tokens are sent in total across the three calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant must answer questions from a 300-page manual on a small budget. Most questions need only a page or two. Which design fits best?",
+      "options": [
+        {"id": "a", "text": "Send the whole manual along with every call"},
+        {"id": "b", "text": "Search the manual and send matching sections only"},
+        {"id": "c", "text": "Send the manual once, in the first session"},
+        {"id": "d", "text": "Send no manual and rely on model training"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A long session is nearing the context window limit. What is the term for summarizing the history so far and continuing in a fresh context that starts from that summary? Answer in one word."
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your agent saved a note to a file last week. In one sentence, what must happen for the model to use that note in a new session today?"
+    }
+  ]
+}

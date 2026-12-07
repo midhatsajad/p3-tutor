@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Nothing was saved and the model was not retrained, so only what is in Thursday's input is available. Picking a, b or d assumes the model remembers earlier conversations by itself.",
+      "distractors": {"a": "M3", "b": "M3", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 4300,
+      "tolerance": 0,
+      "rationale": "900 + (900 + 600) + (900 + 600 + 400) = 900 + 1500 + 1900 = 4300. An answer of 1900 counts only the last call and misses that every call is billed for what it is sent."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "Retrieval sends only the relevant sections, which saves tokens and keeps the context focused. Sending it once in an earlier session (c) assumes the model keeps it afterwards.",
+      "distractors": {"c": "M3"}
+    },
+    {
+      "id": "q4",
+      "answer": "compaction",
+      "accepted": ["context compaction", "compacting", "compact", "summarization", "summarisation"],
+      "rationale": "Compaction summarizes a nearly full context and restarts from the summary."
+    },
+    {
+      "id": "q5",
+      "answer": "The note must be read from the file and put into the model's context.",
+      "accepted": [
+        "The program must load the note into the model's input.",
+        "The agent must retrieve the note with a tool so it enters the context."
+      ],
+      "rationale": "Full credit: the note gets into today's input, whether the program loads it or the model requests it through a tool the program runs. Saying only that it is saved or that the model remembers it is wrong (the latter shows M3)."
+    }
+  ]
+}

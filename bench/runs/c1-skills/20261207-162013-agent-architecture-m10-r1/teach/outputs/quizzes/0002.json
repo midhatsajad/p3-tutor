@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant's program sends the full history itself to a stateless model API. On the third model call of one request, how does the model know what the calendar tool returned on the first step?",
+      "options": [
+        {"id": "a", "text": "The model stored that result internally after reading it"},
+        {"id": "b", "text": "The program included that result again in this call's input"},
+        {"id": "c", "text": "The model reopened the calendar and read that result again"},
+        {"id": "d", "text": "The training process added that result to the model's knowledge"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A request takes three model calls. The first call reads 3,000 input tokens. Each later call reads everything the previous call read plus 1,000 new tokens. With no caching, how many input tokens are read in total across all three calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The makerspace has 600 pages of manuals, and a typical question needs about one page. Which design best keeps cost low and answers focused?",
+      "options": [
+        {"id": "a", "text": "Send all of the manuals along with each student question"},
+        {"id": "b", "text": "Send all of the manuals once, in the first conversation"},
+        {"id": "c", "text": "Send no manual text and rely on the model's training"},
+        {"id": "d", "text": "Search the manuals and send only the best matching parts"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student says they like morning bookings. In one or two sentences, what must your system do so the assistant can use this in a new session next week?"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A very long conversation still fits within the context window, yet the assistant starts missing details mentioned earlier. What is the name for this decline in recall as context grows?"
+    }
+  ]
+}

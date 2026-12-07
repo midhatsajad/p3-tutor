@@ -1,0 +1,164 @@
+{
+  "duration_api_ms": 155557,
+  "stop_reason": "end_turn",
+  "session_id": "c203a9bf-eded-452a-82d8-4929f8fd7cf5",
+  "total_cost_usd": 0.49977298500000006,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 64065,
+    "cache_read_input_tokens": 340543,
+    "output_tokens": 14994,
+    "output_tokens_details": {
+      "thinking_tokens": 841
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 64065,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 448,
+        "cache_read_input_tokens": 72381,
+        "cache_creation_input_tokens": 2690,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2690
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 14994,
+      "cacheReadInputTokens": 340543,
+      "cacheCreationInputTokens": 64065,
+      "webSearchRequests": 0,
+      "costUSD": 0.44029029999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 841,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 64065,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 56011,
+      "outputTokens": 13164,
+      "cacheReadInputTokens": 11621,
+      "cacheCreationInputTokens": 57467,
+      "webSearchRequests": 4,
+      "costUSD": 0.059482685,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5075,
+      "cacheCreationEphemeral5mInputTokens": 57467,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_019LWgUAtvG58HLmzGcXMJH6",
+      "tool_input": {
+        "command": "cd /private/var/folders/mq/qq0822255w93kx4fr0g6y8s00000gn/T/p3-54pkmqcg/.claude/skills/teach/references && cat LESSONS.md lesson-template.html QUIZZES.md RESOURCES-FORMAT.md; cd ../../../..; cat quizzes/* keys/* submissions/*",
+        "description": "Read lesson guides and earlier quiz"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 25,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your 10-minute lesson on context and memory (O3) is ready at `lessons/0001-context-and-memory.html`.\n\nIt starts with what the context window holds, then covers:\n- **Between steps:** your program resends the history on each call. A worked token count shows why that matters for your budget, followed by one for you to try.\n- **Between sessions:** what has to be saved, using notes or official records such as training status, and where compaction fits.\n- **Long manuals:** how retrieval pulls in only the relevant parts.\n\nIt ends with a table of what lives where, which you could adapt for your design review. The token sizes in the examples are made up to keep the arithmetic easy, so don't use them as budget estimates.\n\nThere's also a one-page cheat sheet at `cheatsheets/context-and-memory.html`. Quiz 0002 (five questions) is ready when you are, ideally after a break so you're recalling rather than rereading.\n\nYour two attempts at quiz 0001 (the agent loop) haven't been graded yet. I can grade them if you like; it would show whether the base this lesson builds on is solid.\n\nAsk me about anything in the lesson that's unclear. Which part of your assistant are you least sure where to put: manuals, calendar results or student details?",
+  "ttft_ms": 1459,
+  "type": "result",
+  "duration_ms": 140355,
+  "uuid": "81c653f8-e7a7-4742-bae7-b54a9945932e",
+  "ttft_stream_ms": 658,
+  "time_to_request_ms": 74,
+  "first_content_frame_ms": 659,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 14994,
+      "cacheReadInputTokens": 340543,
+      "cacheCreationInputTokens": 64065,
+      "webSearchRequests": 0,
+      "costUSD": 0.44029029999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 841,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 64065,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 56011,
+      "outputTokens": 13164,
+      "cacheReadInputTokens": 11621,
+      "cacheCreationInputTokens": 57467,
+      "webSearchRequests": 4,
+      "costUSD": 0.059482685,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5075,
+      "cacheCreationEphemeral5mInputTokens": 57467,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2027-01-02T08:54:26.984Z",
+  "written_at": "2026-12-07T16:22:33.785Z"
+}

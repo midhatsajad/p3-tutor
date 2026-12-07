@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: context and memory</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { max-width:40rem; margin:0 auto; padding:2rem 1rem; font-family:Charter,Georgia,serif; line-height:1.5; }
+  table { width:100%; border-collapse:collapse; }
+  th,td { text-align:left; vertical-align:top; padding:.4rem; border-bottom:1px solid #8886; }
+</style>
+</head>
+<body>
+<h1>Context and memory</h1>
+<ul>
+  <li><b>Token:</b> a small chunk of text; the unit of size and price.</li>
+  <li><b>Context window:</b> the most the model can work with at once, input and output.</li>
+  <li><b>Context rot:</b> recall gets less accurate as the context fills.</li>
+  <li><b>Compaction:</b> summarize history, continue from the summary.</li>
+  <li><b>Notes:</b> saved outside the window, loaded back later.</li>
+  <li><b>Retrieval:</b> search a store, add only the relevant pieces.</li>
+</ul>
+<table>
+  <tr><th>Information</th><th>Where it goes</th></tr>
+  <tr><td>Rules, tool definitions</td><td>Context, every call</td></tr>
+  <tr><td>This session's steps</td><td>History list; compact if long</td></tr>
+  <tr><td>Preferences, progress</td><td>Saved notes</td></tr>
+  <tr><td>Training status, bookings</td><td>Official records, looked up fresh</td></tr>
+  <tr><td>Manuals</td><td>Retrieved in sections</td></tr>
+</table>
+<p><b>Input cost</b> = sum of input tokens over all calls × price per million ÷ 1,000,000 (before any caching discount; output costs extra).</p>
+<p><a href="../lessons/0001-context-and-memory.html">Back to the lesson</a></p>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The API keeps nothing between calls, so the program resends the history, including the tool result. Picking a or d treats the model as remembering or learning from calls (M3); c has the model running tools itself (M4).",
+      "distractors": {"a": "M3", "c": "M4", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 12000,
+      "tolerance": 0,
+      "rationale": "3,000 + 4,000 + 5,000 = 12,000. Answering 5,000 counts each token once and misses that history is read again on every call."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "Retrieval puts only the relevant parts in context. Sending everything each time costs more and invites context rot; text sent in an earlier conversation is not present in later ones; training does not contain these manuals reliably.",
+      "distractors": {"b": "M3"}
+    },
+    {
+      "id": "q4",
+      "answer": "Save the preference outside the model, tied to the student, and load it into the context in the new session.",
+      "accepted": [
+        "Store it in a database or notes file and put it back into the model's input next session.",
+        "Write it to a note for that student and add the note to the context in the new session."
+      ],
+      "rationale": "Full credit needs both saving it outside the model and putting it back into the context. Only one of the two is partial. Saying the model will remember it shows M3."
+    },
+    {
+      "id": "q5",
+      "answer": "context rot",
+      "accepted": ["rot", "context-rot", "it is context rot", "it's called context rot"],
+      "rationale": "Context rot: accurate recall declines as the number of tokens in the context grows, even below the limit."
+    }
+  ]
+}
