@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <style>
+    :root { --bg: #fffdf8; --text: #1f1d1a; --rule: #e4dfd4; --accent: #9a4517; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #171614; --text: #e9e5dc; --rule: #36332e; --accent: #eaa77a; } }
+    body { background: var(--bg); color: var(--text); font-family: Charter, Georgia, serif; line-height: 1.5; max-width: 40rem; margin: 0 auto; padding: 1.5rem 1rem; }
+    h1 { font-size: 1.6rem; } h2 { font-size: 1.15rem; margin-top: 1.5rem; }
+    a { color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; vertical-align: top; padding: 0.3rem 0.5rem; border-bottom: 1px solid var(--rule); }
+    @media print { :root { --bg: #fff; --text: #000; --accent: #000; } body { font-size: 10.5pt; padding: 0; } }
+  </style>
+</head>
+<body>
+  <h1>Context and memory</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 0001</a>.</p>
+
+  <h2>Terms</h2>
+  <table>
+    <tr><th>Token</th><td>A small piece of text; the unit of size and price.</td></tr>
+    <tr><th>Context window</th><td>All the text one model call can refer to, including its reply. Limited.</td></tr>
+    <tr><th>History</th><td>The list of messages, tool requests and results the program holds and resends.</td></tr>
+    <tr><th>Compaction</th><td>Replacing older history with a summary. Can lose detail.</td></tr>
+    <tr><th>Note</th><td>Short text the model proposes, stored outside the window and loaded later.</td></tr>
+    <tr><th>Retrieval</th><td>Search material kept outside the window and add only the relevant chunks.</td></tr>
+  </table>
+
+  <h2>Cost of one request (input only)</h2>
+  <p>List the input of every call, add them up, then: cost = total input tokens &times; price per million &divide; 1,000,000. Output is billed too.</p>
+
+  <h2>Where does the original live? Stop at the first yes.</h2>
+  <ol>
+    <li>Another system owns it and keeps it current: look it up live.</li>
+    <li>Large document, needed in parts: retrieve.</li>
+    <li>Same for every student, needed on every call, small: always in context.</li>
+    <li>Needed next visit: save a record or note, and load it then.</li>
+    <li>Otherwise: this session's history only.</li>
+  </ol>
+
+  <h2>A copy already in the history</h2>
+  <ul>
+    <li>Exact text still needed: keep.</li>
+    <li>Only the outcome matters: summarize.</li>
+    <li>Done and you can get it again: clear.</li>
+    <li>Done and you cannot get it again: save or note the key fact, then clear.</li>
+  </ul>
+  <p>These two lists are a working scheme for the makerspace assistant, not an industry standard.</p>
+
+  <h2>Search</h2>
+  <p>Rule of thumb: exact codes suit keyword search; descriptions in the student's own words suit meaning (semantic) search. They can be combined.</p>
+</body>
+</html>

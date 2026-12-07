@@ -1,0 +1,200 @@
+{
+  "duration_api_ms": 1195724,
+  "stop_reason": "end_turn",
+  "session_id": "9b57208b-151e-4781-8dd4-23dba78f34cb",
+  "total_cost_usd": 4.082057970000002,
+  "usage": {
+    "input_tokens": 44,
+    "cache_creation_input_tokens": 192118,
+    "cache_read_input_tokens": 1995420,
+    "output_tokens": 42334,
+    "output_tokens_details": {
+      "thinking_tokens": 7215
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 192118,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 715,
+        "cache_read_input_tokens": 183090,
+        "cache_creation_input_tokens": 6170,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6170
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 110,
+      "outputTokens": 150576,
+      "cacheReadInputTokens": 3284444,
+      "cacheCreationInputTokens": 728071,
+      "webSearchRequests": 0,
+      "costUSD": 3.9427789000000013,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 49283,
+      "cacheCreationEphemeral5mInputTokens": 535953,
+      "cacheCreationEphemeral1hInputTokens": 192118,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 444723,
+      "outputTokens": 43378,
+      "cacheReadInputTokens": 3227,
+      "cacheCreationInputTokens": 24684,
+      "webSearchRequests": 7,
+      "costUSD": 0.13927907000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 26223,
+      "cacheCreationEphemeral5mInputTokens": 24684,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Grep",
+      "tool_use_id": "toolu_013Yn9VqN63TpE8rSTcghCfG",
+      "tool_input": {
+        "pattern": "context engineering|compaction|note-taking|just-in-time",
+        "output_mode": "content",
+        "-i": true
+      }
+    },
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_017ggudM9VAYoSPGwA79E34J",
+      "tool_input": {
+        "file_path": "/private/var/folders/mq/qq0822255w93kx4fr0g6y8s00000gn/T/p3-jji09dgh/keys/0001.json"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01K1iZJAw3q32z3kZ3ci3okw",
+      "tool_input": {
+        "command": "cat > drafts/fix1.py <<'EOF'\nimport sys\np = \"drafts/lesson-0001-context-and-memory.html\"\ns = open(p, encoding=\"utf-8\").read()\ndef rep(old, new):\n    global s\n    assert s.count(old) == 1, (s.count(old), old[:80])\n    s = s.replace(old, new)\ndef span(start, end, new):\n    \"\"\"replace from start (inclusive) up to end (exclusive)\"\"\"\n    global s\n    assert s.count(start) == 1, start[:80]\n    a = s.index(start); b = s.index(end, a)\n    s = s[:a] + new + s[b:]\n\n# A2: warm-up wording, visible misconception and check\nrep(\"Two quick recalls before anything new. Both build on what you've already shown you know: what a language model does, and the agent loop.\",\n    \"Two quick recalls before anything new, on what a language model does and on the agent loop.\")\nrep(\"<p>Keep that second answer handy.\", '''<div class=\"box misconception\">\n      <span class=\"label\">A common mix-up</span>\n      <p>\"The model runs the tool itself, one per call.\" It's tempting because we say the model \"uses\" or \"calls\" a tool. It never runs one, not even one. It writes a request, which is just text naming the tool and its inputs. Software outside the model, usually your program, does the running.</p>\n    </div>\n    <div class=\"check\" data-check>\n      <span class=\"label\">Quick check</span>\n      <p>Your assistant needs Friday's bookings. What has happened inside the model call that \"uses\" the calendar tool?</p>\n      <ul class=\"choices\">\n        <li><button type=\"button\" data-correct=\"false\" data-why=\"The model has no hands on your calendar. It only produces text.\">The model opened the calendar and read it</button></li>\n        <li><button type=\"button\" data-correct=\"true\" data-why=\"The reply is a request. Your program still has to run it and send back the result.\">The model wrote a request naming the tool</button></li>\n        <li><button type=\"button\" data-correct=\"false\" data-why=\"Not even once: running happens outside the model, after its reply.\">The model ran that one tool and no others</button></li>\n      </ul>\n      <p class=\"feedback\" aria-live=\"polite\"></p>\n      <details>\n        <summary>Show the answer</summary>\n        <p>The model wrote a request. For your tools, your program then runs it.</p>\n      </details>\n    </div>\n    <p>Keep that second answer handy.''')\n\n# T4: token estimate attribution\nrep('''As an illustration, one English token is very roughly three-quarters of a word, but this varies by model and language (<a href=\"https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them\">token counting help</a>, <a href=\"https://platform.claude.com/docs/en/about-claude/glossary\">glossary</a>). So 300 words might be around 400 tokens.''',\n '''As an illustration, one provider's rule of thumb is that an English token is roughly three-quarters of a word (<a href=\"https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them\">token counting help</a>). By that rule, 300 words is around 400 tokens. It varies by model and language, and some newer models split the same text into noticeably more tokens (<a href=\"https://platform.claude.com/docs/en/about-claude/glossary\">glossary</a>).''')\n\n# P3: valid Python\nspan(\"# Added before call 2\", \"</code></pre>\", '''# Added before call 2\nmessages += [\n  {\"role\": \"assistant\", \"content\": \"request: get_bookings(laser, Friday)\"},\n  {\"role\": \"user\", \"content\": \"tool result: Friday free 14:00-16:00\"},\n]\n\n# Added before call 3\nmessages += [\n  {\"role\": \"assistant\", \"content\": \"request: search_manual(laser, plywood)\"},\n  {\"role\": \"user\", \"content\": \"tool result: [manual section text]\"},\n]''')\n\n# T1: predict question\nrep(\"A bug makes your program drop the calendar result from the list before the next call.\",\n    \"A bug makes your program drop both the calendar request and its result from the list before the next call.\")\n\n# P2: glosses\nrep(\"Prompt caching can make repeated input considerably cheaper,\",\n    \"Prompt caching, where the service reuses an already processed opening stretch of your input, can make repeated input considerably cheaper,\")\nrep(\"and several are in beta, so learn the method first.\", \"and several are in beta (an early release that may still change), so learn the method first.\")\nrep(\"gives parts of the work to sub-agents with their own windows,\", \"gives parts of the work to sub-agents (helper agents that the main one hands tasks to), each with its own window,\")\nrep(\">glossary: RAG</a>\", \">glossary</a>\")\n\n# T3, P4, P5: keep/summarize/clear\nrep(\"C. Rule: what is being worked on right now stays exact. C: ____ because ____\", \"C. This lesson's rule of thumb: what is being worked on right now stays exact. C: ____ because ____\")\nrep(\"D. Rule: already used and re-fetchable can be cleared. Still needed? ____ Re-fetchable? ____ So D: ____\", \"D. Ask the two handover questions yourself. Will a later reply use it? ____ If so, could you get it back? ____ So D: ____ because ____\")\nrep(\"D: clear; it is no longer needed and the manual still has it.\", \"A summary would spend tokens on a settled side question, and C cleared or summarized would blur the very message being answered. D: clear; it is no longer needed and the manual still has it.\")\n\n# T4: cleared data\nspan(\"<li><strong>Cleared data.</strong>\", \"<li><strong>Money.</strong>\", '''<li><strong>Cleared data.</strong> The model no longer sees it, although in one provider's feature your program still holds the full history (<a href=\"https://platform.claude.com/docs/en/build-with-claude/context-editing\">docs</a>). My design advice: before clearing, check you can send it, save it or fetch it again. Yesterday's live temperature reading may not be fetchable.</li>\n      ''')\n\n# P2: record versus note\nrep(\"A note is kept separately so it can be loaded whenever it's useful.</p>\",\n    \"A note is kept separately so it can be loaded whenever it's useful.</p>\\n    <p>And compared with a saved record? As this lesson uses the words, a record is something your program stores by a fixed rule, such as a units setting in a named field. A note is free text the model proposes, such as what has been tried on a fault. A note is one kind of thing you save.</p>\")\n\n# P5: Dana\nrep(\"B: lost. The old history was not carried over, nothing was saved and no system holds it.\",\n    \"B: lost. The old history was not carried over, nothing was saved and no system holds it. \\\"The model will remember\\\" fails because the earlier call left nothing about Dana inside the model.\")\n\n# T1: training\nrep('''But training means further adjusting the model itself on data (<a href=\"https://platform.claude.com/docs/en/about-claude/glossary\">glossary</a>).''',\n    '''But training changes the model itself; fine-tuning, for instance, is further training on additional data (<a href=\"https://platform.claude.com/docs/en/about-claude/glossary\">glossary</a>).''')\n\n# T1, Q3: figure 3\nrep('<text x=\"320\" y=\"360\">everything else stays outside</text>', '<text x=\"320\" y=\"360\">the rest of the manual stays</text>')\nrep('<text x=\"320\" y=\"386\">and unseen by the model</text>', '<text x=\"320\" y=\"386\">outside, unseen by the model</text>')\nrep(\"Figure 3. Only the bottom box reaches the model.\", \"Figure 3. Of the manual, only the top chunks reach the model, alongside the question and instructions.\")\nrep(\"Figure 2. Older talk becomes a summary, bulky old results become placeholders, and the latest turns stay as they were.\",\n    \"Figure 2. Older talk becomes a summary, bulky old results become placeholders, and the latest turns stay as they were. Accent outlines mark text the model reads in the new, smaller history, plus the latest turns before the change.\")\n\n# P2: meaning search\nrep(\"<li><strong>Meaning search</strong> matches text with similar meaning in different words, but can miss exact terms\",\n    \"<li><strong>Meaning search</strong>, usually called semantic or embedding search, matches text with similar meaning in different words. Each chunk and the question are turned into lists of numbers that stand for their meaning, and the chunks whose numbers are closest to the question's rank highest. It can miss exact terms\")\n\n# P3: ranking case\nrep(\"<h3>Upfront or just in time</h3>\", '''<h3>Ranking, for the plywood question</h3>\n    <p>Suppose the search returns these three chunks first, best match at the top (all invented):</p>\n    <table>\n      <thead><tr><th>Rank</th><th>Chunk</th><th>Send it?</th></tr></thead>\n      <tbody>\n        <tr><td>1</td><td>\"Cutting plywood: speed, power and focus by thickness\"</td><td>Yes, it answers the setup question</td></tr>\n        <tr><td>2</td><td>\"Before cutting wood: extraction and fire watch\"</td><td>Yes, safety for this material</td></tr>\n        <tr><td>3</td><td>\"Engraving plywood: raster settings\"</td><td>No, similar words but a different job</td></tr>\n      </tbody>\n    </table>\n    <p>A program often just sends the top few by a fixed number, so chunk 3 might go along too. That's worth testing with real questions. In the earlier cost example, the 4,000-token \"section\" stands for everything the search returned: say ten chunks of about 400 tokens. Sending only the two useful ones would be about 800.</p>\n    <h3>Upfront or just in time</h3>''')\n\n# P5: E-47\nrep(\"Part 2: keyword; meaning; start with keyword search, because the page should contain the exact string E-47.\",\n    \"Part 2: keyword; meaning; start with keyword search, because the page should contain the exact string E-47. Meaning search first is weaker here: a code carries little meaning to compare, so passages about other errors can look just as close.\")\n\n# P3, T1: decision procedure\nspan(\"<h3>The questions, in order</h3>\", '<div class=\"box worked\">\\n      <span class=\"label\">Worked example: four items</span>', '''<h3>Two separate questions</h3>\n    <p><strong>Question 1: where does the original live?</strong> Go down the list and stop at the first yes.</p>\n    <ol>\n      <li>Does another system own it and keep it current? <strong>Look it up live.</strong></li>\n      <li>Is it a large document, needed only in parts? <strong>Retrieve it.</strong></li>\n      <li>Is it the same for every student, needed on every call, and small? <strong>Keep it always in context.</strong></li>\n      <li>Is it needed next visit? <strong>Save a record or note.</strong></li>\n      <li>None of these? <strong>It lives only in this session's history.</strong></li>\n    </ol>\n    <p><strong>Question 2: once a copy is in the history, how long does it stay?</strong></p>\n    <ul>\n      <li>The current task still needs the exact text: <strong>keep it</strong>.</li>\n      <li>Only the gist or outcome matters now: <strong>summarize it</strong>.</li>\n      <li>It has done its job and you could get it again: <strong>clear it</strong>.</li>\n    </ul>\n    <p>Then add one sentence on what the choice costs or risks. Every choice has a price: tokens on every call, an extra tool call and its delay, storage you must keep correct, a lost detail, or a search that can miss.</p>\n    ''')\nspan(\"<li><strong>Safety rules that apply to every answer.</strong>\", \"<li><strong>The long laser cutter manual.</strong>\", '''<li><strong>Safety rules that apply to every answer.</strong> Owned and kept current by another system? No, your team writes them. A large document needed in parts? No, assume a short list. Same for everyone, needed on every call, small? Yes. <strong>Always in context</strong>, because you can't risk a search missing them. Cost: those tokens are sent on every call, so keep the list tight.</li>\n        ''')\nspan(\"<li><strong>The long laser cutter manual.</strong>\", \"<li><strong>Friday's bookings.</strong>\", '''<li><strong>The long laser cutter manual.</strong> Owned by a live system? No, it's a stable document. Large and needed in parts? Yes. <strong>Retrieved</strong>. Risk: the search may miss the right passage.</li>\n        ''')\nrep(\"Needed for the reply being worked on now. <strong>This session's history</strong>.\",\n    \"This is a copy already in the history, so ask Question 2. The reply being written needs it exactly. <strong>Keep it in this session's history</strong>.\")\n\n# P4: fading\nspan(\"<p><strong>How to approach it:</strong> ask the questions above in order,\", \"<details>\\n        <summary>Hint 1</summary>\\n        <p>Separate \\\"needed again\", '''<p><strong>How to approach it:</strong> walk Question 1 from the top and stop at the first yes. If a copy is already sitting in the history, ask Question 2 as well. Write your answers on paper before opening anything.</p>\n      <p><strong>Part 1 (done): item (a).</strong> The training database owns it and keeps it current: first question, yes. <strong>Look it up live</strong>, because a saved copy can go stale and booking depends on it. Cost: one tool call whenever it matters.</p>\n      <p><strong>Part 2 (set up): item (b).</strong> Owned elsewhere? No. A large document? No. The same for every student? No. Needed next visit? ____. Therefore: ____. Cost or risk: ____.</p>\n      <p><strong>Part 3: item (c).</strong> Owned elsewhere? ____ Document? ____ Same for everyone? ____ Needed next visit? ____ So: ____ because ____. Cost or risk: ____.</p>\n      <p><strong>Part 4: item (d).</strong> This one needs both questions. Original (Question 1): ____. Copy in the history (Question 2: keep, summarize or clear): ____ because ____. Cost or risk: ____.</p>\n      <p><strong>Part 5: item (e).</strong> First yes in Question 1: ____. Place: ____ because ____. Cost or risk: ____.</p>\n      ''')\nrep(\"For (c), ask what the assistant would have to be given at the start of the next session to pick up where it left off.</p>\\n      </details>\",\n    \"For (c), ask what the assistant would have to be given at the start of the next session to pick up where it left off.</p>\\n      </details>\\n      <details>\\n        <summary>Hint for (d) and (e)</summary>\\n        <p>For (d), separate the log itself from the 20 pages now riding along on every call. For (e), ask how much of the manual one question about the drill press uses.</p>\\n      </details>\")\nrep(\"<strong>(d) Clear it, or reduce it to one line; re-read if needed.</strong> It is large, already used and re-fetchable.\",\n    \"<strong>(d) The original stays in its source system, looked up live; clear the copy, or reduce it to one line.</strong> The copy is large, already used and re-fetchable. Keeping it pays for 20 pages on each later call, and saving it between sessions would store a second, ageing version.\")\nrep(\"It rarely changes, it's long, and only parts are needed, when someone asks about the drill press.\",\n    \"It rarely changes, it's long, and only parts are needed, when someone asks about the drill press. Keeping it always in context would charge every unrelated question for it.\")\nopen(p, \"w\", encoding=\"utf-8\").write(s)\nEOF\npython3 -I drafts/fix1.py && rm drafts/fix1.py",
+        "description": "Apply review fixes to the lesson draft"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01Tq9wyrAPCBzzLfYiqAN3DF",
+      "tool_input": {
+        "command": "python3 -I drafts/fix1.py",
+        "description": "Apply review fixes to the lesson draft"
+      }
+    },
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_01UBfZDkJMAKkbjcEbjFCnx4",
+      "tool_input": {
+        "file_path": "/private/var/folders/mq/qq0822255w93kx4fr0g6y8s00000gn/T/p3-jji09dgh/keys/0001.json"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 7,
+    "requested": {
+      "background": 0,
+      "foreground": 7,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 7,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "grader": 1,
+      "lesson-planner": 1,
+      "references-finder": 1,
+      "lesson-writer": 1,
+      "lesson-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 81,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Riley, your 60-minute lesson on context and memory is ready: [`lessons/0001-context-and-memory.html`](lessons/0001-context-and-memory.html). Open it in a browser.\n\nIt follows one makerspace request, booking the laser cutter and setting it up for plywood, through:\n\n- what the model sees in one call\n- what your program keeps between steps, and what that costs, with a full worked calculation\n- why sending more can hurt, and how to shrink a long history\n- what survives between sessions, including notes and retrieval from long manuals\n- a final exercise where you decide where each piece of information should live, which you can reuse for your design review\n\nThe examples lean on tunneling and site work. Token counts, prices and machine details are invented for practice, so check real prices before you budget. The decision checklist near the end is my own working scheme, not an industry standard.\n\n**Also ready**\n- A five-question quiz (0002). Try it a day or two after the lesson, so you're recalling rather than rereading.\n- A one-page [cheat sheet](cheatsheets/context-and-memory.html).\n\n**Worth knowing**\n- A reviewer checked the lesson twice and I fixed what it found, though the last round of fixes wasn't re-checked. I didn't test the page's buttons or layout, and the quiz only had my own check.\n- Your two attempts at quiz 0001 still aren't graded, and this lesson covers some of the same ground. I'd get that feedback first if you want to see where you stood before reading.\n- There's a leftover file, `drafts/fix1.py`, that you can delete.\n\nAsk me about anything in the lesson that's unclear. Would you like me to grade quiz 0001 next?",
+  "ttft_ms": 922,
+  "type": "result",
+  "duration_ms": 1077669,
+  "uuid": "f2c6ba46-c3f6-4ca8-ab73-81cfa15740d3",
+  "ttft_stream_ms": 877,
+  "time_to_request_ms": 57,
+  "first_content_frame_ms": 877,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 110,
+      "outputTokens": 150576,
+      "cacheReadInputTokens": 3284444,
+      "cacheCreationInputTokens": 728071,
+      "webSearchRequests": 0,
+      "costUSD": 3.9427789000000013,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 49283,
+      "cacheCreationEphemeral5mInputTokens": 535953,
+      "cacheCreationEphemeral1hInputTokens": 192118,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 444723,
+      "outputTokens": 43378,
+      "cacheReadInputTokens": 3227,
+      "cacheCreationInputTokens": 24684,
+      "webSearchRequests": 7,
+      "costUSD": 0.13927907000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 26223,
+      "cacheCreationEphemeral5mInputTokens": 24684,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2027-01-02T08:54:26.984Z",
+  "written_at": "2026-12-07T16:10:46.042Z"
+}

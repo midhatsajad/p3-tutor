@@ -1,0 +1,35 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Saved text affects a call only if it is sent in it or fetched during it; here neither happens. The model does not remember past users, saving does not train it, and it cannot read a database by itself.",
+      "distractors": {"a": "M3", "b": "M8", "d": "M4"}
+    },
+    {
+      "id": "q2",
+      "answer": 10000,
+      "tolerance": 0,
+      "rationale": "The inputs are 2,000, then 2,500, then 5,500 tokens, which sum to 10,000. An answer of 5,500 counts only the final call and misses that earlier text is sent again."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "Retrieval puts only the returned chunks into the window; the search reading or indexing the rest does not show it to the model.",
+      "distractors": {"c": "M8", "d": "M4"}
+    },
+    {
+      "id": "q4",
+      "answer": "no",
+      "accepted": ["no.", "no, it cannot", "no it can't", "it cannot"],
+      "rationale": "Compaction replaced the original with a summary that lacks the wording, and nothing else can supply it. The model might produce a plausible message, but not reliably the real one."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "Fitting is not enough: all that input is paid for on every call, and a crowded window can reduce how accurately the model uses it.",
+      "distractors": {"a": "M7", "c": "M3"}
+    }
+  ]
+}

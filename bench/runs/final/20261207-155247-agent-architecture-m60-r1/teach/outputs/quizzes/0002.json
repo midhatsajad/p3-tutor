@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student told your assistant they are left-handed, and the program saved that whole chat to its database. On Thursday a new session starts. The program sends only the instructions and the student's new question, and there is no tool for reading old chats. What can the model use from Monday's chat?",
+      "options": [
+        {"id": "a", "text": "It recalls the chat, since models remember their past users"},
+        {"id": "b", "text": "It knows the chat, since saving it has trained the model"},
+        {"id": "c", "text": "Nothing from that chat, since none of it was sent to it"},
+        {"id": "d", "text": "It reads the chat itself, since the database now holds it"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An agent makes three model calls to handle one request. The first call's input is 2,000 tokens. Before the second call, a tool request and result totaling 500 tokens are added to the history. Before the third call, another request and result totaling 3,000 tokens are added. The program resends everything each time and removes nothing. How many input tokens are sent across all three calls combined?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your program splits a long manual into chunks, searches them, and sends the model the question with the top three chunks. The model has no other tool or copy of this manual in this call. The fact the student needs is on a page that was not among the three. What text of this manual has the model been given?",
+      "options": [
+        {"id": "a", "text": "The whole manual, since the search had to go through all of it"},
+        {"id": "b", "text": "Just the three chunks of manual text that were sent to it"},
+        {"id": "c", "text": "The needed page too, since indexing has taught it to the model"},
+        {"id": "d", "text": "The three chunks, plus any pages it then opened all by itself"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Thirty turns ago a student pasted an exact error message. The history has since been compacted, the summary says only \"student reported an extruder error\", the original message is no longer sent, and it was saved nowhere the assistant can reach. Can the model reliably quote the exact message now? Answer yes or no."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A teammate proposes using a model with a much larger context window and sending every machine manual on every call. All of it would fit, and no discounts such as caching apply. Which response is best?",
+      "options": [
+        {"id": "a", "text": "Agree, since giving a model more text improves its answers"},
+        {"id": "b", "text": "Agree, since each manual is billed only the first time sent"},
+        {"id": "c", "text": "Agree, since the model keeps the manuals after the first call"},
+        {"id": "d", "text": "Object, since calls cost more and extra text can hurt answers"}
+      ]
+    }
+  ]
+}
