@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    body { max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; font-family: Charter, Georgia, serif; line-height: 1.5; background: #fffdf8; color: #1f1d1a; }
+    h1 { font-size: 1.6rem; } h2 { font-size: 1.1rem; margin-top: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid #e4dfd4; }
+    code { background: #f3efe6; padding: 0.1em 0.3em; border-radius: 4px; }
+    @media (prefers-color-scheme: dark) { body { background: #171614; color: #e9e5dc; } th, td { border-color: #36332e; } code { background: #23211e; } a { color: #eaa77a; } }
+  </style>
+</head>
+<body>
+<h1>Context and memory in an agent</h1>
+<p>From <a href="../lessons/0001-context-and-memory.html">lesson 0001</a>. Sources: <a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>.</p>
+
+<h2>Three layers</h2>
+<table>
+  <tr><th>Layer</th><th>What it is</th><th>Lasts</th></tr>
+  <tr><td>Context</td><td>All the tokens the model sees on one call, resent every step</td><td>One session</td></tr>
+  <tr><td>Retrieval</td><td>A tool loads a page into the context when asked</td><td>Until cleared</td></tr>
+  <tr><td>Notes</td><td>Text saved outside the context, reloaded when needed</td><td>Between sessions</td></tr>
+</table>
+
+<h2>Rules of thumb</h2>
+<ul>
+  <li>Token = small chunk of text, often a word fragment. Tokens set the limit and the cost.</li>
+  <li>Each step is a new call. The program resends the history, so <code>total processed = sum of context size at each call</code>.</li>
+  <li>Cost: <code>tokens × price per million ÷ 1,000,000</code>, input and output priced separately.</li>
+  <li>Long contexts can lose accuracy (context rot): keep only what the next step needs.</li>
+  <li>Compaction summarises the whole history; tool result clearing removes only old tool output.</li>
+  <li>Retrieve large, occasionally needed text; preload only short rules needed every call; use live tools for changing data.</li>
+  <li>Save to notes only what will matter next visit and is not stored better elsewhere.</li>
+</ul>
+</body>
+</html>

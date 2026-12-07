@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Each step is a separate call and the program resends the whole history plus the new result. The model has no memory or store of its own between calls."
+    },
+    {
+      "id": "q2",
+      "answer": 3850,
+      "tolerance": 1,
+      "rationale": "Call 1 = 500. Call 2 = 500 + 50 + 1,000 = 1,550. Call 3 = 1,550 + 50 + 200 = 1,800. Total = 500 + 1,550 + 1,800 = 3,850. Adding only the pieces once (1,900) forgets that the history is resent at every call."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Just-in-time retrieval loads only the pages a question needs. Preloading or a bigger window still resends the whole manual at every call and risks context rot; a prompt cannot give the model the manual text."
+    },
+    {
+      "id": "q4",
+      "answer": "The program saved the fact in notes (a file or database) outside the context and loads it into the new session.",
+      "accepted": [
+        "it was saved in notes and loaded back in",
+        "saved to a file or database and reloaded at the next visit",
+        "notes stored outside the context",
+        "the training status is stored in a file and put back into the context"
+      ],
+      "rationale": "Context ends with the session, so the fact must be stored outside it (notes, file or database) and reloaded into the new context. An answer that says the model remembers shows the idea that memory is inside the model."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "Tool result clearing removes old raw tool output and leaves the rest. Compaction rewrites the whole history as a summary, so it changes more than the old results."
+    }
+  ]
+}

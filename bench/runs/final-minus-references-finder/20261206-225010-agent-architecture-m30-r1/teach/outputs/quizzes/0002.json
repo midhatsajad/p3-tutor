@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your makerspace assistant has already made three tool calls for one student's request. What does the model receive when the program makes its fourth model call?",
+      "options": [
+        {"id": "a", "text": "Only the newest tool result, since the model recalls the rest"},
+        {"id": "b", "text": "Only a pointer to a store that the model reads itself"},
+        {"id": "c", "text": "The earlier history plus the newest result, sent again in full"},
+        {"id": "d", "text": "Nothing new, because the model keeps its own private memory"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Illustrative sizes: the instructions plus the student's question take 500 tokens, each tool request the model writes takes 50 tokens, the first tool result takes 1,000 tokens and the second takes 200 tokens. The assistant makes three model calls, and each call is sent the full history so far (call 1 holds only the instructions and question). What is the total number of input tokens processed across the three calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant must answer from a 400-page 3D printer manual, and most questions need only one or two pages. Which design is the best fit for a small model budget?",
+      "options": [
+        {"id": "a", "text": "A search tool that loads the needed pages only when a question asks"},
+        {"id": "b", "text": "The whole manual pasted into the context at the start of every chat"},
+        {"id": "c", "text": "A larger context window so the whole manual always fits with room"},
+        {"id": "d", "text": "A longer system prompt telling the model to remember the manual"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student finished printer training on Monday. When they return the next week, the old session's context is gone. In one sentence, how can the assistant still know the training is done?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A long chat holds several old raw manual pages that the assistant no longer needs. Which technique deletes just those old tool results and keeps the rest of the history unchanged?",
+      "options": [
+        {"id": "a", "text": "Compaction, which rewrites the entire history as a short summary"},
+        {"id": "b", "text": "Preloading, which places the full manual in the starting context"},
+        {"id": "c", "text": "Note-taking, which saves facts to a file outside the context"},
+        {"id": "d", "text": "Tool result clearing, which removes old tool output from the history"}
+      ]
+    }
+  ]
+}
