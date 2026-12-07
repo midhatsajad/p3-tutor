@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "At step 2 of a session, a manual search returned a torque value that nobody has repeated since. At step 6, the program has removed that search result from what it sends, and the student asks for the value. The model has no other source for it in this call. What is true of the model on this call?",
+      "options": [
+        {"id": "a", "text": "It still recalls that value from reading it earlier"},
+        {"id": "b", "text": "It now knows that value from training on it"},
+        {"id": "c", "text": "It lacks that value unless the program supplies it"},
+        {"id": "d", "text": "It finds that value stored inside its context window"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An agent makes three model calls for one request. The first call's input is 2,000 tokens of instructions and tool descriptions plus a 100-token question. Before each later call, 400 more tokens (a tool request and its result) are added, and everything earlier is sent again. Nothing is removed or cached. How many input tokens are sent in total across the three calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A makerspace assistant uses retrieval over a long CNC router manual. A student asks how to clamp thin stock. What does retrieval do?",
+      "options": [
+        {"id": "a", "text": "It retrains the model on the whole manual"},
+        {"id": "b", "text": "It adds only relevant passages to the input"},
+        {"id": "c", "text": "It sends the whole manual with every call"},
+        {"id": "d", "text": "It lets the model open files by itself"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A long session is close to filling the context window, so the program replaces the older part of the conversation with a summary and carries on from there. In one word, what is this technique called?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Last week your program stored the note \"prefers ABS\" for a student. In today's new session it neither adds the note to the input nor offers a tool that reads it. What can the model do with that note?",
+      "options": [
+        {"id": "a", "text": "Nothing, since the note never enters its input"},
+        {"id": "b", "text": "Use it, since saved notes are always visible"},
+        {"id": "c", "text": "Use it, since saving the note retrained it"},
+        {"id": "d", "text": "Use it, since it remembers last week's chat"}
+      ]
+    }
+  ]
+}

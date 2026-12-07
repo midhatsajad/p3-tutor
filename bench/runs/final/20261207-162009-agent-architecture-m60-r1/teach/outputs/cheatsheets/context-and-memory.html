@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <style>
+    :root { --bg: #fffdf8; --text: #1f1d1a; --rule: #e4dfd4; --accent: #9a4517; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #171614; --text: #e9e5dc; --rule: #36332e; --accent: #eaa77a; } }
+    body { max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; background: var(--bg); color: var(--text);
+           font-family: Charter, Georgia, serif; line-height: 1.5; }
+    a { color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem; border-bottom: 1px solid var(--rule); }
+    @media print { body { color: #000; background: #fff; font-size: 11pt; } }
+  </style>
+</head>
+<body>
+  <h1>Context and memory</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 0001</a>.</p>
+  <table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>Token</td><td>Unit of text a model reads and writes</td></tr>
+    <tr><td>Context</td><td>What the model is given for one call</td></tr>
+    <tr><td>Context window</td><td>Size limit for one call, reply included</td></tr>
+    <tr><td>Context rot</td><td>Recall tends to worsen as context grows</td></tr>
+    <tr><td>Tool result clearing</td><td>Stop sending old, used results</td></tr>
+    <tr><td>Compaction</td><td>Replace older history with a summary; details can be lost</td></tr>
+    <tr><td>Short-term memory</td><td>This session's history</td></tr>
+    <tr><td>Long-term memory</td><td>Stored across sessions; unseen until loaded</td></tr>
+    <tr><td>Note</td><td>Short text the agent writes to storage; can go stale</td></tr>
+    <tr><td>Retrieval</td><td>Find relevant parts of documents and add them to the input; can miss</td></tr>
+  </table>
+  <h2>Input cost</h2>
+  <p><code>cost = total input tokens across all calls × price per million ÷ 1,000,000</code></p>
+  <p>Resent history is counted again on every call. Output is billed separately; caching can lower the price.</p>
+  <h2>Where should a piece of information go?</h2>
+  <ol>
+    <li>Needed on nearly every call, and small? Keep it in context.</li>
+    <li>Must survive the session? Store it outside the window, and load it.</li>
+    <li>Changes, and an official system owns it? Read it from that system when needed.</li>
+    <li>Large document, small part needed? Retrieve.</li>
+    <li>Used and not needed again? Drop it.</li>
+  </ol>
+  <p>These placement questions are a working aid for your design, not a standard.</p>
+  <p>Source: <a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>.</p>
+</body>
+</html>

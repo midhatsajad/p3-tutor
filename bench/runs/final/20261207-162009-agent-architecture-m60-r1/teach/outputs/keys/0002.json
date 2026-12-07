@@ -1,0 +1,35 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "A call works from its input and training. A result the program no longer sends is not available unless it is sent or fetched again.",
+      "distractors": {"a": "M9", "b": "M11", "d": "M9"}
+    },
+    {
+      "id": "q2",
+      "answer": 7500,
+      "tolerance": 0,
+      "rationale": "Calls are 2,100, 2,500 and 2,900 tokens, 7,500 in total. An answer of 2,900 counts only the last call, as if resent text were free (M8)."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "Retrieval finds the relevant parts of documents held outside the window and adds those parts to the input.",
+      "distractors": {"a": "M11", "c": "M12", "d": "M4"}
+    },
+    {
+      "id": "q4",
+      "answer": "compaction",
+      "accepted": ["context compaction", "compacting", "compaction of the context", "conversation compaction"],
+      "rationale": "Compaction replaces older history with a summary. Tool result clearing instead removes particular old results."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "Saved memory affects a call only when the program puts it into the input or the model reads it through a tool.",
+      "distractors": {"b": "M10", "c": "M10", "d": "M3"}
+    }
+  ]
+}
