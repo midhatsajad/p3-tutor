@@ -55,7 +55,7 @@ The lesson improved in structure, practical application, and separation of respo
 Which components did `final` keep and which did it drop, and what rule did you use to decide?
 Then name one change anywhere on the ladder that did not pay off: what you expected, what you measured, and what you did about it.
 
-TODO: your answer to prompt 4.
+I kept all 11 skills and subagents in the final configuration because each served a role in the teaching, tutoring, assessment, or review pipeline; I did not permanently drop any components. When I added the grade-reviewer in c2-review, I expected it to catch grading errors and improve the quality of feedback explanations. However, the grade job's cost increased from $0.43 to $1.05 per run, while the objective grading metrics remained unchanged. The blind comparison favored the baseline 18–6, although the review loop shortened feedback summaries from 95 and 97 words to 79 and 87 words; I retained it in final despite this mixed evidence.
 
 ---
 
@@ -64,7 +64,7 @@ TODO: your answer to prompt 4.
 Which component did you remove, and what did you predict would happen to quality and to cost before you ran it?
 Then the result, with the numbers of the ablation's run beside `final`'s, and what one run lets you claim and what it does not.
 
-TODO: your answer to prompt 5.
+I tested the references-finder by removing it from the teach pipeline in the final-minus-references-finder ablation. I did not record a prediction before the run. The ablation used 2.52M tokens, took 10.5 minutes, and cost $2.09; final's two teaching runs used 2.56–4.09M tokens, averaged 10.4 minutes and $2.22, and had a mean length ratio of 0.93, compared with 0.936 in the ablation. Factual accuracy was 1.00 in both, with no misconceptions or dead links; since this was only one ablation run and source traceability was not measured, I can say that removing the finder showed no measurable decline in the evaluated lesson metrics in this run, but I cannot conclude that it has no value or that the result would repeat.
 
 ---
 
@@ -74,7 +74,7 @@ You reviewed `final` openly, knowing you built it, and then compared it with `c0
 Give the blind tally for each job, and say where it agreed with your open reviews and where it did not.
 Where they disagreed, say what you think happened.
 
-TODO: your answer to prompt 6.
+The blind results were mixed: teach was tied 1–1, quiz favored final 2–0, grade favored c0-baseline 18–6, and tutor narrowly favored final 7–5. The quiz and tutor results generally agree with my open reviews, where I rated final's quiz coverage 5, feedback usefulness 5, and personalization 5. The grade result disagrees with my open ratings of feedback usefulness (5), explains enough (4), and personalization (5); I think baseline often gave more direct, step-by-step explanations, concrete examples, and feedback that built on the learner's own reasoning, while final's summaries were shorter. The teach result is inconclusive: my open ratings were positive, but the blind comparison showed no preference.
 
 ---
 
@@ -84,7 +84,7 @@ You tuned the tutor on the shared topic only.
 On your test topic, did `final` still beat `c0-baseline`, and was the gain smaller, the same, or larger than on the shared topic?
 Give one number or one quote from each config's output on it.
 
-TODO: your answer to prompt 7.
+Final did not consistently beat c0-baseline on the held-out test topic, rock-mass-classification (RMR89). Its lesson factual-correctness gain was larger than on the shared topic (0.67 to 1.00, compared with 0.83 to 1.00), and quiz key agreement improved only on the test topic (0.67 to 1.00, compared with 1.00 to 1.00 on the shared topic); however, grading fell from 1.00 to 0.83 and tutor behavior fell from 0.75 to 0.50. The baseline tutor gave a more detailed example: "That gives a final RMR of 53," while final used a different example: "An unfavourable set (−10) gives a final RMR of 50." Both replies invented input values instead of asking the learner for the missing information, so neither passed the tutor test; the results show larger lesson and quiz gains, but weaker grading and tutoring on the held-out topic.
 
 ---
 
@@ -94,7 +94,7 @@ The bench's judge scored your lessons' facts and your tutor's replies.
 Label ten of the items it judged yourself, before you look at its verdicts.
 On how many of the ten did you agree with it, and what was one disagreement about?
 
-TODO: your answer to prompt 8.
+I independently labeled all ten items and agreed with the judge on 9 of 10. My one disagreement was F3.4: I marked it present and correct because the lesson explains that context adds to token costs, caching makes repeated text cheaper but not free, and long contexts can reduce recall reliability. The judge marked it not present because the lesson never explicitly says that longer context increases the time taken by a model call. Looking back, I think the judge's distinction is reasonable because F3.4 includes call time as well as cost and reliability.
 
 ---
 
