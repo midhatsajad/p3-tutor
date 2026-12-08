@@ -1,0 +1,164 @@
+{
+  "duration_api_ms": 310148,
+  "stop_reason": "end_turn",
+  "session_id": "bdacd425-1b1b-42e1-a13a-89f742ae6cf5",
+  "total_cost_usd": 0.9126964550000001,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 91105,
+    "cache_read_input_tokens": 650617,
+    "output_tokens": 38904,
+    "output_tokens_details": {
+      "thinking_tokens": 4121
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 91105,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 625,
+        "cache_read_input_tokens": 101877,
+        "cache_creation_input_tokens": 274,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 274
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 38904,
+      "cacheReadInputTokens": 650617,
+      "cacheCreationInputTokens": 91105,
+      "webSearchRequests": 0,
+      "costUSD": 0.8185617,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4121,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 91105,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 105068,
+      "outputTokens": 13545,
+      "cacheReadInputTokens": 3433,
+      "cacheCreationInputTokens": 54569,
+      "webSearchRequests": 7,
+      "costUSD": 0.09413475500000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5281,
+      "cacheCreationEphemeral5mInputTokens": 54569,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01FZa84LooRHy94TcKAQsbet",
+      "tool_input": {
+        "command": "python3 -I -c '\nimport re,json\nh=open(\"lessons/0001-context-and-memory.html\").read()\nt=re.sub(r\"(?s)<(script|style)\\b.*?</\\1>\",\" \",h)\nprint(len(re.sub(r\"<[^>]+>\",\" \",t).split()))\nfor f in [\"quizzes/0002.json\",\"keys/0002.json\"]: json.load(open(f))\nprint(\"json ok\")'",
+        "description": "Count lesson words and validate quiz JSON"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 40,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've written your 60-minute lesson on context and memory: `lessons/0001-context-and-memory.html`. Open it in a browser.\n\nIt follows your makerspace assistant through:\n- **Context window:** what tokens are, what takes up space, and why fuller isn't better.\n- **Between steps:** your program keeps the history and resends it, with a fully worked cost calculation.\n- **Long tasks:** clearing old tool results and summarizing history, including when summarizing pays off.\n- **Between sessions:** agent notes versus official records such as training status.\n- **Retrieval:** finding the right manual page, and testing whether your search actually finds it.\n- **Design practice:** deciding where each piece of information should live.\n\nThe examples lean on tunneling and site work, and the practice problems have hints and solutions. The prices and most token sizes are made up for practice, so use real counts and prices before your design review.\n\nThere's also a one-page cheat sheet at `cheatsheets/context-and-memory.html`, and the sources are listed in `RESOURCES.md`.\n\n**Length:** by a rough count, the reading alone comes in under 60 minutes, with the practice exercises making up the rest. I couldn't run an exact word count or validate the quiz files, because that command needed approval.\n\n**Quiz:** quiz 0002 (five questions) is ready when you are; it'll tell you more if you wait a day or two. Your two attempts at quiz 0001 also haven't been graded, so ask if you'd like feedback on them.\n\nAsk me about anything in the lesson that's unclear. Which part of your assistant are you least sure where to put?",
+  "ttft_ms": 1357,
+  "type": "result",
+  "duration_ms": 284183,
+  "uuid": "cc1706ec-4e73-4f14-9151-69495ef410a0",
+  "ttft_stream_ms": 659,
+  "time_to_request_ms": 89,
+  "first_content_frame_ms": 660,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 38904,
+      "cacheReadInputTokens": 650617,
+      "cacheCreationInputTokens": 91105,
+      "webSearchRequests": 0,
+      "costUSD": 0.8185617,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4121,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 91105,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 105068,
+      "outputTokens": 13545,
+      "cacheReadInputTokens": 3433,
+      "cacheCreationInputTokens": 54569,
+      "webSearchRequests": 7,
+      "costUSD": 0.09413475500000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 5281,
+      "cacheCreationEphemeral5mInputTokens": 54569,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2027-01-02T08:54:26.984Z",
+  "written_at": "2026-12-08T01:25:21.268Z"
+}

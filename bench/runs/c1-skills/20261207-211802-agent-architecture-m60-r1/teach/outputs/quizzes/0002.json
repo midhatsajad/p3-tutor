@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday your program saves a note that a student is left-handed. What must be true for that note to shape the model's answer in a new session on Thursday?",
+      "options": [
+        {"id": "a", "text": "The model has absorbed the fact from Monday's chat"},
+        {"id": "b", "text": "The context window is large enough to span both days"},
+        {"id": "c", "text": "The program places the note into the model's input"},
+        {"id": "d", "text": "The same model is used on Monday and on Thursday"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A request takes three model calls, and each call re-sends everything before it. The system prompt and tools are 2,000 tokens and the question is 100. Call 1 outputs a 50-token tool request, whose result is 400 tokens. Call 2 outputs a 50-token tool request, whose result is 1,000 tokens. Call 3 writes the answer. Nothing is trimmed or added otherwise. What is the total number of input tokens across all three calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A conversation is close to filling the context window, so the program summarizes it and starts a fresh context from that summary. What is the one-word name for this technique?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student asks about error code E-47. The manual has a section listing that exact code, but your meaning-based (embedding) search keeps returning general troubleshooting pages instead. Which change targets this problem best?",
+      "options": [
+        {"id": "a", "text": "Add keyword search alongside the embedding search"},
+        {"id": "b", "text": "Switch to a model with a much bigger context window"},
+        {"id": "c", "text": "Save the student's question in their long-term notes"},
+        {"id": "d", "text": "Summarize the conversation before running the search"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Mid-session, the program removes an old manual passage from the messages it sends, leaving only the note \"searched router manual, page 22\". The student then asks for an exact feed rate printed in that passage. What has to happen for a grounded answer?",
+      "options": [
+        {"id": "a", "text": "The model recalls the figure, since it already read that passage"},
+        {"id": "b", "text": "The page is fetched again and placed into the model's input"},
+        {"id": "c", "text": "The model rebuilds the figure from the wording of the short note"},
+        {"id": "d", "text": "The service restores the passage, since it was sent once before"}
+      ]
+    }
+  ]
+}

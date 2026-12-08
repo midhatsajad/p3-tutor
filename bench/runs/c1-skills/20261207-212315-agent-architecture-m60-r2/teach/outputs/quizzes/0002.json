@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Tuesday a student tells your assistant they are left-handed. On Friday they start a new conversation. You have built no storage that carries anything between conversations, and the service adds none. What will the model have available about this on Friday?",
+      "options": [
+        {"id": "a", "text": "The fact, because the model recalls its earlier chats"},
+        {"id": "b", "text": "Nothing, because no saved text reaches the new context"},
+        {"id": "c", "text": "The fact, because Tuesday's chat retrained the model"},
+        {"id": "d", "text": "The fact, because the context window stays open all week"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An agent handles one request with two model calls. The system prompt and tool definitions total 1,000 tokens and the question is 200 tokens. Call 1 outputs a 100-token tool request, and the tool returns 700 tokens. Call 2 outputs a 300-token answer. Each call's input contains the system prompt, tool definitions, question and all earlier outputs and tool results. How many input tokens are sent in total across both calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A long conversation is close to filling the context window. Your program replaces the older messages with a shorter summary of them and carries on. What is the one-word name for this technique?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your makerspace has 2,000 pages of manuals, more than your model's context window can hold. A student asks how to replace the filter on one machine. Which design fits best?",
+      "options": [
+        {"id": "a", "text": "Send every manual on each call and let the model skim"},
+        {"id": "b", "text": "Send no manual text and rely on what the model learned"},
+        {"id": "c", "text": "Search the manuals and send only the passages that match"},
+        {"id": "d", "text": "Send all manuals once and expect later calls to recall"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "During a 40-step task, your agent must keep track of which of 12 machines it has already inspected, even if older history gets summarized or removed. Which approach is most dependable?",
+      "options": [
+        {"id": "a", "text": "Have it keep a checklist outside the context and reread it"},
+        {"id": "b", "text": "Have it trust the model to remember each finished machine"},
+        {"id": "c", "text": "Choose a larger window and assume nothing will be missed"},
+        {"id": "d", "text": "Tell it in the system prompt to never forget any machine"}
+      ]
+    }
+  ]
+}

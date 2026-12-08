@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: context and memory</title>
+<style>
+:root{--bg:#fffdf8;--text:#1f1d1a;--rule:#e4dfd4;--accent:#9a4517;--code-bg:#f3efe6}
+@media (prefers-color-scheme:dark){:root{--bg:#171614;--text:#e9e5dc;--rule:#36332e;--accent:#eaa77a;--code-bg:#23211e}}
+body{background:var(--bg);color:var(--text);font-family:Charter,Georgia,serif;line-height:1.5;max-width:40rem;margin:0 auto;padding:2rem 1rem}
+h1,h2{line-height:1.25}h2{font-size:1.1rem;color:var(--accent)}a{color:var(--accent)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--rule);padding:.3rem .5rem}
+pre{background:var(--code-bg);padding:.75rem;white-space:pre-wrap}
+@media print{:root{--bg:#fff;--text:#000;--rule:#ccc;--accent:#000;--code-bg:#f2f2f2}body{font-size:10.5pt;padding:0}}
+</style>
+</head>
+<body>
+<h1>Context and memory</h1>
+<p><a href="../lessons/0001-context-and-memory.html">Full lesson</a>. The model sees only what is in its input.</p>
+<h2>Terms</h2>
+<table>
+<tr><td>Context window</td><td>Most tokens one call can handle</td></tr>
+<tr><td>Context</td><td>What is in the input for this call</td></tr>
+<tr><td>Short-term memory</td><td>Message history of one session, re-sent by the program</td></tr>
+<tr><td>Long-term memory</td><td>Saved outside the window, read back in later sessions</td></tr>
+<tr><td>Retrieval</td><td>Search documents, add only relevant chunks</td></tr>
+<tr><td>Compaction</td><td>Summarize a nearly full context and restart from the summary</td></tr>
+</table>
+<h2>Cost</h2>
+<pre>cost = (total input × input price + total output × output price) ÷ 1,000,000
+total = summed over every call; prices are per million tokens
+rough size: 400 tokens per page</pre>
+<h2>Where should it live?</h2>
+<ol>
+<li>Not needed for this call: leave it out.</li>
+<li>Has an official live source (calendar, training record): tool lookup.</li>
+<li>Large documents (manuals): retrieval.</li>
+<li>Useful later, no other home: dated note, keyed to the signed-in user.</li>
+</ol>
+<h2>Trimming</h2>
+<table>
+<tr><th>Move</th><th>Risk</th></tr>
+<tr><td>Clear old tool results, keep a stub</td><td>Must fetch again</td></tr>
+<tr><td>Compact</td><td>Summary drops something vital</td></tr>
+<tr><td>Keep last N messages</td><td>Loses old but important facts</td></tr>
+</table>
+<h2>Retrieval checks</h2>
+<ul>
+<li>Chunk along headings; keep warnings with their numbers; label page and version.</li>
+<li>Keyword search for exact codes; embeddings for meaning; combine if needed.</li>
+<li>Test with real questions and count correct pages.</li>
+</ul>
+</body>
+</html>

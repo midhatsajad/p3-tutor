@@ -1,0 +1,34 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Information crosses sessions only if something saves it and loads it into the new context. Choosing a, c or d treats memory as automatic.",
+      "distractors": {"a": "M3", "c": "M3", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 3200,
+      "tolerance": 0,
+      "rationale": "Call 1 input is 1,000 + 200 = 1,200. Call 2 input is 1,200 + 100 + 700 = 2,000. Total 3,200. An answer of 2,000 counts only the last call; 3,600 adds the final answer's output."
+    },
+    {
+      "id": "q3",
+      "answer": "compaction",
+      "accepted": ["compacting", "context compaction", "compact"],
+      "rationale": "Compaction summarizes older history and continues with the summary. 'Summarization' describes the action but is not the term; treat it as partial."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "Retrieval puts only the relevant passages into the context. The manuals do not fit whole, training is not a reliable source for them, and calls do not recall earlier input.",
+      "distractors": {"d": "M3"}
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "A note stored outside the context survives trimming and compaction and can be read back. A bigger window or a firmer instruction does not guarantee the information is kept."
+    }
+  ]
+}

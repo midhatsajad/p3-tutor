@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: context and memory</title>
+<style>
+:root{--bg:#fffdf8;--text:#1f1d1a;--rule:#e4dfd4;--accent:#9a4517}
+@media (prefers-color-scheme:dark){:root{--bg:#171614;--text:#e9e5dc;--rule:#36332e;--accent:#eaa77a}}
+body{background:var(--bg);color:var(--text);font-family:Charter,Georgia,serif;line-height:1.45;max-width:42rem;margin:0 auto;padding:1.5rem}
+a{color:var(--accent)}table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--rule);padding:.3rem .5rem}
+@media print{:root{--bg:#fff;--text:#000;--rule:#ccc;--accent:#000}body{font-size:10.5pt;padding:0}}
+</style>
+</head>
+<body>
+<h1>Context and memory</h1>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Token</td><td>Chunk of text; the unit of size and price</td></tr>
+<tr><td>Context window</td><td>All the model can work with on one call, output included</td></tr>
+<tr><td>Context rot</td><td>Recall gets worse as the context grows</td></tr>
+<tr><td>Short-term memory</td><td>History your program keeps and resends within a session</td></tr>
+<tr><td>Long-term memory</td><td>Saved outside the window; loaded in a later session</td></tr>
+<tr><td>Compaction</td><td>Replace older history with a summary (lossy)</td></tr>
+<tr><td>Notes</td><td>Agent writes outside the window, reads back later</td></tr>
+<tr><td>Retrieval</td><td>Search a source; add only relevant pieces</td></tr>
+</table>
+<h2>Where does this information go?</h2>
+<ol>
+<li>Needed every call: short fixed context.</li>
+<li>Changes often or has an official owner: query it live.</li>
+<li>Large reference material: retrieve pieces.</li>
+<li>Must survive the session: save it. Otherwise history is enough.</li>
+</ol>
+<h2>Cost and size</h2>
+<p><strong>Cost</strong> = (sum of all input tokens × input price + sum of all output tokens × output price) ÷ 1,000,000, with prices per million tokens.</p>
+<p><strong>Fullest window</strong> = input of the largest call + that call's output.</p>
+<p>Planning guess: about 400 tokens per page. Count real tokens before deciding.</p>
+<p><a href="../lessons/0001-context-and-memory.html">Back to the lesson</a></p>
+</body>
+</html>
