@@ -1,0 +1,168 @@
+{
+  "session": "20261208-012738-teach",
+  "job": "teach",
+  "topic": "agent-architecture",
+  "configs": [
+    "c1-skills",
+    "final"
+  ],
+  "created_at": "2026-12-08T01:27:38Z",
+  "minutes": 10,
+  "quick": false,
+  "teach_only": true,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261207-162013-agent-architecture-m10-r1",
+        "20261207-204803-agent-architecture-m10-r1"
+      ],
+      "item": "teach"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261207-162245-agent-architecture-m10-r2",
+        "20261207-210049-agent-architecture-m10-r2"
+      ],
+      "item": "teach"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "left",
+      "reason": "Left explains the core distinction between context, saved memory, and retrieval in a more focused sequence, with a useful worked example; right is more comprehensive but too dense for the stated 10-minute duration.",
+      "could_tell": false,
+      "picked_at": "2026-12-08T01:29:38Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "right",
+      "reason": "Right breaks the concepts into clearer sections, checks understanding as it goes, and ends with a practical summary table that I could use in a design review.",
+      "could_tell": false,
+      "picked_at": "2026-12-08T01:30:40Z"
+    }
+  ],
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-08T01:33:47Z",
+    "wins": {
+      "c1-skills": 2,
+      "final": 0
+    },
+    "ties": 0,
+    "non_tie": 2,
+    "p_value": 0.5,
+    "could_tell": {
+      "yes": 0,
+      "pairs": 2,
+      "share": 0.0
+    },
+    "reasons": {
+      "c1-skills": [
+        {
+          "pair_id": "001",
+          "item": "teach",
+          "reason": "Left explains the core distinction between context, saved memory, and retrieval in a more focused sequence, with a useful worked example; right is more comprehensive but too dense for the stated 10-minute duration."
+        },
+        {
+          "pair_id": "002",
+          "item": "teach",
+          "reason": "Right breaks the concepts into clearer sections, checks understanding as it goes, and ends with a practical summary table that I could use in a design review."
+        }
+      ],
+      "final": [],
+      "tie": []
+    },
+    "no_reason": 0,
+    "objective": {
+      "c1-skills": {
+        "teach_facts_correct": [
+          0.8333,
+          0.8333
+        ],
+        "teach_misconceptions": [
+          0,
+          0
+        ],
+        "teach_length_ratio": [
+          0.913,
+          1.08
+        ],
+        "teach_dead_links": [
+          0,
+          0
+        ]
+      },
+      "final": {
+        "teach_facts_correct": [
+          0.8333,
+          0.8333
+        ],
+        "teach_misconceptions": [
+          0,
+          0
+        ],
+        "teach_length_ratio": [
+          1.205,
+          1.162
+        ],
+        "teach_dead_links": [
+          0,
+          0
+        ]
+      }
+    },
+    "cost": {
+      "c1-skills": {
+        "runs": 2,
+        "scenarios": 2,
+        "tokens": [
+          557883,
+          417717
+        ],
+        "output": [
+          28158,
+          26904
+        ],
+        "minutes": [
+          2.35,
+          2.51
+        ],
+        "subagents": [
+          2,
+          1
+        ],
+        "cost": [
+          0.499773,
+          0.512281
+        ]
+      },
+      "final": {
+        "runs": 2,
+        "scenarios": 2,
+        "tokens": [
+          3323766,
+          2774489
+        ],
+        "output": [
+          144521,
+          124107
+        ],
+        "minutes": [
+          12.56,
+          11.41
+        ],
+        "subagents": [
+          7,
+          7
+        ],
+        "cost": [
+          2.851797,
+          2.633249
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "session": "20261208-013042-teach",
+  "job": "teach",
+  "topic": "agent-architecture",
+  "configs": [
+    "c1-skills",
+    "final"
+  ],
+  "created_at": "2026-12-08T01:30:42Z",
+  "minutes": 60,
+  "quick": false,
+  "teach_only": true,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261207-211802-agent-architecture-m60-r1",
+        "20261207-155247-agent-architecture-m60-r1"
+      ],
+      "item": "teach"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261207-212315-agent-architecture-m60-r2",
+        "20261207-162009-agent-architecture-m60-r1"
+      ],
+      "item": "teach"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "left",
+      "reason": "Left explains the concepts in a more connected progression, with useful worked calculations and practical examples that help me understand how to make context and memory design decisions.",
+      "could_tell": false,
+      "picked_at": "2026-12-08T01:31:59Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "right",
+      "reason": "Right breaks the topic into clearer stages and provides more frequent opportunities to apply the concepts, making the lesson easier to follow and practice.",
+      "could_tell": false,
+      "picked_at": "2026-12-08T01:33:38Z"
+    }
+  ],
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-08T01:33:57Z",
+    "wins": {
+      "c1-skills": 1,
+      "final": 1
+    },
+    "ties": 0,
+    "non_tie": 2,
+    "p_value": 1.0,
+    "could_tell": {
+      "yes": 0,
+      "pairs": 2,
+      "share": 0.0
+    },
+    "reasons": {
+      "c1-skills": [
+        {
+          "pair_id": "001",
+          "item": "teach",
+          "reason": "Left explains the concepts in a more connected progression, with useful worked calculations and practical examples that help me understand how to make context and memory design decisions."
+        }
+      ],
+      "final": [
+        {
+          "pair_id": "002",
+          "item": "teach",
+          "reason": "Right breaks the topic into clearer stages and provides more frequent opportunities to apply the concepts, making the lesson easier to follow and practice."
+        }
+      ],
+      "tie": []
+    },
+    "no_reason": 0,
+    "objective": {
+      "c1-skills": {
+        "teach_facts_correct": [
+          0.8333,
+          0.8333
+        ],
+        "teach_misconceptions": [
+          0,
+          0
+        ],
+        "teach_length_ratio": [
+          0.757,
+          0.722
+        ],
+        "teach_dead_links": [
+          0,
+          0
+        ]
+      },
+      "final": {
+        "teach_facts_correct": [
+          0.8333,
+          1.0
+        ],
+        "teach_misconceptions": [
+          0,
+          0
+        ],
+        "teach_length_ratio": [
+          0.956,
+          0.877
+        ],
+        "teach_dead_links": [
+          0,
+          0
+        ]
+      }
+    },
+    "cost": {
+      "c1-skills": {
+        "runs": 2,
+        "scenarios": 2,
+        "tokens": [
+          842013,
+          957261
+        ],
+        "output": [
+          52275,
+          52449
+        ],
+        "minutes": [
+          5.02,
+          4.75
+        ],
+        "subagents": [
+          1,
+          1
+        ],
+        "cost": [
+          0.894176,
+          0.912696
+        ]
+      },
+      "final": {
+        "runs": 2,
+        "scenarios": 2,
+        "tokens": [
+          4679213,
+          4539264
+        ],
+        "output": [
+          193954,
+          199951
+        ],
+        "minutes": [
+          17.97,
+          17.74
+        ],
+        "subagents": [
+          7,
+          7
+        ],
+        "cost": [
+          4.082058,
+          3.818178
+        ]
+      }
+    }
+  }
+}
