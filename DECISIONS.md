@@ -104,4 +104,4 @@ What you tried, what it showed, and the one number that says so.
 For the length study, give the outcome your `PREREG.md` rule points to.
 If you did not take a stretch, write "No stretch."
 
-TODO: your answer to prompt 9.
+The length study did not support my hypothesis that c1-skills would lose more factual accuracy than final as lesson length increased from 10 to 60 minutes. The difference between the configurations' changes in teach_facts_correct was 0.083, below my preregistered threshold of Δ = 0.167, so the applicable Section 4 outcome is "they differ by less than Δ": no difference as large as one target fact was observed in these runs. Blind preferences were inconclusive at both lengths, while final used 5.16 times as many tokens per estimated lesson minute at 10 minutes and 4.13 times as many at 60 minutes.
