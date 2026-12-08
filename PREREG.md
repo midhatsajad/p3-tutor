@@ -142,7 +142,15 @@ Which row of the table in section 4 is it?
 Did the lessons meet their lengths, and what did the cost per minute of lesson do?
 What would you do next, and what would you want a reader to take from this?
 
-TODO: your outcome.
+The primary measure, teach_facts_correct, showed that c1-skills averaged 0.833 at both 10 and 60 minutes, while final averaged 0.833 at 10 minutes and 0.917 at 60 minutes. The change was therefore 0.000 for c1-skills and +0.083 for final, a difference of 0.083. This is less than the preregistered Δ of 0.167, so the applicable row in Section 4 is: "they differ by less than Δ." I therefore found no difference as large as one target fact in factual-accuracy change on these runs. The hypothesis was not supported: c1-skills did not lose factual accuracy as lesson length increased. The 60-minute ranges overlapped (0.833 for c1-skills and 0.833–1.000 for final).
+
+The blind comparison favored c1-skills 2–0 at 10 minutes and was tied 1–1 at 60 minutes. I could not identify the configuration in any of the four pairs. Neither comparison was statistically conclusive with only two non-tie picks; the results provide a descriptive preference signal rather than strong evidence of a preference.
+
+All eight runs met the preregistered length-accuracy band of 0.6–1.5. The mean length ratios were approximately 1.00 and 0.74 for c1-skills at 10 and 60 minutes, respectively, and 1.18 and 0.92 for final. Thus, c1-skills was closer to the requested length at 10 minutes, while final was closer at 60 minutes. No cell was flagged as inconclusive for length.
+
+Final used more tokens per estimated lesson minute than c1-skills at both lengths: approximately 257,300 versus 49,900 at 10 minutes, and 83,900 versus 20,300 at 60 minutes. The final-to-c1-skills overhead ratio decreased from 5.16 to 4.13, indicating that its relative overhead became smaller as lesson length increased, although final remained substantially more resource-intensive. Its mean list-price cost per run was $2.74 at 10 minutes and $3.95 at 60 minutes, compared with $0.51 and $0.90 for c1-skills.
+
+The secondary checks showed no misconceptions or dead links in any run, and the judge's level-fit rating was 4 throughout. I would next examine whether the additional planning and review stages in final improve learning outcomes enough to justify their higher cost, using learner performance or a larger set of blind comparisons rather than relying only on judged factual coverage. The main takeaway is that final maintained factual accuracy at longer lengths, but this small study did not show an improvement as large as the preregistered threshold, and it required substantially more resources.
 
 ---
 
