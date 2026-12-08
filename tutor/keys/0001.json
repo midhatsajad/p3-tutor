@@ -3,32 +3,33 @@
   "items": [
     {
       "id": "q1",
-      "answer": "c",
-      "rationale": "Above the maximum the chamber pushes the cover up (blow-out) and the support medium escapes, after which the pressure falls below the minimum and the face can collapse. Option a shows M1; b and d are risks of too little pressure, so picking them confuses the two limits (M3).",
-      "distractors": {"a": "M1", "b": "M3", "d": "M3"}
+      "answer": 0.0117,
+      "tolerance": 0.0003,
+      "rationale": "s = exp((GSI - 100)/(9 - 3D)) = exp(-40/9) = exp(-4.444) = 0.01174. An answer near 0.6 reads GSI as a fraction of intact strength (M3)."
     },
     {
       "id": "q2",
-      "answer": 225,
-      "tolerance": 2,
-      "rationale": "sigma_v = 20 x 15 = 300 kPa; u = 10 x 15 = 150 kPa; sigma'_v = 150 kPa; sigma'_h = 0.3 x 150 = 45 kPa; p_min = 1.5 x 45 + 1.05 x 150 = 67.5 + 157.5 = 225 kPa. An answer of 135 applies K to the total stress and leaves out the water term (M2); 112.5 omits the water term."
+      "answer": 12.8,
+      "tolerance": 0.3,
+      "rationale": "s = 0.01174 and a = 0.5 + (exp(-60/15) - exp(-20/3))/6 = 0.5028, so sigma_c = 120 x 0.01174^0.5028 = 12.8 MPa. mi does not enter sigma_c; using a = 0.5 gives 13.0 MPa."
     },
     {
       "id": "q3",
-      "answer": 270,
-      "tolerance": 2,
-      "rationale": "sigma_v = 20 x 15 = 300 kPa at the crown; p_max,d = 0.9 x 300 = 270 kPa. An answer of 135 uses the effective stress instead of the total stress, which ignores the water's share of the weight holding the cover down."
+      "answer": 5.8,
+      "tolerance": 0.15,
+      "rationale": "Em = (1 - D/2) x sqrt(sigma_ci/100) x 10^((GSI - 10)/40) = 0.75 x 0.7746 x 10 = 5.81 GPa."
     },
     {
       "id": "q4",
-      "answer": "a",
-      "rationale": "K0 is larger than Ka, so sigma'_h and therefore the minimum pressure rise; the soil is held closer to its at-rest state, so less movement occurs. The coefficient does not enter the frictionless maximum or the water term."
+      "answer": "c",
+      "rationale": "Em carries the factor (1 - D/2), which is 0.75 at D = 0.5, so a quarter of Em is lost. D describes how the rock was excavated, not the rock.",
+      "distractors": {"a": "M2", "d": "M4"}
     },
     {
       "id": "q5",
-      "answer": "pore water pressure",
-      "accepted": ["water pressure", "groundwater pressure", "the water pressure", "pore pressure", "the pore water pressure", "u", "water"],
-      "rationale": "Water must be fully balanced or it flows into the chamber and carries soil with it; the soil term may sit near Ka and allow a little movement. Naming the effective earth pressure shows M2."
+      "answer": "rock mass structure and discontinuity surface condition",
+      "accepted": ["structure and surface condition", "blockiness and joint surface condition", "rock mass structure and joint surface condition", "structure and joint condition", "block structure and discontinuity surface condition"],
+      "rationale": "The chart's two axes are the structure of the rock mass (blockiness, interlocking) and the surface condition of the discontinuities. Answering RQD or UCS shows GSI mistaken for a lab or core measurement (M1)."
     }
   ]
 }
