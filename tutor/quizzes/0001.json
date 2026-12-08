@@ -1,51 +1,57 @@
 {
   "id": "0001",
   "objective": "O1",
-  "title": "The EPB face pressure window",
+  "title": "GSI to rock mass strength and stiffness",
   "items": [
     {
       "id": "q1",
-      "type": "mcq",
+      "type": "numeric",
       "objective": "O1",
-      "stem": "An EPB operator runs the chamber pressure well above the design maximum for several rings at shallow cover. What is the main risk?",
-      "options": [
-        {"id": "a", "text": "None, because higher pressure only reduces settlement"},
-        {"id": "b", "text": "Water seeps toward the face and erodes the soil"},
-        {"id": "c", "text": "The cover is lifted and the support medium escapes"},
-        {"id": "d", "text": "The soil moves into its active state at the face"}
-      ]
+      "stem": "A TBM drive crosses rock with GSI = 60 and D = 0. Using the 2002 Hoek-Brown relationship, what is the dimensionless constant s? Give s to 4 decimal places."
     },
     {
       "id": "q2",
       "type": "numeric",
       "objective": "O1",
-      "stem": "An EPB tunnel's crown is 15 m deep, with the water table at the ground surface. The soil has a saturated unit weight of 20 kN/m3, the unit weight of water is 10 kN/m3, and K = Ka = 0.3. Using p_min = 1.5 x sigma'_h + 1.05 x u, what is the minimum face pressure at the crown, in kPa?",
-      "unit": "kPa"
+      "stem": "Intact sandstone has an intact UCS of 120 MPa and mi = 25. The rock mass has GSI = 60 and D = 0. What is the rock mass uniaxial compressive strength, in MPa?",
+      "unit": "MPa"
     },
     {
       "id": "q3",
       "type": "numeric",
       "objective": "O1",
-      "stem": "For the same tunnel (crown 15 m deep, water table at the surface, saturated unit weight 20 kN/m3), take the maximum face pressure as the frictionless blow-out limit, the total vertical stress at the crown, multiplied by a design factor of 0.9. What is the design maximum face pressure at the crown, in kPa?",
-      "unit": "kPa"
+      "stem": "A squeezing reach has an intact UCS of 60 MPa, GSI = 50 and D = 0.5. Using the 2002 formula, what is the rock mass deformation modulus Em, in GPa?",
+      "unit": "GPa"
     },
     {
       "id": "q4",
       "type": "mcq",
       "objective": "O1",
-      "stem": "Under a settlement-sensitive building, the designer switches the earth pressure coefficient in the minimum-pressure calculation from Ka to K0. Everything else stays the same. What changes?",
+      "stem": "The same rock mass is first excavated with a TBM (D = 0) and then, in another reach, with poor blasting that gives D = 0.5. Intact UCS and GSI are identical. What happens to Em by the 2002 formula?",
       "options": [
-        {"id": "a", "text": "The minimum rises, allowing less ground movement"},
-        {"id": "b", "text": "The minimum falls, allowing less ground movement"},
-        {"id": "c", "text": "The maximum rises, allowing more ground movement"},
-        {"id": "d", "text": "The water term rises, allowing less ground movement"}
+        {
+          "id": "a",
+          "text": "It stays equal, since D describes the rock"
+        },
+        {
+          "id": "b",
+          "text": "It rises, as blasting loosens the blocks"
+        },
+        {
+          "id": "c",
+          "text": "It falls by one quarter of its value"
+        },
+        {
+          "id": "d",
+          "text": "It falls by one half of its value"
+        }
       ]
     },
     {
       "id": "q5",
       "type": "short",
       "objective": "O1",
-      "stem": "Which part of the minimum face pressure must be balanced in full, with no allowance for small movement, because any shortfall drives seepage toward the face? Answer in two or three words."
+      "stem": "Name the two things the GSI chart asks you to rate at the tunnel face or outcrop."
     }
   ]
 }

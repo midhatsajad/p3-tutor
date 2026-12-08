@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="20">
+  <meta name="p3-objective" content="O1">
+  <title>GSI: from a rock description to rock mass strength and stiffness</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing {
+      font-family: var(--sans);
+    }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) {
+      html { font-size: 17px; }
+      h1 { font-size: 1.75rem; }
+      main { padding-top: 2rem; }
+    }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 0001 &middot; 20 minutes</div>
+    <h1>GSI: from a rock description to rock mass strength and stiffness</h1>
+    <p class="lead">By the end of this lesson you can take a described rock mass for a TBM tunnel and compute its Hoek-Brown parameters (mb, s and a, the numbers that scale intact-rock strength down to rock mass strength), its rock mass compressive strength and its deformation modulus, with every step shown.</p>
+    <div class="meta">
+      <span>Objective O1: use GSI to estimate Hoek-Brown rock mass strength and deformation modulus for a tunnel</span>
+      <span>About 20 minutes</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>A lab core tells you about the rock between the joints, but a tunnel drives through the joints as well. GSI is the dial that scales the core's numbers down to the rock mass the TBM actually cuts.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#s1">GSI: reading the rock mass</a></li>
+      <li><a href="#s2">The inputs and the disturbance factor D</a></li>
+      <li><a href="#s3">Worked example: strength</a></li>
+      <li><a href="#s4">Stiffness: the deformation modulus</a></li>
+      <li><a href="#s5">Your turn: the exercise</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">2 min</span></h2>
+    <p>Core samples from a TBM drive test at an <dfn>intact UCS</dfn> of 80 MPa (UCS, uniaxial compressive strength, is the stress at which a sample crushes with no side support). But the machine will cut through jointed rock: blocks separated by cracks. Assume a moderately jointed mass, of the kind you will rate near GSI 55 in section 1. Predict before you read on.</p>
+    <div class="check" data-check>
+      <span class="label">Predict</span>
+      <p>Compared with the 80 MPa core, the strength of the jointed rock mass around the tunnel will be:</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Cores are the strongest pieces, chosen because they survive drilling. The joints are the weak planes, and the core mostly misses them.">About the same as intact UCS</button></li>
+        <li><button type="button" data-correct="false" data-why="Half is a comfortable guess, but real jointed masses lose far more. The worked example in this lesson ends near 8 percent.">About half of the intact UCS</button></li>
+        <li><button type="button" data-correct="true" data-why="Yes, for a moderately jointed mass it is a small fraction; a tightly interlocked, high-GSI mass keeps much more. This lesson computes 8 percent for one illustrative case (an invented example, not measured data).">Roughly a tenth of intact UCS</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>For a moderately jointed mass, a small fraction, such as a tenth; the fraction depends on GSI. You will compute the exact number in section 3.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s1">
+    <h2>GSI: reading the rock mass <span class="section-time">3 min</span></h2>
+    <p>The <dfn>Geological Strength Index (GSI)</dfn> is a number you estimate from what you see at an outcrop or at the tunnel face. It exists so that one intact-rock strength can be reduced to a rock mass strength. It is not a lab measurement, and it is not RQD (rock quality designation: the percentage of a core run that sits in solid pieces longer than 10 cm) although the two are related. It comes from two chart axes (<a href="https://www.rocscience.com/assets/resources/learning/hoek/2013-Quantification-of-the-GSI-Chart.pdf">Hoek, Carter and Diederichs 2013</a>):</p>
+    <table>
+      <tr><th>Axis</th><th>What you look at</th><th>Gets worse toward</th></tr>
+      <tr><td>Rock mass structure</td><td>Blockiness and interlocking: blocky, very blocky, blocky/disturbed/seamy, disintegrated</td><td>Disintegrated (less interlocking)</td></tr>
+      <tr><td>Surface condition of discontinuities</td><td>From very good (rough, fresh) to very poor (slickensided, meaning polished and striated by past sliding, or with a soft clay coating)</td><td>Very poor (lower surface quality)</td></tr>
+    </table>
+    <p>The chart itself is copyrighted, so it is not redrawn here; open Figure 5 in the 2013 paper beside this lesson. Its contours run from roughly 5 to 10 at the disintegrated, very poor corner to roughly 80 at the blocky, very good corner. Use of the chart is by direct visual observation in the field. In the strength formulas below, GSI = 100 gives intact rock.</p>
+    <figure>
+      <svg viewBox="0 0 640 250" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">Schematic of the two GSI chart axes and the direction in which GSI rises</title>
+        <defs><marker id="arrow1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+        <rect x="120" y="20" width="440" height="170" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="250" y1="170" x2="480" y2="40" stroke="var(--accent)" stroke-width="3" marker-end="url(#arrow1)"/>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18">
+          <text x="300" y="215" text-anchor="middle">Surface condition: poor to good</text>
+          <text x="128" y="42">Structure: blocky</text>
+          <text x="128" y="184">Structure: disintegrated</text>
+          <text x="500" y="100" style="fill: var(--accent)">GSI rises</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. A sketch of the chart's logic, not the chart: GSI rises toward the blocky, good-surface corner and falls toward the disintegrated, poor-surface corner. You always need both axes.</figcaption>
+    </figure>
+    <p>Analogy: a dry stone wall of tight, rough blocks is far stronger than the same wall built of rounded, slick stones, and both are weaker than one solid stone. Applied case: muck from the cutterhead that comes out as large angular slabs tells you structure is blocky; muck like gravel with clay smears tells you the opposite.</p>
+    <aside class="note">When not to use the chart (2013 paper): intact or massive rock, one joint set, strongly structurally controlled failure, brittle spalling, and heterogeneous pre-sheared ground such as flysch (interbedded weak and strong sedimentary layers). A later lesson can treat these cases. The paper also proposes a quantified form, GSI = 1.5 JCond89 + RQD/2 (JCond89 is Bieniawski's 1989 joint-condition rating), which it says still needs more field data; here you read GSI from the chart.</aside>
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>"GSI comes from a lab test on the core." It is tempting because the other inputs do. But GSI describes the structure and joint surfaces in the mass, which a small core cannot show.</p>
+    </div>
+    <div class="check">
+      <span class="label">Decide</span>
+      <p>Give an approximate GSI range for each face, and say which axis decided it. This is your own reading of the chart, so a few points either way is fine.</p>
+      <p><strong>Face A:</strong> a TBM face in rock broken into many interlocked blocks (a very blocky structure), joints rough and slightly weathered (a good surface condition, in the chart's wording).</p>
+      <p><strong>Face B:</strong> a face of crushed, poorly interlocked rock with clay-coated, slickensided joints (very poor surface condition).</p>
+      <details>
+        <summary>Hint</summary>
+        <p>Find the structure row first, then slide along the surface-condition columns. Face A sits in the middle of both axes; Face B sits near the bad corner.</p>
+      </details>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Face A: about 55 to 65 by my own reading of the chart; confirm it on Figure 5. Very blocky puts you in the middle structure row, and the good surface condition moves you toward the better columns. Had the joints been smooth and moderately weathered (fair), you would read about 10 points lower. Face B: about 10 to 20. Both axes are poor, and the disintegrated structure row keeps it low, since even good surfaces cannot interlock crushed rock.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2>The inputs and the disturbance factor D <span class="section-time">3 min</span></h2>
+    <p>The <dfn>Hoek-Brown criterion</dfn> is a curve that gives the strength of a rock mass as a function of confinement: the more side pressure, the stronger the rock. The strength formulas need four inputs besides GSI. <dfn>sigma_ci</dfn> is the UCS of the intact rock, and <dfn>mi</dfn> is a material constant of the intact rock that sets how steeply strength rises with confinement (the side pressure that squeezes the rock, such as the ground pressing on a tunnel wall). Both come from lab tests or tables; in this lesson they are given. The 2002 paper's program, RocLab, includes tables and charts for estimating sigma_ci, mi and GSI (<a href="https://www.eoas.ubc.ca/courses/eosc433/lecture-material/2002-HoekBrownCriterion.pdf">Hoek, Carranza-Torres and Corkum 2002</a>).</p>
+    <p>The fourth is the <dfn>disturbance factor D</dfn>: it depends on blast damage and stress relaxation, from 0 for undisturbed in situ rock to 1 for very disturbed rock (2002 paper). It describes how the rock was excavated, not what the rock is, so the same rock gets different D for different methods. Analogy: cracking a plate before you load it. The plate was fine until you hit it.</p>
+    <p>Table 1 of the paper gives guideline values, which the authors say to apply with caution, and to lower if the observed performance is better than predicted:</p>
+    <table>
+      <tr><th>Excavation case (Table 1)</th><th>D</th></tr>
+      <tr><td>Tunnel, TBM or excellent quality controlled blasting: minimal disturbance</td><td>0</td></tr>
+      <tr><td>Mechanical or hand excavation in poor quality rock, no blasting</td><td>0</td></tr>
+      <tr><td>Squeezing (weak ground creeping into the tunnel) with significant floor heave (the floor pushing up), no invert (no concrete arch across the floor)</td><td>0.5</td></tr>
+      <tr><td>Very poor quality blasting in a hard rock tunnel, damage 2 to 3 m deep</td><td>0.8</td></tr>
+      <tr><td>Slopes: good small-scale blasting 0.7, poor blasting 1.0</td><td>0.7 to 1.0</td></tr>
+    </table>
+    <p>D = 1 appears in the table only for slopes and open pits, so a tunnel never gets 1 from it.</p>
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>"D belongs to the rock type, so granite always has the same D." It is tempting because every other input does. But D follows the excavation: the same granite gets 0 from a TBM and 0.8 from very poor blasting.</p>
+    </div>
+    <div class="check">
+      <span class="label">Decide</span>
+      <p>Choose D from Table 1 for each case, and name the line you used.</p>
+      <p><strong>(a)</strong> A TBM drives through hard rock.</p>
+      <p><strong>(b)</strong> A hard rock tunnel is blasted very poorly, with damage reaching 2 to 3 m.</p>
+      <p><strong>(c)</strong> Weak squeezing ground is excavated mechanically, with significant floor heave and no invert.</p>
+      <details>
+        <summary>Hint</summary>
+        <p>Match each description to its Table 1 line by the excavation method and the observed damage, not by the rock type. Case (c) matches two lines; the floor heave decides.</p>
+      </details>
+      <details>
+        <summary>Show the answer</summary>
+        <p>(a) D = 0, the TBM line. (b) D = 0.8, the very poor blasting line; 1 is wrong because that value is for slopes. (c) D = 0.5, the squeezing line. D = 0 would apply to mechanical excavation in poor rock with no floor heave problem, so the heave is what moves it.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2>Worked example: strength <span class="section-time">4 min</span></h2>
+    <p>Four formulas (Eqs 3 to 6 of the 2002 paper) turn the inputs into rock mass parameters, using natural exponentials (exp(x) means e raised to x):</p>
+    <pre><code>mb = mi * exp((GSI - 100) / (28 - 14 D))
+s  = exp((GSI - 100) / (9 - 3 D))
+a  = 1/2 + (1/6) * (exp(-GSI/15) - exp(-20/3))
+sigma_c = sigma_ci * s^a</code></pre>
+    <p>Here mb is mi reduced for a jointed mass, s and a are constants of the rock mass, and <dfn>sigma_c</dfn> is the rock mass UCS, the strength with no confinement. Note that s = 1 describes intact rock. s is a dimensionless parameter, not a strength.</p>
+    <div class="box worked">
+      <span class="label">Worked example (an invented illustration)</span>
+      <p>TBM tunnel: sigma_ci = 80 MPa, mi = 17, GSI = 55, D = 0 (TBM line of Table 1).</p>
+      <ol>
+        <li><code>mb = mi exp((GSI-100)/(28-14D))</code> = 17 exp(-45/28) = 17 exp(-1.6071) = 17 &times; 0.2005 = <strong>3.41</strong>.</li>
+        <li><code>s = exp((GSI-100)/(9-3D))</code> = exp(-45/9) = exp(-5) = <strong>0.006738</strong>.</li>
+        <li><code>a = 1/2 + (1/6)(e^(-GSI/15) - e^(-20/3))</code> = 0.5 + (1/6)(e^-3.667 - e^-6.667) = 0.5 + (1/6)(0.02556 - 0.001273) = <strong>0.5040</strong>.</li>
+        <li><code>sigma_c = sigma_ci s^a</code> = 80 &times; 0.006738^0.5040. The exponent form is exp(0.5040 &times; ln 0.006738) = exp(0.5040 &times; -5) = exp(-2.520) = 0.0804, so sigma_c = 80 &times; 0.0804 = <strong>6.4 MPa</strong>.</li>
+      </ol>
+      <p>That is 8 percent of the intact 80 MPa, true for these inputs only.</p>
+    </div>
+    <p>Notice that mb does not appear in sigma_c. With no confinement, only s and a matter. Carry four significant figures until the end: a is close to 0.5, so sigma_c is very sensitive to s, and rounding s early shifts the answer.</p>
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>"GSI 55 means about 55 percent of intact strength." It is tempting because both are numbers near 50. But the exponent makes strength fall much faster: GSI 55 gave 8 percent here.</p>
+    </div>
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Which parameter carries D into the rock mass UCS, sigma_c = sigma_ci s^a?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="mb contains D, but mb is not in the sigma_c formula. It matters once confinement is added, which this lesson leaves for later.">mb, through its denominator</button></li>
+        <li><button type="button" data-correct="false" data-why="The formula for a uses only GSI. It has no D in it, so a is the same for every excavation method.">a, through its exponent</button></li>
+        <li><button type="button" data-correct="true" data-why="s = exp((GSI-100)/(9-3D)). A larger D shrinks the denominator, making s smaller, so sigma_c falls.">s, through its denominator</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>s. D sits in the denominator of its exponent, and a has no D.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2>Stiffness: the deformation modulus <span class="section-time">2 min</span></h2>
+    <p>The <dfn>deformation modulus Em</dfn> is the rock mass's stiffness: how much stress it takes to squeeze the mass by a given strain, counting the joints. It differs from the intact rock's lab modulus E, which ignores them. Eq 11 of the 2002 paper gives it in GPa:</p>
+    <pre><code>Em (GPa) = (1 - D/2) * sqrt(sigma_ci / 100) * 10^((GSI - 10) / 40)</code></pre>
+    <p>With sigma_ci in MPa. Here D enters as the factor (1 - D/2), so D = 0 does not mean the method is ignored; it means the factor is 1.</p>
+    <div class="box worked">
+      <span class="label">Same case</span>
+      <p>Em = (1 - 0) &times; sqrt(80/100) &times; 10^((55-10)/40) = 0.8944 &times; 10^1.125 = 0.8944 &times; 13.34 = <strong>11.9 GPa</strong>.</p>
+    </div>
+    <aside class="note">Limits to know. Rocscience's documentation (<a href="https://www.rocscience.com/help/rsdata/documentation/materials/strength-criterion/gsi-calculator/rock-mass-modulus">rock mass modulus page</a>) uses this form for sigma_ci up to about 100 MPa and another form above it, not covered here. The same page calls the 2002 method no longer recommended and points to Hoek and Diederichs (2006) instead, so treat Em here as a first estimate. Our own reasoning, not a claim from the paper: a jointed mass should be softer than its core, which is why a rock mass value is used.</aside>
+    <div class="check">
+      <span class="label">Apply D</span>
+      <p>Repeat the Em calculation for the same rock after very poor blasting, D = 0.8. By what factor does Em change, and what is it?</p>
+      <details>
+        <summary>Hint</summary>
+        <p>Only the factor (1 - D/2) changes; the other two factors are as above.</p>
+      </details>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The factor is 1 - 0.4 = 0.6, so Em = 0.6 &times; 11.9 = 7.2 GPa, a 40 percent drop. (D = 1 would give 0.5 and 6.0 GPa, but that is arithmetic only, since Table 1 has no D = 1 tunnel case.)</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s5">
+    <h2>Your turn: the exercise <span class="section-time">4 min</span></h2>
+    <p>A TBM tunnel in weak jointed rock (an invented case): sigma_ci = 50 MPa, mi = 10, GSI = 40, D = 0. Approach: work in order, with the formula beside each step, and keep four significant figures. Step 1 is done for you; steps 2 and 3 are set up; steps 4 and 5 are yours.</p>
+    <div class="check">
+      <span class="label">Exercise</span>
+      <ol>
+        <li><strong>Step 1, done.</strong> <code>mb = mi exp((GSI-100)/(28-14D))</code> = 10 exp(-60/28) = 10 &times; 0.1173 = 1.173.</li>
+        <li><strong>Step 2, set up.</strong> <code>s = exp((GSI-100)/(9-3D))</code> = exp((40-100)/(9-3&times;0)) = exp(__) = __.</li>
+        <li><strong>Step 3, fill the blanks.</strong> <code>a = 1/2 + (1/6)(e^(-GSI/15) - e^(-20/3))</code> = 0.5 + (1/6)(e^(__) - e^(__)) = __.</li>
+        <li><strong>Step 4, yours.</strong> <code>sigma_c = sigma_ci &times; s^a</code> = __ &times; __^__ = __ MPa. Then find sigma_c as a percent of sigma_ci.</li>
+        <li><strong>Step 5, yours.</strong> <code>Em (GPa) = (1 - D/2) sqrt(sigma_ci/100) 10^((GSI-10)/40)</code> = (1 - __) &times; sqrt(__) &times; 10^(__) = __ GPa.</li>
+      </ol>
+      <details>
+        <summary>Hint 1: the method</summary>
+        <p>Use the natural exponential (the exp or e^x key) throughout, and keep D = 0, so the denominators are 28 and 9 and the Em factor is 1.</p>
+      </details>
+      <details>
+        <summary>Hint 2: the next move</summary>
+        <p>For step 3, evaluate e^(-40/15) and e^(-20/3) separately, subtract, divide by 6, then add 0.5. For step 4, take the natural log of s, multiply by a, then exponentiate. Step 5 needs 10 raised to (40-10)/40.</p>
+      </details>
+      <details>
+        <summary>Show the full solution</summary>
+        <p>Step 2: exp(-60/9) = exp(-6.667) = 0.001273. Step 3: e^-2.667 = 0.06948 and e^-6.667 = 0.001273, so a = 0.5 + (0.06948 - 0.001273)/6 = 0.5 + 0.011368 = 0.5114. Step 4: sigma_c = 50 &times; 0.001273^0.5114 = 50 &times; exp(0.5114 &times; -6.667) = 50 &times; exp(-3.409) = 50 &times; 0.03306 = 1.65 MPa, which is 3.3 percent of intact. Step 5: sqrt(0.5) = 0.7071 and 10^0.75 = 5.623, so Em = 0.7071 &times; 5.623 = 3.98 GPa.</p>
+        <p>Check your slips. Using 0.5 for the exponent instead of 0.5114 gives 1.78 MPa, a small error but visible. Dropping the 1/6 in step 3 gives a wildly wrong a. Quoting 40 percent of intact because GSI is 40 is the mix-up from section 3.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">2 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>GSI is a number from visual observation of structure and joint surface condition; it scales intact rock down to a rock mass.</li>
+        <li>D describes the excavation, not the rock: 0 for a TBM, 0.8 for very poor tunnel blasting (Table 1, a guideline).</li>
+        <li>mb, s and a come from GSI, mi and D; sigma_c = sigma_ci s^a, and only s and a matter at zero confinement.</li>
+        <li>Em = (1 - D/2) sqrt(sigma_ci/100) 10^((GSI-10)/40) in GPa, a first estimate from the 2002 paper.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> a site engineer wants to size the support from the 80 MPa lab UCS. Explain in a few sentences why that number is not the strength of the rock the TBM is cutting, and what you would use instead.</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read or watch next:</strong> <a href="https://www.eoas.ubc.ca/courses/eosc433/lecture-material/2002-HoekBrownCriterion.pdf">Hoek, Carranza-Torres and Corkum 2002, Hoek-Brown failure criterion, 2002 edition</a>, the source of every formula here and of Table 1 for D.</p>
+    <ul>
+      <li><a href="https://www.rocscience.com/assets/resources/learning/hoek/2013-Quantification-of-the-GSI-Chart.pdf">Hoek, Carter and Diederichs 2013</a>: the GSI chart, its two axes and when not to use it.</li>
+      <li><a href="https://www.rocscience.com/help/rsdata/documentation/materials/strength-criterion/gsi-calculator/rock-mass-modulus">Rocscience, rock mass modulus</a>: the 100 MPa split and the newer recommended method.</li>
+      <li><a href="https://www.d.umn.edu/~carranza/HB02">Carranza-Torres's page for the 2002 paper</a>: lists the reference and links a pre-print PDF, a cross-check if the main copy is hard to read.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> I have no community on file for you yet. Would you like me to suggest one, such as your department's tunnelling group or a local ITA or UCA chapter?</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>A short quiz on this lesson is ready (quiz 0001): ask me for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script>
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

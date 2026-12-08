@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GSI to rock mass strength and stiffness: cheat sheet</title>
+<style>
+  body { max-width: 40rem; margin: 0 auto; padding: 2rem 1.25rem; font-family: Charter, Georgia, serif; line-height: 1.55; color: #1f1d1a; background: #fffdf8; }
+  h1 { font-size: 1.6rem; } h2 { font-size: 1.1rem; margin-top: 1.8rem; }
+  code, pre { font-family: ui-monospace, Menlo, monospace; background: #f3efe6; border-radius: 4px; }
+  pre { padding: 0.8rem 1rem; overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid #e4dfd4; }
+  @media (prefers-color-scheme: dark) { body { background: #171614; color: #e9e5dc; } code, pre { background: #23211e; } th, td { border-color: #36332e; } a { color: #eaa77a; } }
+</style>
+</head>
+<body>
+<h1>GSI to rock mass strength and stiffness</h1>
+<p>Companion to <a href="../lessons/0001-gsi-rock-mass-properties.html">lesson 0001</a>. Formulas are the Hoek, Carranza-Torres and Corkum 2002 edition (<a href="https://www.eoas.ubc.ca/courses/eosc433/lecture-material/2002-HoekBrownCriterion.pdf">paper</a>). Rocscience now recommends Hoek and Diederichs 2006 for the modulus, so treat Em as a first estimate.</p>
+
+<h2>Inputs</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th></tr>
+<tr><td>GSI</td><td>Read from the chart: rock mass structure and discontinuity surface condition (<a href="https://www.rocscience.com/assets/resources/learning/hoek/2013-Quantification-of-the-GSI-Chart.pdf">2013 paper</a>)</td></tr>
+<tr><td>sigma_ci</td><td>Intact rock UCS, MPa</td></tr>
+<tr><td>mi</td><td>Intact rock material constant</td></tr>
+<tr><td>D</td><td>Disturbance from the excavation method, 0 to 1</td></tr>
+</table>
+
+<h2>Choosing D (Table 1 guideline values)</h2>
+<table>
+<tr><th>Case</th><th>D</th></tr>
+<tr><td>TBM or controlled blasting in a tunnel</td><td>0</td></tr>
+<tr><td>Mechanical excavation in poor rock, no blasting</td><td>0</td></tr>
+<tr><td>Squeezing with floor heave, no invert</td><td>0.5</td></tr>
+<tr><td>Very poor blasting in a hard-rock tunnel</td><td>0.8</td></tr>
+</table>
+
+<h2>Formulas</h2>
+<pre>mb = mi * exp((GSI - 100) / (28 - 14 D))
+s  = exp((GSI - 100) / (9 - 3 D))
+a  = 1/2 + (exp(-GSI/15) - exp(-20/3)) / 6
+sigma_c = sigma_ci * s^a                      (rock mass UCS)
+Em (GPa) = (1 - D/2) * sqrt(sigma_ci/100) * 10^((GSI - 10)/40)</pre>
+
+<h2>Order of work</h2>
+<ol>
+<li>Read GSI from structure and surface condition.</li>
+<li>Pick D from the excavation method.</li>
+<li>Compute mb, s, a. Keep four significant figures.</li>
+<li>sigma_c uses s and a only; mb enters once confinement is added.</li>
+<li>Compute Em and check units (GPa).</li>
+</ol>
+</body>
+</html>

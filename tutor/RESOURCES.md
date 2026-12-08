@@ -1,18 +1,19 @@
-# Tunnelling: EPB face pressure Resources
+# Rock Mass Classification and GSI Resources
 
 ## Knowledge
 
-- [Thesis: _Comparison of static and transient face stability. Case-study: The Rijnlandroute_ by C.J. Lantinga, TU Delft MSc (2018)](https://repository.tudelft.nl/file/File_c4aaf020-9db1-466e-b532-3594ad372ba8)
-  Chapter 2 sets out the three failure classes (maximum, minimum, micro-stability), the blow-out formula and p_min = γh·σ'h + γu·u. Use for: the face pressure window and its safety factors.
-- [Article: "Evaluation of Face Support Pressure Prediction for EPB Tunnelling using Analytical and 3D Finite Element Modelling" by Aldiamar, Irsyam, Hutapea, Susila and Desyanti, International Journal of Technology 12(3), 2021](https://ijtech.eng.ui.ac.id/download/article/4158)
-  The sliding wedge and silo equations step by step, compared with measured EPB pressures on the Jakarta MRT. Use for: wedge models, and how calculated pressures compare with real ones.
+- [Paper: "Hoek-Brown failure criterion - 2002 Edition" by Hoek, Carranza-Torres and Corkum](https://www.eoas.ubc.ca/courses/eosc433/lecture-material/2002-HoekBrownCriterion.pdf)
+  The eight-page statement of the generalized Hoek-Brown criterion: how GSI, mi, sigma_ci and the disturbance factor D give mb, s, a, rock mass strength and the deformation modulus, with Table 1 for choosing D (TBM tunnel, poor blasting, and so on). Use for: every formula that turns a GSI number into strength and stiffness. Primary source for the GSI lesson.
+- [Paper: "Quantification of the Geological Strength Index chart" by Hoek, Carter and Diederichs (2013)](https://www.rocscience.com/assets/resources/learning/hoek/2013-Quantification-of-the-GSI-Chart.pdf)
+  Explains the two GSI chart axes (rock mass structure, discontinuity surface condition) and the quantified form GSI = 1.5 JCond89 + RQD/2, with its limits. Use for: how a number is read off the chart, and when the chart should not be used.
+- [Paper: Hoek-Brown 2002 edition, author-hosted preprint page (Carranza-Torres, University of Minnesota Duluth)](https://www.d.umn.edu/~carranza/HB02)
+  A second copy of the 2002 paper from one of its authors. Use for: a cross-check when the course copy is hard to read.
 
 ## Wisdom (Communities)
 
-- Local: the Underground Construction and Tunnel Engineering group at Colorado School of Mines
-  Use for: which K, safety factors and margins real projects use.
+No community has been added yet. Ask the learner whether they want one, such as their department's tunnelling research group or a local ITA/UCA chapter.
 
 ## Gaps
 
-- DAUB (2016), _Recommendations for face support pressure calculations for shield tunnelling in soft ground_ (German Tunnelling Committee): the primary guideline, not read here because no official copy could be opened. Get it through the library.
-- A source on how the pressure varies from crown to invert in an EPB chamber (the muck's pressure gradient).
+- The GSI chart itself (the figure with the block-structure and surface-condition grid) is copyrighted figure material; this workspace links the papers that show it and does not redraw it.
+- No source yet for GSI in squeezing or weak, schistose ground (Marinos and Hoek flysch and molasse charts); a later lesson could cover it.
