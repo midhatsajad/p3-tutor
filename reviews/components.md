@@ -122,7 +122,8 @@ An example of a finished entry:
 
 - Kind: skill
 - Step added: final-study-plan
-- Purpose: TODO
-- With and without: TODO
-- Review: TODO
-- Kept in final: TODO
+- Purpose: Turns the learner's existing quiz results, submissions, grades, learning records, and notes into a prioritized follow-up study plan. It is a separate skill rather than part of teach, quiz, grade, or tutor because it uses evidence accumulated across learning activities to identify what the learner should review and practice next.
+- With and without: Live check — ran `/study-plan` inside `tutor/` using the existing GSI and rock-mass-properties learning records.
+- Review: The skill produced a three-session revision plan with recall, explanation, and application exercises. It identified disturbance factor D as having no evidence yet, rather than inventing prior performance, and linked the next step to quiz 0001 and subsequent grading. The plan gives a useful progression from reviewing concepts to applying them, although I would check the full plan's file references and topic coverage before judging its accuracy.
+- Kept in final: no — added in final-study-plan as the fifth skill for the 598E component requirement; deliberately excluded from the frozen final configuration so it does not alter benchmark runs.
+
